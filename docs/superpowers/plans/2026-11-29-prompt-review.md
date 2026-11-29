@@ -15,6 +15,7 @@
 - Evidence ledger entries precede claims and identify source/date.
 - Upstream skill files and raw Promptfoo artifacts remain unchanged and separately provenanced.
 - No dependency installation until the user confirms the exact inventory.
+- Resolve and inspect the complete dependency lock plus hashes/licences before presenting or executing installation.
 - Model output is validated data; it never writes markup.
 - Embeddings are optional and cannot prove contradiction/correctness.
 - Mock mode has no network, target, judge or embedding calls.
@@ -29,9 +30,21 @@
 - A public Promptfoo config could execute code: test generated allowlisted config only.
 - Repeated outputs could be misreported as IID: test paired/clustered sparse result labels.
 
+### Task 0: Dependency inventory and provenance
+
+**Files:** `docs/dependencies.lock`, `docs/community-provenance.json`, `vendor/community/`, `tests/test_dependencies.py`.
+
+**Evidence:** E013–E016; R04, R09, R18 and R20 research briefs.
+
+- [ ] Resolve the exact selected versions and transitive lock without installing runtime components; record source URLs, licences, commit/version and hashes.
+- [ ] Present the generated inventory for user confirmation, then install only the confirmed files/packages and verify hashes/licences.
+- [ ] Run the dependency provenance test; expected no unpinned or unallowlisted runtime input.
+
 ### Task 1: Contract, provenance and mock core
 
 **Files:** `schemas/findings.schema.json`, `schemas/decisions.schema.json`, `src/prompt_review/models.py`, `src/prompt_review/validate.py`, `src/prompt_review/sources.py`, `src/prompt_review/mock.py`, `tests/test_contract.py`.
+
+**Evidence:** E001, E004, E007, E010–E012; R01, R02, R15, R20.
 
 - [ ] Write failing fixtures for valid findings, missing physical lines, unknown source IDs, refusal/truncation, stale decisions and mock no-egress.
 - [ ] Implement compact server schema plus local invariants and deterministic mock responses.
@@ -41,6 +54,8 @@
 
 **Files:** `src/prompt_review/render.py`, `templates/report.html.j2`, `static/report.css`, `static/report.js`, `tests/test_render.py`.
 
+**Evidence:** E020–E021; R11 and R19. Deterministic rendering is a project contract; browser persistence limits are sourced.
+
 - [ ] Write failing tests for byte-identical rendering, escaped hostile text, line controls, download JSON and stale decision display.
 - [ ] Implement data-only template renderer and browser Apply/Reject/Undecided export.
 - [ ] Run tests and a headless browser smoke; expected deterministic HTML and accessible controls.
@@ -48,6 +63,8 @@
 ### Task 3: Review/apply CLI and history
 
 **Files:** `src/prompt_review/review.py`, `src/prompt_review/apply.py`, `src/prompt_review/cli.py`, `tests/test_cli.py`.
+
+**Evidence:** E006–E009, E018–E019; R05, R06, R08, R20.
 
 - [ ] Test line splitting, review JSON, summary, candidate rewrite and review history.
 - [ ] Implement `prompt-review review`, `apply`, `harness`, `ci` commands with bounded retries and cost gate.
@@ -57,6 +74,8 @@
 
 **Files:** `vendor/community/`, `.claude-plugin/`, `skills/review/SKILL.md`, `agents/reviewer.md`, `copilot/`, `hooks/examples/`, `tests/test_package.py`.
 
+**Evidence:** E013, E018–E019; R04–R06, R13–R14.
+
 - [ ] Test pinned file hashes/licences and Claude strict manifest validation.
 - [ ] Copy allowlisted upstream files byte-for-byte and add host-specific wrappers with no broad shell grants.
 - [ ] Run `claude plugin validate . --strict` where available and static Copilot manifest checks.
@@ -64,6 +83,8 @@
 ### Task 5: Harness bridge and optional embeddings/statistics
 
 **Files:** `src/prompt_review/harness.py`, `src/prompt_review/promptfoo_bridge.py`, `src/prompt_review/embeddings.py`, `src/prompt_review/stats.py`, `tests/test_harness.py`.
+
+**Evidence:** E010–E017; R02, R09, R10, R16, R18, R20–R22.
 
 - [ ] Test fixed-settings repeats, raw artifact preservation, cost approval, optional embeddings omission, paired/clustered result labels and no-egress mock.
 - [ ] Implement LiteLLM adapter, generated allowlisted Promptfoo config, optional Azure embeddings and honest descriptive/interval output.
@@ -73,6 +94,8 @@
 
 **Files:** `README.md`, `docs/site/`, `examples/`, `CONTRIBUTING.md`, `CHANGELOG.md`, `LICENSE`, `.github/workflows/ci.yml`, `.github/workflows/pages.yml`.
 
+**Evidence:** E018–E022; R12, R17, R19.
+
 - [ ] Test evidence links, sample report rendering, offline site build and readme command examples.
 - [ ] Implement quickstart, concepts, how-to, tutorials, reference, FAQ, case-study placeholder and install instructions.
 - [ ] Run local Pages build; publish only after authorized repository/visibility is confirmed.
@@ -80,6 +103,8 @@
 ### Task 7: Public validation and final audit
 
 **Files:** `docs/case-studies/`, `docs/evidence.md`, `PROGRESS.md`.
+
+**Evidence:** E004–E008, E017; R03, R07, R16, R20.
 
 - [ ] Freeze metric/test definitions and licence/commit records before fetching public repositories.
 - [ ] Run ten isolated local reviews with embeddings off, record nulls/regressions and model identity.
