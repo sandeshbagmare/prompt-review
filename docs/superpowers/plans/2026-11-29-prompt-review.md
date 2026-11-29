@@ -47,6 +47,7 @@
 **Evidence:** E001, E004, E007, E010–E012; R01, R02, R15, R20.
 
 - [ ] Write failing fixtures for valid findings, missing physical lines, unknown source IDs, refusal/truncation, stale decisions and mock no-egress.
+- [ ] Add redaction fixtures proving original/transmitted digests and explicit derivative disclosure; never silently change reviewed bytes.
 - [ ] Implement compact server schema plus local invariants and deterministic mock responses.
 - [ ] Run `pytest tests/test_contract.py -q`; expected all fixtures pass.
 
@@ -87,6 +88,7 @@
 **Evidence:** E010–E017; R02, R09, R10, R16, R18, R20–R22.
 
 - [ ] Test fixed-settings repeats, raw artifact preservation, cost approval, optional embeddings omission, paired/clustered result labels and no-egress mock.
+- [ ] Test nullable estimated-cost metadata with configured rate/source/date and rejection of unknown cost without explicit approval.
 - [ ] Implement LiteLLM adapter, generated allowlisted Promptfoo config, optional Azure embeddings and honest descriptive/interval output.
 - [ ] Run mock harness and, only with user-supplied credentials, Azure smoke; expected no universal improvement claim.
 
@@ -97,6 +99,7 @@
 **Evidence:** E018–E022; R12, R17, R19.
 
 - [ ] Test evidence links, sample report rendering, offline site build and readme command examples.
+- [ ] Validate that every docs-site claim has an evidence ID resolving to `docs/evidence.md`; fail the build on an unlinked claim.
 - [ ] Implement quickstart, concepts, how-to, tutorials, reference, FAQ, case-study placeholder and install instructions.
 - [ ] Run local Pages build; publish only after authorized repository/visibility is confirmed.
 

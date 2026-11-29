@@ -41,4 +41,4 @@ Five dimensions score 0–2 each and normalize to 10: intent/specificity; consis
 
 ## Known unverified items
 
-Real Azure structured-output compatibility, logprob availability, judge agreement, rubric calibration, embeddings thresholds, host installation/runtime semantics, browser save/download behavior, manual screen-reader checks, public-repo case-study outcomes, GitHub Pages deployment, and the improvement effect of rewrites all require direct tests. Mock mode proves plumbing only.
+Real Azure structured-output compatibility, logprob availability, judge agreement, rubric calibration, embeddings thresholds, host installation/runtime semantics, browser save/download behavior, manual screen-reader checks, public-repo case-study outcomes, GitHub Pages deployment, and the improvement effect of rewrites all require direct tests. Mock mode proves plumbing only. Every docs-site claim must carry an evidence ID that resolves to `docs/evidence.md`; a docs build check rejects unlinked claims.

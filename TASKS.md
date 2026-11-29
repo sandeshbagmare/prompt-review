@@ -26,7 +26,7 @@ Root maintains this shared board serially. Agents claim via message and their ow
 | R20 Adversarial audit | r20_audit | complete | R01–R22 briefs | docs/research/r20.md |
 | R21 Interpretability | r21_interpretability | complete | coordination | docs/research/r21.md |
 | R22 Context | r22_context | complete | coordination | docs/research/r22.md |
-| S01 Synthesis/design/plan/evidence | root | active | R01–R22 | no product implementation before synthesis |
+| S01 Synthesis/design/plan/evidence | root | complete | R01–R22, R20 final audit | docs/evidence.md, docs/design.md and plan committed |
 | B00 Dependency installation | root | blocked on confirmation | R04/R18/R09 lock inventory | explicit confirmation required by user |
 
 Hypothesis tests to plan: rubric calibration, conflict detection precision/recall, model-specific rewrite regressions, embedding thresholds, judge agreement, schema retry bounds.
