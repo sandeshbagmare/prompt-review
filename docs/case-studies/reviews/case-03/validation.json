@@ -1,0 +1,53 @@
+{
+  "case_id": "case-03",
+  "status": "passed",
+  "cli_exit_code": 0,
+  "cli_summary": "9.0/10 (static index); 32 lines; mode=supplied",
+  "schema_digest_line_coverage_edit_semantics_candidate_validation": "passed via review.validate_review",
+  "candidate_byte_identical": true,
+  "findings_input_equals_saved_and_report": true,
+  "original_bytes_preserved": true,
+  "provider_calls": 0,
+  "embeddings": {
+    "enabled": false
+  },
+  "behavioral_evaluation_status": "not measured",
+  "behavioral_artifacts_absent": true,
+  "score": 9.0,
+  "verdict_counts": {
+    "keep": 30,
+    "needs_test": 2
+  },
+  "artifacts": [
+    {
+      "path": "docs/case-studies/reviews/case-03/artifacts/findings.json",
+      "bytes": 17294,
+      "sha256": "b125e6c6b514a273a53b1115a75190de93ad55412a1360c273124d1c4a7d7267"
+    },
+    {
+      "path": "docs/case-studies/reviews/case-03/artifacts/history.json",
+      "bytes": 241,
+      "sha256": "af416022168ca3cfe1a098bc8d6a71523c96eebda1c66a3b72d7e2e62fe8ab13"
+    },
+    {
+      "path": "docs/case-studies/reviews/case-03/artifacts/prompt.txt",
+      "bytes": 1426,
+      "sha256": "8e5b04e596697df98cdb7ce40f71fb6e321dfc9bb61fca96df764bc4509ed5d2"
+    },
+    {
+      "path": "docs/case-studies/reviews/case-03/artifacts/report.html",
+      "bytes": 70121,
+      "sha256": "38578ed60e0e031cb75ada8d3b3956af54588854b09e9ad8fda6206378cf9036"
+    },
+    {
+      "path": "docs/case-studies/reviews/case-03/artifacts/report.json",
+      "bytes": 18953,
+      "sha256": "7681bbebb1c94d193133559ce3ce4f6b765b31d49f43e1a735b197cf90205b7a"
+    },
+    {
+      "path": "docs/case-studies/reviews/case-03/artifacts/rewrite.txt",
+      "bytes": 1426,
+      "sha256": "8e5b04e596697df98cdb7ce40f71fb6e321dfc9bb61fca96df764bc4509ed5d2"
+    }
+  ]
+}

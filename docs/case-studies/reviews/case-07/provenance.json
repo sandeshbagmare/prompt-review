@@ -1,0 +1,68 @@
+{
+  "case_id": "case-07",
+  "review_id": "case-07-host-semantic-2026-11-30",
+  "review_date": "2026-11-30",
+  "method": "host semantic review",
+  "precise_runtime_identity": "unknown",
+  "provider_model": "unknown",
+  "provider_deployment": "unknown",
+  "identity_limit": "No precise provider/deployment identity is exposed; assistant branding is not deployment evidence.",
+  "source_repository": "langchain-ai/langchain",
+  "source_commit": "fbe26955936c0af7c0c5616ca62ebbbf0f0de216",
+  "source_upstream_path": "libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/are_all_true_prompt.txt",
+  "source_local_path": "docs/case-studies/sources/langchain-ai--langchain/original.txt",
+  "source_sha256": "c966715c94f262d6a8ef76acc7fb44faa514e5e65927c8aedb4596def3262c5f",
+  "license_sha256": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478",
+  "protocol_version": "1.0",
+  "protocol_sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51",
+  "reference_use": "Pinned community files opened as-is as reference data only; no examples executed and no referenced URLs fetched.",
+  "references": [
+    {
+      "path": "vendor/community/prompt-engineering-patterns/SKILL.md",
+      "sha256": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329"
+    },
+    {
+      "path": "vendor/community/prompt-engineering-patterns/references/details.md",
+      "sha256": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/SKILL.md",
+      "sha256": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/references/details.md",
+      "sha256": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b"
+    }
+  ],
+  "evidence_registry": "docs/evidence.md",
+  "evidence_ids_used": [
+    "E001",
+    "E002",
+    "E004",
+    "E005",
+    "E006",
+    "E007"
+  ],
+  "embeddings": {
+    "enabled": false
+  },
+  "provider_calls": 0,
+  "azure_calls": 0,
+  "behavioral_evaluation_status": "not measured",
+  "behavior_mock_used": false,
+  "rewrite_efficacy": "not measured",
+  "independent_model_evaluation": false,
+  "cli_mode": "supplied",
+  "cli_reviewer_identity": "not verified by this CLI",
+  "cli_command": "C:\\Users\\bagma\\prompt-review\\.venv\\Scripts\\python.exe scripts/prompt-review.py review docs/case-studies/sources/langchain-ai--langchain/original.txt --findings docs/case-studies/reviews/case-07/findings-input.json --output docs/case-studies/reviews/case-07/artifacts",
+  "validation_path": "validation.json",
+  "limitations": [
+    "Host semantic review of a pinned single-file template. Precise provider/model/deployment identity is unknown; no independent-model evaluation is claimed.",
+    "The five-dimension 0/1/2 rubric and normalized 9.0/10 static index are an uncalibrated design hypothesis, not accuracy, determinism, probability, efficacy, or causal explanation.",
+    "Upstream fact-checking, variable rendering, input validation, output parsing, and other summarization-checker steps are unavailable; their absence from this snapshot is not an upstream defect.",
+    "The proposed data-boundary sentence preserves the labeled-input decision rule, but its robustness, compatibility, and effect on behavior have not been measured.",
+    "Empty, missing-label, contradictory-label, delimiter-containing, and instruction-like runtime inputs have not been tested; any desired handling must follow the surrounding application contract.",
+    "Embeddings are disabled. No Azure/provider calls, behavior mocks, external links, or upstream code were executed or fetched during this review. The local CLI validates and renders supplied findings only.",
+    "Evidence IDs identify the opened local evidence registry and general review principles; they do not empirically validate this candidate or numeric score."
+  ]
+}

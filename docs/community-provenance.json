@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715",
+  "commit": "c96b5f6552dba32e4492307493ee613581430715",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "vendor/community/prompt-engineering-patterns/SKILL.md",
+      "sha256": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329"
+    },
+    {
+      "path": "vendor/community/prompt-engineering-patterns/references/details.md",
+      "sha256": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/SKILL.md",
+      "sha256": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/references/details.md",
+      "sha256": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b"
+    },
+    {
+      "path": "vendor/community/LICENSE",
+      "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746"
+    }
+  ]
+}

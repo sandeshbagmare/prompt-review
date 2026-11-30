@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "FileChanged": [
+      {
+        "matcher": "prompt.md",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/examples/remind.py\" --watched-file \"prompt.md\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

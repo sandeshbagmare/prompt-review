@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Prompt review — case-04-host-semantic-20261130</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #172438;
+  --muted: #43546b;
+  --line: #c5d0df;
+  --soft-line: #d9e1eb;
+  --page: #f3f6fa;
+  --surface: #ffffff;
+  --panel: #eaf0f8;
+  --accent: #174f88;
+  --accent-deep: #102b4d;
+  --focus: #102b4d;
+  --focus-halo: #f2b63f;
+  --positive: #07594f;
+  --warning: #784700;
+  --radius: 0.625rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--accent-deep);
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-halo);
+}
+
+::selection {
+  background: #c7ddf6;
+  color: #102b4d;
+}
+
+.report-header {
+  background: var(--accent-deep);
+  color: #ffffff;
+}
+
+.header-inner,
+.report-main,
+.report-footer {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+.header-inner {
+  padding-block: 2.4rem 2.1rem;
+}
+
+.product-name {
+  margin: 0 0 0.45rem;
+  color: #d4e5fa;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.45rem;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.header-inner > p:not(.product-name) {
+  max-width: 66ch;
+  margin-bottom: 0;
+  color: #edf4fc;
+}
+
+.mock-banner {
+  max-width: 70ch;
+  margin-top: 1.3rem;
+  padding: 0.9rem 1rem;
+  background: #fff0ce;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.mock-banner > strong {
+  font-size: 1.1rem;
+}
+
+.mock-banner p {
+  margin: 0.25rem 0 0;
+}
+
+.report-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  padding: 0.8rem max(1rem, calc((100% - 76rem) / 2));
+  background: #e3eaf3;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
+}
+
+.report-main {
+  padding-block: 2rem 3rem;
+}
+
+.report-main > section {
+  margin-bottom: 2.8rem;
+  scroll-margin-top: 1rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+h4 {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.score-panel,
+.intent-panel {
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.score-panel {
+  background: #e5edf7;
+}
+
+.score-panel > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+.score-value {
+  margin: 0 0 0.3rem;
+  color: var(--accent-deep);
+  font-size: 2.4rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.score-total {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.intent-panel p {
+  max-width: 70ch;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-meta {
+  margin-block: 1.2rem 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.review-meta dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem 1.2rem;
+  margin: 0;
+}
+
+.review-meta dt,
+.dimension-row dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.review-meta dd {
+  margin: 0.2rem 0 0;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+
+.digest {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 2rem;
+  margin: 0 0 1.7rem;
+}
+
+.run-details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.run-details dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.rubric-comparison {
+  margin-bottom: 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.rubric-comparison .run-details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0.75rem;
+}
+
+.rubric-comparison p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.fixture-note {
+  padding: 0.85rem 1rem;
+  background: #fff0ce;
+  border: 1px solid #bb9b62;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.dimension-list {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dimension-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 5rem minmax(12rem, 2.5fr) minmax(4rem, 0.7fr);
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dimension-row dd {
+  margin: 0;
+}
+
+.dimension-row dd:nth-of-type(1) {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.dimension-reason,
+.inline-evidence {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.section-intro {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.finding-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.finding {
+  padding-block: 1.4rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.finding-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.finding-header h3 {
+  margin: 0;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding-inline: 0.65rem;
+  background: #e5edf7;
+  border: 1px solid #9aacc1;
+  border-radius: 999px;
+  color: #243954;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.line-copy {
+  margin-block: 0.75rem;
+}
+
+.line-copy pre,
+.rewrite-text {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  font: 0.95rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.replacement-copy pre {
+  background: #edf5f2;
+  border-color: #a8cbbf;
+}
+
+.finding-reason,
+.finding-dimensions,
+.finding-evidence {
+  margin-block: 0.8rem;
+  max-width: 75ch;
+}
+
+.removal-note {
+  color: var(--warning);
+  font-weight: 650;
+}
+
+.decision-group {
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.decision-group legend {
+  padding-inline: 0.35rem;
+  font-weight: 650;
+}
+
+.decision-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.decision-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 8rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  background: #f5f7fa;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.decision-options label:has(input:checked) {
+  background: #e7f0fb;
+  border-color: #315f91;
+}
+
+.decision-options input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.conflict-list,
+.source-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.conflict-list li,
+.source-list li {
+  margin-block: 0.7rem;
+  padding-left: 0.25rem;
+}
+
+.source-list li {
+  scroll-margin-top: 1rem;
+}
+
+.source-links {
+  display: inline;
+  margin-left: 0.45rem;
+}
+
+.source-unavailable {
+  margin-left: 0.45rem;
+  color: var(--muted);
+}
+
+details {
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+summary {
+  min-height: 1.5rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.rewrite-text {
+  margin-top: 0.9rem;
+}
+
+.export-section {
+  padding: 1.25rem;
+  background: #e5edf7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.export-section p {
+  max-width: 70ch;
+}
+
+#decision-status {
+  color: var(--positive);
+  font-weight: 650;
+}
+
+button {
+  min-height: 2.9rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent-deep);
+  border: 1px solid var(--accent-deep);
+  border-radius: 0.4rem;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 680;
+}
+
+button:hover {
+  background: #1a4675;
+}
+
+.report-footer {
+  padding-block: 1rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.report-footer p {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 48rem) {
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .review-meta dl {
+    grid-template-columns: 1fr;
+  }
+
+  .run-details,
+  .rubric-comparison .run-details {
+    grid-template-columns: 1fr;
+  }
+
+  .dimension-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dimension-reason,
+  .inline-evidence {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 22rem) {
+  .header-inner,
+  .report-main,
+  .report-footer {
+    width: min(100% - 1.25rem, 76rem);
+  }
+
+  .report-nav {
+    padding-inline: 0.625rem;
+    gap: 0.15rem 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .decision-options {
+    flex-direction: column;
+  }
+
+  .decision-options label {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="report-header">
+    <div class="header-inner">
+      <p class="product-name">Prompt Review</p>
+      <h1>Review report</h1>
+      <p>Inspect each finding, open its evidence, and record the changes you want to apply.</p>
+    </div>
+  </header>
+
+  <nav class="report-nav" aria-label="Report sections">
+    <a href="#summary">Summary</a>
+    <a href="#behavior">Behavior checks</a>
+    <a href="#line-review">Line review</a>
+    <a href="#sources">Source evidence</a>
+    <a href="#rewrite">Candidate rewrite</a>
+  </nav>
+
+  <main id="main-content" class="report-main">
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Review summary</h2>
+      <div class="summary-layout">
+        <div class="score-panel">
+          <h3>Static review index</h3>
+            <p class="score-value"><span>7.0</span><span class="score-total">/ 10</span></p>
+          <p>This rubric score is separate from measured model behavior.</p>
+        </div>
+        <div class="intent-panel">
+          <h3>Prompt intent</h3>
+          <p>Classify the current user input, using the supplied conversation history as context, into one intent from the runtime-supplied options and complete the INTENT cue. Preserve the history, input, and options template variables; their values and the surrounding application are outside this snapshot.</p>
+        </div>
+      </div>
+
+      <div class="review-meta">
+        <dl>
+          <div><dt>Review ID</dt><dd>case-04-host-semantic-20261130</dd></div>
+          <div><dt>Prompt SHA-256</dt><dd class="digest">d415a47dd2722c821cdd8b2465a0491d785ffa03f8fb606174999b56e612bc38</dd></div>
+          <div><dt>Lines reviewed</dt><dd>10</dd></div>
+        </dl>
+      </div>
+
+      <h3>Review provenance</h3>
+<p><strong>Supplied findings.</strong> Reviewer identity: not verified by this CLI.</p>      <dl class="run-details">
+        <div><dt>Review mode</dt><dd>Supplied</dd></div>
+        <div><dt>Model identity</dt><dd>Unknown</dd></div>
+        <div><dt>Requested review deployment</dt><dd>Unknown</dd></div>
+        <div><dt>Recorded review latency</dt><dd>0.0288117 seconds</dd></div>
+        <div><dt>Actual review cost</dt><dd>Actual cost unknown</dd></div>
+      </dl>
+
+
+      <h3>Dimension scores</h3>
+        <dl class="dimension-list">
+            <div class="dimension-row">
+              <dt>Intent and specificity</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">Line 8 directly asks for the user intent and restricts it to the supplied options; line 4 distinguishes the current user input. Runtime option values are intentionally not supplied in this static template.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Consistency and priority</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The visible instructions share one classification objective: the option constraint and INTENT cue agree. No incompatible pair of physical lines is observed. This does not establish consistency with unseen application instructions.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E006">E006</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Context boundaries</dt>
+              <dd>1 / 2</dd>
+              <dd class="dimension-reason">History and current input are labeled and separated from the task, but this file does not explicitly state the authority of instruction-like interpolated content. The real rendering and surrounding instruction hierarchy require testing; no upstream security failure is asserted.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E004">E004</a>,                     <a href="#source-E007">E007</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Output contract</dt>
+              <dd>1 / 2</dd>
+              <dd class="dimension-reason">Line 8 limits the intent to the supplied options and line 10 cues an intent completion, but the visible instruction does not explicitly exclude explanatory text. A small clarification can express the inferred intent-only output.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Examples and edge cases</dt>
+              <dd>1 / 2</dd>
+              <dd class="dimension-reason">The single-intent choice is specified, but this snapshot does not define multi-intent or no-fit handling. Test these cases with the actual option definitions and application policy; no invented fallback label or universal example requirement is justified.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>,                     <a href="#source-E004">E004</a>                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="behavior" aria-labelledby="behavior-heading">
+      <h2 id="behavior-heading">Behavior checks</h2>
+        <p><strong>Harness not run.</strong> No measured behavior is available.</p>
+        <p><strong>Embeddings disabled.</strong> No embedding measurements are shown.</p>
+    </section>
+
+    <section id="line-review" aria-labelledby="line-review-heading">
+      <h2 id="line-review-heading">Line review</h2>
+      <p class="section-intro">Original prompt lines stay intact. Suggested choices are recorded for export; they do not edit this report or the source prompt.</p>
+
+        <ol class="finding-list">
+            <li id="line-1" class="finding">
+              <article aria-labelledby="line-heading-1">
+                <header class="finding-header">
+                  <h3 id="line-heading-1">Line 1</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>[History]</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the following runtime content as history; retain this useful context marker.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-2" class="finding">
+              <article aria-labelledby="line-heading-2">
+                <header class="finding-header">
+                  <h3 id="line-heading-2">Line 2</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>{{$history}}</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Retain the runtime history slot. Test instruction-like history with the real rendering and instruction hierarchy; the file alone does not establish how those instructions are handled.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E004">E004</a>,                       <a href="#source-E007">E007</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-3" class="finding">
+              <article aria-labelledby="line-heading-3">
+                <header class="finding-header">
+                  <h3 id="line-heading-3">Line 3</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the history from the current user input; no task requirement warrants removing this blank line.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-4" class="finding">
+              <article aria-labelledby="line-heading-4">
+                <header class="finding-header">
+                  <h3 id="line-heading-4">Line 4</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>User: {{$input}}</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Clearly labels the current input and preserves its runtime slot. Test multi-intent and no-fit inputs using actual options and application policy before adding tie-breaking or fallback rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-5" class="finding">
+              <article aria-labelledby="line-heading-5">
+                <header class="finding-header">
+                  <h3 id="line-heading-5">Line 5</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserves separation between the user input and the instruction block.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-6" class="finding">
+              <article aria-labelledby="line-heading-6">
+                <header class="finding-header">
+                  <h3 id="line-heading-6">Line 6</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>---------------------------------------------</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Visually separates conversation data from the task. Its adequacy is a runtime test question, not a reason to require a different delimiter.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E005">E005</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-7" class="finding">
+              <article aria-labelledby="line-heading-7">
+                <header class="finding-header">
+                  <h3 id="line-heading-7">Line 7</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keeps the classification instruction distinct from the preceding separator.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-8" class="finding">
+              <article aria-labelledby="line-heading-8">
+                <header class="finding-header">
+                  <h3 id="line-heading-8">Line 8</h3>
+                  <span class="verdict">Change</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>Provide the intent of the user. The intent should be one of the following: {{$options}}</pre>
+                </div>
+
+                  <div class="line-copy replacement-copy">
+                    <h4>Proposed replacement</h4>
+                    <pre>Provide only the intent of the user, without explanation. The intent should be one of the following: {{$options}}</pre>
+                  </div>
+
+                <p class="finding-reason"><strong>Reason:</strong> States the classification task and supplied option constraint. Make the intent-only response explicit; the current wording does not exclude explanations.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+                  <fieldset class="decision-group" data-suggestion-id="line-8">
+                    <legend>Decision for the proposed change to line 8</legend>
+                    <div class="decision-options">
+                      <label><input type="radio" name="decision-8" value="undecided" checked> Undecided</label>
+                      <label><input type="radio" name="decision-8" value="apply"> Apply</label>
+                      <label><input type="radio" name="decision-8" value="reject"> Reject</label>
+                    </div>
+                  </fieldset>
+              </article>
+            </li>
+            <li id="line-9" class="finding">
+              <article aria-labelledby="line-heading-9">
+                <header class="finding-header">
+                  <h3 id="line-heading-9">Line 9</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the task instruction from its completion cue; no substantive edit is needed.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E005">E005</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-10" class="finding">
+              <article aria-labelledby="line-heading-10">
+                <header class="finding-header">
+                  <h3 id="line-heading-10">Line 10</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>INTENT: </pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Supplies a short intent completion cue. Preserve its exact prefix and trailing space because the surrounding consumer is not reproduced.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+        </ol>
+    </section>
+
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Source evidence</h2>
+
+        <ul class="source-list">
+            <li id="source-E001">
+              <strong>E001</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">prompt engineering overview</a>                </span>
+            </li>
+            <li id="source-E002">
+              <strong>E002</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">prompting best practices</a>                </span>
+            </li>
+            <li id="source-E006">
+              <strong>E006</strong>
+                <span class="source-links">
+                    <a href="https://arxiv.org/html/2511.14342v2" target="_blank" rel="noopener noreferrer">preprint</a>                </span>
+            </li>
+            <li id="source-E004">
+              <strong>E004</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">success criteria and evaluations</a>                </span>
+            </li>
+            <li id="source-E007">
+              <strong>E007</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">mitigate prompt injections</a>                </span>
+            </li>
+            <li id="source-E003">
+              <strong>E003</strong>
+                <span class="source-links">
+                    <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">effective context engineering</a>                </span>
+            </li>
+            <li id="source-E005">
+              <strong>E005</strong>
+                <span class="source-links">
+                    <a href="https://arxiv.org/html/2310.11324v2" target="_blank" rel="noopener noreferrer">paper</a><span aria-hidden="true"> · </span>                    <a href="https://aclanthology.org/2024.tacl-1.9/" target="_blank" rel="noopener noreferrer">paper</a><span aria-hidden="true"> · </span>                    <a href="https://proceedings.mlr.press/v139/zhao21c.html" target="_blank" rel="noopener noreferrer">paper</a>                </span>
+            </li>
+        </ul>
+    </section>
+
+    <section id="rewrite" aria-labelledby="rewrite-heading">
+      <h2 id="rewrite-heading">Candidate rewrite</h2>
+      <details>
+        <summary>Show rewritten prompt</summary>
+        <pre class="rewrite-text">[History]
+{{$history}}
+
+User: {{$input}}
+
+---------------------------------------------
+
+Provide only the intent of the user, without explanation. The intent should be one of the following: {{$options}}
+
+INTENT: </pre>
+      </details>
+    </section>
+
+      <section id="limitations" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <ul>
+<li>This is a genuine host semantic review of one pinned public prompt file, not a mock review or a production-model behavior experiment. The exact runtime model/deployment identity is unknown.</li><li>The 7.0/10 static index uses the project&#39;s uncalibrated five-dimension rubric (2, 2, 1, 1, 1). It is not classification accuracy, determinism, a probability, or a causal explanation. [E004, E009]</li><li>History, input, allowed-intent options, rendering/escaping, surrounding system instructions, and downstream parsing are supplied by the application and are not reproduced. Their absence here is not an upstream defect.</li><li>The output clarification is a candidate only. Behavior, original/candidate efficacy, label accuracy, injection resistance, uncertainty, and reviewer agreement are not measured. No independent-model or general improvement claim is made. [E004, E005, E007]</li><li>Embeddings are off. No Azure calls, model behavior mocks, upstream execution, or external fetching were performed for this review. Embedding similarity would not establish semantic correctness. [E007, E008]</li><li>The pinned community skill files were read as unchanged reference material; their code/examples were not executed and their general recommendations were not treated as mandatory task requirements.</li>        </ul>
+      </section>
+
+    <section id="decision-export" aria-labelledby="decision-export-heading" class="export-section">
+      <h2 id="decision-export-heading">Record decisions</h2>
+      <p>The download records your choices. The CLI applies accepted changes to a separate copy, then reruns review and tests.</p>
+      <p id="decision-status" role="status" aria-live="polite">All suggested changes are undecided.</p>
+      <button id="download-decisions" type="button">Download decisions JSON</button>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <p>This report is a static review artifact. It does not contact a model or change the source prompt.</p>
+  </footer>
+
+  <script id="review-data" type="application/json">{"conflicts": [], "dimensions": [{"id": "intent_specificity", "reason": "Line 8 directly asks for the user intent and restricts it to the supplied options; line 4 distinguishes the current user input. Runtime option values are intentionally not supplied in this static template.", "score": 2, "source_ids": ["E001", "E002"]}, {"id": "consistency_priority", "reason": "The visible instructions share one classification objective: the option constraint and INTENT cue agree. No incompatible pair of physical lines is observed. This does not establish consistency with unseen application instructions.", "score": 2, "source_ids": ["E002", "E006"]}, {"id": "context_boundaries", "reason": "History and current input are labeled and separated from the task, but this file does not explicitly state the authority of instruction-like interpolated content. The real rendering and surrounding instruction hierarchy require testing; no upstream security failure is asserted.", "score": 1, "source_ids": ["E002", "E004", "E007"]}, {"id": "output_contract", "reason": "Line 8 limits the intent to the supplied options and line 10 cues an intent completion, but the visible instruction does not explicitly exclude explanatory text. A small clarification can express the inferred intent-only output.", "score": 1, "source_ids": ["E001", "E002"]}, {"id": "examples_edges", "reason": "The single-intent choice is specified, but this snapshot does not define multi-intent or no-fit handling. Test these cases with the actual option definitions and application policy; no invented fallback label or universal example requirement is justified.", "score": 1, "source_ids": ["E001", "E002", "E004"]}], "intent": "Classify the current user input, using the supplied conversation history as context, into one intent from the runtime-supplied options and complete the INTENT cue. Preserve the history, input, and options template variables; their values and the surrounding application are outside this snapshot.", "limitations": ["This is a genuine host semantic review of one pinned public prompt file, not a mock review or a production-model behavior experiment. The exact runtime model/deployment identity is unknown.", "The 7.0/10 static index uses the project\u0027s uncalibrated five-dimension rubric (2, 2, 1, 1, 1). It is not classification accuracy, determinism, a probability, or a causal explanation. [E004, E009]", "History, input, allowed-intent options, rendering/escaping, surrounding system instructions, and downstream parsing are supplied by the application and are not reproduced. Their absence here is not an upstream defect.", "The output clarification is a candidate only. Behavior, original/candidate efficacy, label accuracy, injection resistance, uncertainty, and reviewer agreement are not measured. No independent-model or general improvement claim is made. [E004, E005, E007]", "Embeddings are off. No Azure calls, model behavior mocks, upstream execution, or external fetching were performed for this review. Embedding similarity would not establish semantic correctness. [E007, E008]", "The pinned community skill files were read as unchanged reference material; their code/examples were not executed and their general recommendations were not treated as mandatory task requirements."], "lines": [{"dimension_ids": ["context_boundaries"], "line_number": 1, "original": "[History]", "reason": "Labels the following runtime content as history; retain this useful context marker.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 2, "original": "{{$history}}", "reason": "Retain the runtime history slot. Test instruction-like history with the real rendering and instruction hierarchy; the file alone does not establish how those instructions are handled.", "replacement": null, "source_ids": ["E004", "E007"], "verdict": "needs_test"}, {"dimension_ids": ["context_boundaries"], "line_number": 3, "original": "", "reason": "Separates the history from the current user input; no task requirement warrants removing this blank line.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "examples_edges"], "line_number": 4, "original": "User: {{$input}}", "reason": "Clearly labels the current input and preserves its runtime slot. Test multi-intent and no-fit inputs using actual options and application policy before adding tie-breaking or fallback rules.", "replacement": null, "source_ids": ["E001", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["context_boundaries"], "line_number": 5, "original": "", "reason": "Preserves separation between the user input and the instruction block.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 6, "original": "---------------------------------------------", "reason": "Visually separates conversation data from the task. Its adequacy is a runtime test question, not a reason to require a different delimiter.", "replacement": null, "source_ids": ["E002", "E005"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 7, "original": "", "reason": "Keeps the classification instruction distinct from the preceding separator.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "output_contract"], "line_number": 8, "original": "Provide the intent of the user. The intent should be one of the following: {{$options}}", "reason": "States the classification task and supplied option constraint. Make the intent-only response explicit; the current wording does not exclude explanations.", "replacement": "Provide only the intent of the user, without explanation. The intent should be one of the following: {{$options}}", "source_ids": ["E001", "E002"], "verdict": "change"}, {"dimension_ids": ["output_contract"], "line_number": 9, "original": "", "reason": "Separates the task instruction from its completion cue; no substantive edit is needed.", "replacement": null, "source_ids": ["E002", "E005"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 10, "original": "INTENT: ", "reason": "Supplies a short intent completion cue. Preserve its exact prefix and trailing space because the surrounding consumer is not reproduced.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}], "prompt_sha256": "d415a47dd2722c821cdd8b2465a0491d785ffa03f8fb606174999b56e612bc38", "review_id": "case-04-host-semantic-20261130", "rewritten_prompt": "[History]\n{{$history}}\n\nUser: {{$input}}\n\n---------------------------------------------\n\nProvide only the intent of the user, without explanation. The intent should be one of the following: {{$options}}\n\nINTENT: ", "schema_version": "1.0", "score": 7.0}</script>
+  <script id="review-binding" type="application/json">{"findings_sha256": "e95b47a58f1875c2e9f684ff56c5e2396b9ac4aad70bdd714ece845c7b2e9622"}</script>
+  <script>(() => {
+  "use strict";
+
+  const reviewNode = document.getElementById("review-data");
+  const statusNode = document.getElementById("decision-status");
+  const downloadButton = document.getElementById("download-decisions");
+  const review = JSON.parse(reviewNode.textContent);
+  const binding = JSON.parse(document.getElementById("review-binding").textContent);
+  const groups = Array.from(document.querySelectorAll(".decision-group[data-suggestion-id]"));
+
+  function selectedDecisions() {
+    return groups.flatMap((group) => {
+      const choice = group.querySelector('input[type="radio"]:checked')?.value;
+      if (choice !== "apply" && choice !== "reject") return [];
+      return [{ suggestion_id: group.dataset.suggestionId, choice }];
+    });
+  }
+
+  function updateStatus() {
+    const decisions = selectedDecisions();
+    const applied = decisions.filter((decision) => decision.choice === "apply").length;
+    const rejected = decisions.filter((decision) => decision.choice === "reject").length;
+    const undecided = groups.length - decisions.length;
+
+    if (groups.length === 0) {
+      statusNode.textContent = "There are no suggested changes to decide.";
+      return;
+    }
+
+    statusNode.textContent = `${undecided} undecided; ${applied} marked Apply; ${rejected} marked Reject.`;
+  }
+
+  document.querySelectorAll(".decision-group input[type=radio]").forEach((radio) => {
+    radio.addEventListener("change", updateStatus);
+  });
+
+  downloadButton.addEventListener("click", () => {
+    const decisionsFile = {
+      schema_version: "1.0",
+      review_id: review.review_id,
+      prompt_sha256: review.prompt_sha256,
+      findings_sha256: binding.findings_sha256,
+      decisions: selectedDecisions(),
+    };
+    const blob = new Blob([`${JSON.stringify(decisionsFile, null, 2)}\n`], {
+      type: "application/json;charset=utf-8",
+    });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const safeReviewId = String(review.review_id).replace(/[^a-zA-Z0-9_-]/g, "_");
+    link.href = downloadUrl;
+    link.download = `decisions-${safeReviewId}.json`;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  });
+
+  updateStatus();
+})();
+</script>
+</body>
+</html>

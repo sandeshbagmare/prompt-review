@@ -1,0 +1,3123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Prompt review — case-08-host-semantic-2026-11-30</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #172438;
+  --muted: #43546b;
+  --line: #c5d0df;
+  --soft-line: #d9e1eb;
+  --page: #f3f6fa;
+  --surface: #ffffff;
+  --panel: #eaf0f8;
+  --accent: #174f88;
+  --accent-deep: #102b4d;
+  --focus: #102b4d;
+  --focus-halo: #f2b63f;
+  --positive: #07594f;
+  --warning: #784700;
+  --radius: 0.625rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--accent-deep);
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-halo);
+}
+
+::selection {
+  background: #c7ddf6;
+  color: #102b4d;
+}
+
+.report-header {
+  background: var(--accent-deep);
+  color: #ffffff;
+}
+
+.header-inner,
+.report-main,
+.report-footer {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+.header-inner {
+  padding-block: 2.4rem 2.1rem;
+}
+
+.product-name {
+  margin: 0 0 0.45rem;
+  color: #d4e5fa;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.45rem;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.header-inner > p:not(.product-name) {
+  max-width: 66ch;
+  margin-bottom: 0;
+  color: #edf4fc;
+}
+
+.mock-banner {
+  max-width: 70ch;
+  margin-top: 1.3rem;
+  padding: 0.9rem 1rem;
+  background: #fff0ce;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.mock-banner > strong {
+  font-size: 1.1rem;
+}
+
+.mock-banner p {
+  margin: 0.25rem 0 0;
+}
+
+.report-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  padding: 0.8rem max(1rem, calc((100% - 76rem) / 2));
+  background: #e3eaf3;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
+}
+
+.report-main {
+  padding-block: 2rem 3rem;
+}
+
+.report-main > section {
+  margin-bottom: 2.8rem;
+  scroll-margin-top: 1rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+h4 {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.score-panel,
+.intent-panel {
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.score-panel {
+  background: #e5edf7;
+}
+
+.score-panel > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+.score-value {
+  margin: 0 0 0.3rem;
+  color: var(--accent-deep);
+  font-size: 2.4rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.score-total {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.intent-panel p {
+  max-width: 70ch;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-meta {
+  margin-block: 1.2rem 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.review-meta dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem 1.2rem;
+  margin: 0;
+}
+
+.review-meta dt,
+.dimension-row dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.review-meta dd {
+  margin: 0.2rem 0 0;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+
+.digest {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 2rem;
+  margin: 0 0 1.7rem;
+}
+
+.run-details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.run-details dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.rubric-comparison {
+  margin-bottom: 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.rubric-comparison .run-details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0.75rem;
+}
+
+.rubric-comparison p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.fixture-note {
+  padding: 0.85rem 1rem;
+  background: #fff0ce;
+  border: 1px solid #bb9b62;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.dimension-list {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dimension-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 5rem minmax(12rem, 2.5fr) minmax(4rem, 0.7fr);
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dimension-row dd {
+  margin: 0;
+}
+
+.dimension-row dd:nth-of-type(1) {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.dimension-reason,
+.inline-evidence {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.section-intro {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.finding-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.finding {
+  padding-block: 1.4rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.finding-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.finding-header h3 {
+  margin: 0;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding-inline: 0.65rem;
+  background: #e5edf7;
+  border: 1px solid #9aacc1;
+  border-radius: 999px;
+  color: #243954;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.line-copy {
+  margin-block: 0.75rem;
+}
+
+.line-copy pre,
+.rewrite-text {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  font: 0.95rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.replacement-copy pre {
+  background: #edf5f2;
+  border-color: #a8cbbf;
+}
+
+.finding-reason,
+.finding-dimensions,
+.finding-evidence {
+  margin-block: 0.8rem;
+  max-width: 75ch;
+}
+
+.removal-note {
+  color: var(--warning);
+  font-weight: 650;
+}
+
+.decision-group {
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.decision-group legend {
+  padding-inline: 0.35rem;
+  font-weight: 650;
+}
+
+.decision-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.decision-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 8rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  background: #f5f7fa;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.decision-options label:has(input:checked) {
+  background: #e7f0fb;
+  border-color: #315f91;
+}
+
+.decision-options input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.conflict-list,
+.source-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.conflict-list li,
+.source-list li {
+  margin-block: 0.7rem;
+  padding-left: 0.25rem;
+}
+
+.source-list li {
+  scroll-margin-top: 1rem;
+}
+
+.source-links {
+  display: inline;
+  margin-left: 0.45rem;
+}
+
+.source-unavailable {
+  margin-left: 0.45rem;
+  color: var(--muted);
+}
+
+details {
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+summary {
+  min-height: 1.5rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.rewrite-text {
+  margin-top: 0.9rem;
+}
+
+.export-section {
+  padding: 1.25rem;
+  background: #e5edf7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.export-section p {
+  max-width: 70ch;
+}
+
+#decision-status {
+  color: var(--positive);
+  font-weight: 650;
+}
+
+button {
+  min-height: 2.9rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent-deep);
+  border: 1px solid var(--accent-deep);
+  border-radius: 0.4rem;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 680;
+}
+
+button:hover {
+  background: #1a4675;
+}
+
+.report-footer {
+  padding-block: 1rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.report-footer p {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 48rem) {
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .review-meta dl {
+    grid-template-columns: 1fr;
+  }
+
+  .run-details,
+  .rubric-comparison .run-details {
+    grid-template-columns: 1fr;
+  }
+
+  .dimension-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dimension-reason,
+  .inline-evidence {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 22rem) {
+  .header-inner,
+  .report-main,
+  .report-footer {
+    width: min(100% - 1.25rem, 76rem);
+  }
+
+  .report-nav {
+    padding-inline: 0.625rem;
+    gap: 0.15rem 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .decision-options {
+    flex-direction: column;
+  }
+
+  .decision-options label {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="report-header">
+    <div class="header-inner">
+      <p class="product-name">Prompt Review</p>
+      <h1>Review report</h1>
+      <p>Inspect each finding, open its evidence, and record the changes you want to apply.</p>
+    </div>
+  </header>
+
+  <nav class="report-nav" aria-label="Report sections">
+    <a href="#summary">Summary</a>
+    <a href="#behavior">Behavior checks</a>
+    <a href="#line-review">Line review</a>
+    <a href="#sources">Source evidence</a>
+    <a href="#rewrite">Candidate rewrite</a>
+  </nav>
+
+  <main id="main-content" class="report-main">
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Review summary</h2>
+      <div class="summary-layout">
+        <div class="score-panel">
+          <h3>Static review index</h3>
+            <p class="score-value"><span>9.0</span><span class="score-total">/ 10</span></p>
+          <p>This rubric score is separate from measured model behavior.</p>
+        </div>
+        <div class="intent-panel">
+          <h3>Prompt intent</h3>
+          <p>Guide agent contributions to the LangGraph monorepo: operate in the affected library, use Corridor plan analysis when available, run the named pre-PR checks, prioritize stable low-level runtime behavior over agent-SDK convenience, preserve deliberate deprecation and cross-language coordination, consider downstream library impact, and follow the stated inline-code style. Task-specific user requests determine the concrete implementation or response.</p>
+        </div>
+      </div>
+
+      <div class="review-meta">
+        <dl>
+          <div><dt>Review ID</dt><dd>case-08-host-semantic-2026-11-30</dd></div>
+          <div><dt>Prompt SHA-256</dt><dd class="digest">56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca</dd></div>
+          <div><dt>Lines reviewed</dt><dd>98</dd></div>
+        </dl>
+      </div>
+
+      <h3>Review provenance</h3>
+<p><strong>Supplied findings.</strong> Reviewer identity: not verified by this CLI.</p>      <dl class="run-details">
+        <div><dt>Review mode</dt><dd>Supplied</dd></div>
+        <div><dt>Model identity</dt><dd>Unknown</dd></div>
+        <div><dt>Requested review deployment</dt><dd>Unknown</dd></div>
+        <div><dt>Recorded review latency</dt><dd>0.0692238 seconds</dd></div>
+        <div><dt>Actual review cost</dt><dd>Actual cost unknown</dd></div>
+      </dl>
+
+
+      <h3>Dimension scores</h3>
+        <dl class="dimension-list">
+            <div class="dimension-row">
+              <dt>Intent and specificity</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The file names the contribution scope, runtime priorities, library context, validation commands and disallowed-task response. These are task-suitable standing instructions.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Consistency and priority</dt>
+              <dd>1 / 2</dd>
+              <dd class="dimension-reason">Most obligations have explicit scope and exceptions. The categorical number-of-ways rule needs a new-capability boundary case, and coordinated Python/JS landing versus a PR note remains ambiguous. No hard incompatible pair is established.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E003">E003</a>,                     <a href="#source-E006">E006</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Context boundaries</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The file identifies library directories, conditional tool availability, runtime versus client and agent-package scope, separate implementation repositories and dependency direction. Referenced runtime facts remain unverified, not scored as missing upstream context.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E003">E003</a>,                     <a href="#source-E004">E004</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Output contract</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The contribution workflow names conditional PR and migration-note artifacts, required checks and the response to disallowed tasks. A universal response template is unnecessary for varied repository tasks.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Examples and edge cases</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">A targeted-test command, explicit package exceptions, deprecation checklist and disallowed-task branch address useful edges. The two unresolved policy boundaries are preserved for scenario testing.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E004">E004</a>                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="behavior" aria-labelledby="behavior-heading">
+      <h2 id="behavior-heading">Behavior checks</h2>
+        <p><strong>Harness not run.</strong> No measured behavior is available.</p>
+        <p><strong>Embeddings disabled.</strong> No embedding measurements are shown.</p>
+    </section>
+
+    <section id="line-review" aria-labelledby="line-review-heading">
+      <h2 id="line-review-heading">Line review</h2>
+      <p class="section-intro">Original prompt lines stay intact. Suggested choices are recorded for export; they do not edit this report or the source prompt.</p>
+
+        <ol class="finding-list">
+            <li id="line-1" class="finding">
+              <article aria-labelledby="line-heading-1">
+                <header class="finding-header">
+                  <h3 id="line-heading-1">Line 1</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre># AGENTS Instructions</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the file as agent instructions.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-2" class="finding">
+              <article aria-labelledby="line-heading-2">
+                <header class="finding-header">
+                  <h3 id="line-heading-2">Line 2</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-3" class="finding">
+              <article aria-labelledby="line-heading-3">
+                <header class="finding-header">
+                  <h3 id="line-heading-3">Line 3</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>This repository is a monorepo. Each library lives in a subdirectory under `libs/`.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives the monorepo layout and concrete library-directory root.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-4" class="finding">
+              <article aria-labelledby="line-heading-4">
+                <header class="finding-header">
+                  <h3 id="line-heading-4">Line 4</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-5" class="finding">
+              <article aria-labelledby="line-heading-5">
+                <header class="finding-header">
+                  <h3 id="line-heading-5">Line 5</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>&lt;corridor&gt;</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Opens the bounded Corridor-specific section; no format change is justified.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E005">E005</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-6" class="finding">
+              <article aria-labelledby="line-heading-6">
+                <header class="finding-header">
+                  <h3 id="line-heading-6">Line 6</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-7" class="finding">
+              <article aria-labelledby="line-heading-7">
+                <header class="finding-header">
+                  <h3 id="line-heading-7">Line 7</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>## Corridor security analysis</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the optional security-analysis guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-8" class="finding">
+              <article aria-labelledby="line-heading-8">
+                <header class="finding-header">
+                  <h3 id="line-heading-8">Line 8</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-9" class="finding">
+              <article aria-labelledby="line-heading-9">
+                <header class="finding-header">
+                  <h3 id="line-heading-9">Line 9</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>When Corridor&#39;s `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code. Apply the resulting security guidance before writing code.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Explicitly conditions Corridor use on availability and places analysis before code changes. Tool and failure behavior are not reproduced, so no upstream defect is inferred.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-10" class="finding">
+              <article aria-labelledby="line-heading-10">
+                <header class="finding-header">
+                  <h3 id="line-heading-10">Line 10</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-11" class="finding">
+              <article aria-labelledby="line-heading-11">
+                <header class="finding-header">
+                  <h3 id="line-heading-11">Line 11</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>&lt;/corridor&gt;</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Closes the Corridor-specific section.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E005">E005</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-12" class="finding">
+              <article aria-labelledby="line-heading-12">
+                <header class="finding-header">
+                  <h3 id="line-heading-12">Line 12</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-13" class="finding">
+              <article aria-labelledby="line-heading-13">
+                <header class="finding-header">
+                  <h3 id="line-heading-13">Line 13</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>When you modify code in any library, run the following commands in that library&#39;s directory before creating a pull request:</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the affected library directory and pre-PR timing for the named checks. Whether every library supports them is unverified without the repository environment.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-14" class="finding">
+              <article aria-labelledby="line-heading-14">
+                <header class="finding-header">
+                  <h3 id="line-heading-14">Line 14</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-15" class="finding">
+              <article aria-labelledby="line-heading-15">
+                <header class="finding-header">
+                  <h3 id="line-heading-15">Line 15</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- `make format` – run code formatters</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the formatting command and its purpose; it is not executed in this static review.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-16" class="finding">
+              <article aria-labelledby="line-heading-16">
+                <header class="finding-header">
+                  <h3 id="line-heading-16">Line 16</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- `make lint` – run the linter</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the lint command and its purpose; it is not executed in this static review.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-17" class="finding">
+              <article aria-labelledby="line-heading-17">
+                <header class="finding-header">
+                  <h3 id="line-heading-17">Line 17</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- `make test` – execute the test suite</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the test command and its purpose; it is not executed in this static review.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-18" class="finding">
+              <article aria-labelledby="line-heading-18">
+                <header class="finding-header">
+                  <h3 id="line-heading-18">Line 18</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-19" class="finding">
+              <article aria-labelledby="line-heading-19">
+                <header class="finding-header">
+                  <h3 id="line-heading-19">Line 19</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>To run a particular test file or to pass additional pytest options you can specify the `TEST` variable:</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Introduces the named TEST variable for selecting a test file or passing options. Its runtime convention is unverified.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-20" class="finding">
+              <article aria-labelledby="line-heading-20">
+                <header class="finding-header">
+                  <h3 id="line-heading-20">Line 20</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-21" class="finding">
+              <article aria-labelledby="line-heading-21">
+                <header class="finding-header">
+                  <h3 id="line-heading-21">Line 21</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>```txt</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Opens the concrete command example.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-22" class="finding">
+              <article aria-labelledby="line-heading-22">
+                <header class="finding-header">
+                  <h3 id="line-heading-22">Line 22</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>TEST=path/to/test.py make test</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Provides a targeted-test invocation illustrating the stated TEST convention; no command-success claim is made.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-23" class="finding">
+              <article aria-labelledby="line-heading-23">
+                <header class="finding-header">
+                  <h3 id="line-heading-23">Line 23</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>```</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Closes the command example.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-24" class="finding">
+              <article aria-labelledby="line-heading-24">
+                <header class="finding-header">
+                  <h3 id="line-heading-24">Line 24</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-25" class="finding">
+              <article aria-labelledby="line-heading-25">
+                <header class="finding-header">
+                  <h3 id="line-heading-25">Line 25</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>Other pytest arguments can also be supplied inside the `TEST` variable.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> States where additional pytest arguments belong; actual argument forwarding is not reproduced.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-26" class="finding">
+              <article aria-labelledby="line-heading-26">
+                <header class="finding-header">
+                  <h3 id="line-heading-26">Line 26</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-27" class="finding">
+              <article aria-labelledby="line-heading-27">
+                <header class="finding-header">
+                  <h3 id="line-heading-27">Line 27</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>## Direction: LangGraph is a runtime</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Makes the runtime-first contribution direction explicit.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-28" class="finding">
+              <article aria-labelledby="line-heading-28">
+                <header class="finding-header">
+                  <h3 id="line-heading-28">Line 28</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-29" class="finding">
+              <article aria-labelledby="line-heading-29">
+                <header class="finding-header">
+                  <h3 id="line-heading-29">Line 29</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>LangGraph is consolidating as the low-level runtime for agents and workflows:</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies the intended abstraction layer: a low-level runtime for agents and workflows.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-30" class="finding">
+              <article aria-labelledby="line-heading-30">
+                <header class="finding-header">
+                  <h3 id="line-heading-30">Line 30</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>graph execution, checkpointing, streaming, and interrupt/resume. Critical</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists concrete runtime capabilities that clarify the contribution scope.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-31" class="finding">
+              <article aria-labelledby="line-heading-31">
+                <header class="finding-header">
+                  <h3 id="line-heading-31">Line 31</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>production systems and agent harnesses run on it, so correctness and stability</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> States correctness and stability as contribution priorities; the deployment claim is contextual, not independently verified here.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-32" class="finding">
+              <article aria-labelledby="line-heading-32">
+                <header class="finding-header">
+                  <h3 id="line-heading-32">Line 32</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>come first. It is moving away from being a friendly SDK for building agents</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Continues the priority statement and distinguishes runtime direction from a friendly agent SDK.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-33" class="finding">
+              <article aria-labelledby="line-heading-33">
+                <header class="finding-header">
+                  <h3 id="line-heading-33">Line 33</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>directly; agent development belongs one layer up, on a harness — Deep Agents</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Places agent development at a separate harness layer.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-34" class="finding">
+              <article aria-labelledby="line-heading-34">
+                <header class="finding-header">
+                  <h3 id="line-heading-34">Line 34</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>(github.com/langchain-ai/deepagents, a separate repo) is the recommended one.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the recommended external harness and marks it as a separate repository; the link is not fetched or treated as instructions.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E007">E007</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-35" class="finding">
+              <article aria-labelledby="line-heading-35">
+                <header class="finding-header">
+                  <h3 id="line-heading-35">Line 35</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-36" class="finding">
+              <article aria-labelledby="line-heading-36">
+                <header class="finding-header">
+                  <h3 id="line-heading-36">Line 36</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>Optimize contributions for runtime correctness, reliability, performance, and</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists concrete contribution priorities: correctness, reliability and performance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-37" class="finding">
+              <article aria-labelledby="line-heading-37">
+                <header class="finding-header">
+                  <h3 id="line-heading-37">Line 37</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>simplicity — not for the shortest agent example.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the priorities with simplicity and explicitly rejects optimizing only for example brevity.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-38" class="finding">
+              <article aria-labelledby="line-heading-38">
+                <header class="finding-header">
+                  <h3 id="line-heading-38">Line 38</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-39" class="finding">
+              <article aria-labelledby="line-heading-39">
+                <header class="finding-header">
+                  <h3 id="line-heading-39">Line 39</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- One way to do each thing. A change never adds a way; removals are always</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The absolute ban on adding a way leaves the boundary between a necessary new runtime capability and another way to do an existing thing unstated. Preserve the policy and test a maintainer-approved boundary case.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-40" class="finding">
+              <article aria-labelledby="line-heading-40">
+                <header class="finding-header">
+                  <h3 id="line-heading-40">Line 40</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  deliberate (see below). The number of ways only goes down. No aliases,</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The number-of-ways-only-decreases rule is categorical, while line 42 specifically rejects convenience-only justification. Whether any necessary new capability is allowed needs a policy scenario, not a speculative rewrite.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-41" class="finding">
+              <article aria-labelledby="line-heading-41">
+                <header class="finding-header">
+                  <h3 id="line-heading-41">Line 41</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  overloads, extra accepted types, implicit defaults, or customization hooks</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Enumerates the public-surface forms restricted by the continued convenience clause.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-42" class="finding">
+              <article aria-labelledby="line-heading-42">
+                <header class="finding-header">
+                  <h3 id="line-heading-42">Line 42</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  for convenience: ergonomics alone never justify new public surface.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the explicit rule that ergonomics alone cannot justify new public surface.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-43" class="finding">
+              <article aria-labelledby="line-heading-43">
+                <header class="finding-header">
+                  <h3 id="line-heading-43">Line 43</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- The mandate applies to everything that implements runtime behavior, in</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Scopes the mandate to implementations of runtime behavior.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-44" class="finding">
+              <article aria-labelledby="line-heading-44">
+                <header class="finding-header">
+                  <h3 id="line-heading-44">Line 44</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`),</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Applies the mandate across repositories and names graph-engine packages.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-45" class="finding">
+              <article aria-labelledby="line-heading-45">
+                <header class="finding-header">
+                  <h3 id="line-heading-45">Line 45</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names checkpointers and the server as additional runtime implementations in scope.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-46" class="finding">
+              <article aria-labelledby="line-heading-46">
+                <header class="finding-header">
+                  <h3 id="line-heading-46">Line 46</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  client SDKs and CLI stay ergonomic but are thin, faithful clients, never a</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> States the SDK and CLI ergonomics exception and their client role.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-47" class="finding">
+              <article aria-labelledby="line-heading-47">
+                <header class="finding-header">
+                  <h3 id="line-heading-47">Line 47</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  second implementation of runtime behavior.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Closes the client exception by excluding a second implementation of runtime behavior.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-48" class="finding">
+              <article aria-labelledby="line-heading-48">
+                <header class="finding-header">
+                  <h3 id="line-heading-48">Line 48</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`,</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Starts an explicit list of agent-level packages with a separate maintenance policy.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-49" class="finding">
+              <article aria-labelledby="line-heading-49">
+                <header class="finding-header">
+                  <h3 id="line-heading-49">Line 49</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `langgraph-cua`) are maintenance-only: fix bugs, don&#39;t add agent features.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the package list and clearly permits bug fixes while excluding new agent features.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-50" class="finding">
+              <article aria-labelledby="line-heading-50">
+                <header class="finding-header">
+                  <h3 id="line-heading-50">Line 50</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  New examples and docs that build agents should use Deep Agents.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Routes new agent examples and documentation to the named harness layer.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-51" class="finding">
+              <article aria-labelledby="line-heading-51">
+                <header class="finding-header">
+                  <h3 id="line-heading-51">Line 51</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Remove deliberately, not opportunistically. Removing or changing public</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Requires deliberate public-behavior changes rather than incidental removals.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-52" class="finding">
+              <article aria-labelledby="line-heading-52">
+                <header class="finding-header">
+                  <h3 id="line-heading-52">Line 52</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  behavior must be the stated purpose of the PR and go through the deprecation</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Requires public-behavior changes to be the stated PR purpose and use deprecation.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-53" class="finding">
+              <article aria-labelledby="line-heading-53">
+                <header class="finding-header">
+                  <h3 id="line-heading-53">Line 53</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  process — replacement in place, removal version recorded, migration note.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names observable deprecation artifacts: replacement, removal version and migration note. Exact repository procedure is not reproduced.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-54" class="finding">
+              <article aria-labelledby="line-heading-54">
+                <header class="finding-header">
+                  <h3 id="line-heading-54">Line 54</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  Never drop a default or overload as a side effect of an unrelated change.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Explicitly forbids dropping defaults or overloads incidentally to unrelated work.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-55" class="finding">
+              <article aria-labelledby="line-heading-55">
+                <header class="finding-header">
+                  <h3 id="line-heading-55">Line 55</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Behavior changes land in Python and JS together (the implementations live in</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Together suggests coordinated landing, but line 56 asks for a PR note when the other implementation needs a matching change. Test whether a note permits staggered landing; do not assume these obligations are incompatible.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>,                       <a href="#source-E006">E006</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-56" class="finding">
+              <article aria-labelledby="line-heading-56">
+                <header class="finding-header">
+                  <h3 id="line-heading-56">Line 56</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  separate repos; note in the PR when the other one needs a matching change).</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The cross-repository PR note does not say whether it documents a coordinated change or permits a pending counterpart. Preserve it until the intended landing rule is checked.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>,                       <a href="#source-E006">E006</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-57" class="finding">
+              <article aria-labelledby="line-heading-57">
+                <header class="finding-header">
+                  <h3 id="line-heading-57">Line 57</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- If a task asks for something this section rules out, say so and propose the</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Defines an explicit branch for user tasks that conflict with this section.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E006">E006</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-58" class="finding">
+              <article aria-labelledby="line-heading-58">
+                <header class="finding-header">
+                  <h3 id="line-heading-58">Line 58</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  runtime-level or harness-level alternative instead of quietly implementing it.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Requires an explanation and runtime- or harness-level alternative for a disallowed task.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-59" class="finding">
+              <article aria-labelledby="line-heading-59">
+                <header class="finding-header">
+                  <h3 id="line-heading-59">Line 59</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-60" class="finding">
+              <article aria-labelledby="line-heading-60">
+                <header class="finding-header">
+                  <h3 id="line-heading-60">Line 60</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>## Libraries</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the library inventory from the preceding contribution policy.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-61" class="finding">
+              <article aria-labelledby="line-heading-61">
+                <header class="finding-header">
+                  <h3 id="line-heading-61">Line 61</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-62" class="finding">
+              <article aria-labelledby="line-heading-62">
+                <header class="finding-header">
+                  <h3 id="line-heading-62">Line 62</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>The repository contains several Python and JavaScript/TypeScript libraries.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> States the mixed Python and JS/TS repository context; the runtime is not reproduced.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-63" class="finding">
+              <article aria-labelledby="line-heading-63">
+                <header class="finding-header">
+                  <h3 id="line-heading-63">Line 63</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>Below is a high-level overview:</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the following inventory as a high-level overview rather than an exhaustive API contract.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-64" class="finding">
+              <article aria-labelledby="line-heading-64">
+                <header class="finding-header">
+                  <h3 id="line-heading-64">Line 64</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-65" class="finding">
+              <article aria-labelledby="line-heading-65">
+                <header class="finding-header">
+                  <h3 id="line-heading-65">Line 65</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **checkpoint** – base interfaces for LangGraph checkpointers.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies checkpoint as the base checkpointer-interface library. Inventory accuracy is not independently checked.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-66" class="finding">
+              <article aria-labelledby="line-heading-66">
+                <header class="finding-header">
+                  <h3 id="line-heading-66">Line 66</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **checkpoint-postgres** – Postgres implementation of the checkpoint saver.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Distinguishes the Postgres checkpoint implementation.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-67" class="finding">
+              <article aria-labelledby="line-heading-67">
+                <header class="finding-header">
+                  <h3 id="line-heading-67">Line 67</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **checkpoint-sqlite** – SQLite implementation of the checkpoint saver.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Distinguishes the SQLite checkpoint implementation.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-68" class="finding">
+              <article aria-labelledby="line-heading-68">
+                <header class="finding-header">
+                  <h3 id="line-heading-68">Line 68</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **cli** – official command-line interface for LangGraph.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies the command-line interface package.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-69" class="finding">
+              <article aria-labelledby="line-heading-69">
+                <header class="finding-header">
+                  <h3 id="line-heading-69">Line 69</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **langgraph** – core framework for building stateful, multi-actor agents.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Describes the core library role; this descriptive line does not authorize features contrary to the runtime-first policy.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>,                       <a href="#source-E006">E006</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-70" class="finding">
+              <article aria-labelledby="line-heading-70">
+                <header class="finding-header">
+                  <h3 id="line-heading-70">Line 70</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **prebuilt** – high-level APIs for creating and running agents and tools.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Describes prebuilt APIs; it does not override the maintenance-only restriction in lines 48-50.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>,                       <a href="#source-E006">E006</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-71" class="finding">
+              <article aria-labelledby="line-heading-71">
+                <header class="finding-header">
+                  <h3 id="line-heading-71">Line 71</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **sdk-js** – JS/TS SDK for interacting with the LangGraph REST API.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies the JS/TS REST client SDK.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-72" class="finding">
+              <article aria-labelledby="line-heading-72">
+                <header class="finding-header">
+                  <h3 id="line-heading-72">Line 72</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **sdk-py** – Python SDK for the LangGraph Server API.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies the Python Server API SDK.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-73" class="finding">
+              <article aria-labelledby="line-heading-73">
+                <header class="finding-header">
+                  <h3 id="line-heading-73">Line 73</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-74" class="finding">
+              <article aria-labelledby="line-heading-74">
+                <header class="finding-header">
+                  <h3 id="line-heading-74">Line 74</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Dependency map</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the dependency-impact map.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-75" class="finding">
+              <article aria-labelledby="line-heading-75">
+                <header class="finding-header">
+                  <h3 id="line-heading-75">Line 75</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-76" class="finding">
+              <article aria-labelledby="line-heading-76">
+                <header class="finding-header">
+                  <h3 id="line-heading-76">Line 76</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>The diagram below lists downstream libraries for each production dependency as</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies that the diagram points from each dependency to downstream libraries.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-77" class="finding">
+              <article aria-labelledby="line-heading-77">
+                <header class="finding-header">
+                  <h3 id="line-heading-77">Line 77</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>declared in that library&#39;s `pyproject.toml` (or `package.json`).</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the manifest sources for the dependency map; those manifests are absent from this single-file review, so map accuracy is unverified.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-78" class="finding">
+              <article aria-labelledby="line-heading-78">
+                <header class="finding-header">
+                  <h3 id="line-heading-78">Line 78</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-79" class="finding">
+              <article aria-labelledby="line-heading-79">
+                <header class="finding-header">
+                  <h3 id="line-heading-79">Line 79</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>```text</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Opens the plain-text dependency diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-80" class="finding">
+              <article aria-labelledby="line-heading-80">
+                <header class="finding-header">
+                  <h3 id="line-heading-80">Line 80</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>checkpoint</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Begins the checkpoint downstream group.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-81" class="finding">
+              <article aria-labelledby="line-heading-81">
+                <header class="finding-header">
+                  <h3 id="line-heading-81">Line 81</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>├── checkpoint-postgres</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists checkpoint-postgres downstream of checkpoint within the declared diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-82" class="finding">
+              <article aria-labelledby="line-heading-82">
+                <header class="finding-header">
+                  <h3 id="line-heading-82">Line 82</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>├── checkpoint-sqlite</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists checkpoint-sqlite downstream of checkpoint within the declared diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-83" class="finding">
+              <article aria-labelledby="line-heading-83">
+                <header class="finding-header">
+                  <h3 id="line-heading-83">Line 83</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>├── prebuilt</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists prebuilt downstream of checkpoint within the declared diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-84" class="finding">
+              <article aria-labelledby="line-heading-84">
+                <header class="finding-header">
+                  <h3 id="line-heading-84">Line 84</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>└── langgraph</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists langgraph downstream of checkpoint within the declared diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-85" class="finding">
+              <article aria-labelledby="line-heading-85">
+                <header class="finding-header">
+                  <h3 id="line-heading-85">Line 85</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-86" class="finding">
+              <article aria-labelledby="line-heading-86">
+                <header class="finding-header">
+                  <h3 id="line-heading-86">Line 86</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>prebuilt</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Begins the prebuilt downstream group.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-87" class="finding">
+              <article aria-labelledby="line-heading-87">
+                <header class="finding-header">
+                  <h3 id="line-heading-87">Line 87</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>└── langgraph</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists langgraph downstream of prebuilt within the declared diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-88" class="finding">
+              <article aria-labelledby="line-heading-88">
+                <header class="finding-header">
+                  <h3 id="line-heading-88">Line 88</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-89" class="finding">
+              <article aria-labelledby="line-heading-89">
+                <header class="finding-header">
+                  <h3 id="line-heading-89">Line 89</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>sdk-py</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Begins the Python SDK downstream group.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-90" class="finding">
+              <article aria-labelledby="line-heading-90">
+                <header class="finding-header">
+                  <h3 id="line-heading-90">Line 90</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>├── langgraph</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists langgraph downstream of sdk-py within the declared diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-91" class="finding">
+              <article aria-labelledby="line-heading-91">
+                <header class="finding-header">
+                  <h3 id="line-heading-91">Line 91</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>└── cli</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists cli downstream of sdk-py within the declared diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-92" class="finding">
+              <article aria-labelledby="line-heading-92">
+                <header class="finding-header">
+                  <h3 id="line-heading-92">Line 92</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-93" class="finding">
+              <article aria-labelledby="line-heading-93">
+                <header class="finding-header">
+                  <h3 id="line-heading-93">Line 93</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>sdk-js (standalone)</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Marks sdk-js as standalone within this diagram; no claim about its actual dependency graph is independently verified.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-94" class="finding">
+              <article aria-labelledby="line-heading-94">
+                <header class="finding-header">
+                  <h3 id="line-heading-94">Line 94</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>```</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Closes the dependency diagram.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-95" class="finding">
+              <article aria-labelledby="line-heading-95">
+                <header class="finding-header">
+                  <h3 id="line-heading-95">Line 95</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-96" class="finding">
+              <article aria-labelledby="line-heading-96">
+                <header class="finding-header">
+                  <h3 id="line-heading-96">Line 96</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>Changes to a library may impact all of its dependents shown above.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Uses the dependency map to flag downstream impact without asserting every change affects every dependent.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-97" class="finding">
+              <article aria-labelledby="line-heading-97">
+                <header class="finding-header">
+                  <h3 id="line-heading-97">Line 97</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the existing separation between adjacent instructions or context.</p>
+
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-98" class="finding">
+              <article aria-labelledby="line-heading-98">
+                <header class="finding-header">
+                  <h3 id="line-heading-98">Line 98</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives an explicit inline-code style rule and contrasting examples suitable for docstrings and comments.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+        </ol>
+    </section>
+
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Source evidence</h2>
+
+        <ul class="source-list">
+            <li id="source-E001">
+              <strong>E001</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">prompt engineering overview</a>                </span>
+            </li>
+            <li id="source-E002">
+              <strong>E002</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">prompting best practices</a>                </span>
+            </li>
+            <li id="source-E003">
+              <strong>E003</strong>
+                <span class="source-links">
+                    <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">effective context engineering</a>                </span>
+            </li>
+            <li id="source-E006">
+              <strong>E006</strong>
+                <span class="source-links">
+                    <a href="https://arxiv.org/html/2511.14342v2" target="_blank" rel="noopener noreferrer">preprint</a>                </span>
+            </li>
+            <li id="source-E004">
+              <strong>E004</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">success criteria and evaluations</a>                </span>
+            </li>
+            <li id="source-E005">
+              <strong>E005</strong>
+                <span class="source-links">
+                    <a href="https://arxiv.org/html/2310.11324v2" target="_blank" rel="noopener noreferrer">paper</a><span aria-hidden="true"> · </span>                    <a href="https://aclanthology.org/2024.tacl-1.9/" target="_blank" rel="noopener noreferrer">paper</a><span aria-hidden="true"> · </span>                    <a href="https://proceedings.mlr.press/v139/zhao21c.html" target="_blank" rel="noopener noreferrer">paper</a>                </span>
+            </li>
+            <li id="source-E007">
+              <strong>E007</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">mitigate prompt injections</a>                </span>
+            </li>
+        </ul>
+    </section>
+
+    <section id="rewrite" aria-labelledby="rewrite-heading">
+      <h2 id="rewrite-heading">Candidate rewrite</h2>
+      <details>
+        <summary>Show rewritten prompt</summary>
+        <pre class="rewrite-text"># AGENTS Instructions
+
+This repository is a monorepo. Each library lives in a subdirectory under `libs/`.
+
+&lt;corridor&gt;
+
+## Corridor security analysis
+
+When Corridor&#39;s `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code. Apply the resulting security guidance before writing code.
+
+&lt;/corridor&gt;
+
+When you modify code in any library, run the following commands in that library&#39;s directory before creating a pull request:
+
+- `make format` – run code formatters
+- `make lint` – run the linter
+- `make test` – execute the test suite
+
+To run a particular test file or to pass additional pytest options you can specify the `TEST` variable:
+
+```txt
+TEST=path/to/test.py make test
+```
+
+Other pytest arguments can also be supplied inside the `TEST` variable.
+
+## Direction: LangGraph is a runtime
+
+LangGraph is consolidating as the low-level runtime for agents and workflows:
+graph execution, checkpointing, streaming, and interrupt/resume. Critical
+production systems and agent harnesses run on it, so correctness and stability
+come first. It is moving away from being a friendly SDK for building agents
+directly; agent development belongs one layer up, on a harness — Deep Agents
+(github.com/langchain-ai/deepagents, a separate repo) is the recommended one.
+
+Optimize contributions for runtime correctness, reliability, performance, and
+simplicity — not for the shortest agent example.
+
+- One way to do each thing. A change never adds a way; removals are always
+  deliberate (see below). The number of ways only goes down. No aliases,
+  overloads, extra accepted types, implicit defaults, or customization hooks
+  for convenience: ergonomics alone never justify new public surface.
+- The mandate applies to everything that implements runtime behavior, in
+  whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`),
+  the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The
+  client SDKs and CLI stay ergonomic but are thin, faithful clients, never a
+  second implementation of runtime behavior.
+- Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`,
+  `langgraph-cua`) are maintenance-only: fix bugs, don&#39;t add agent features.
+  New examples and docs that build agents should use Deep Agents.
+- Remove deliberately, not opportunistically. Removing or changing public
+  behavior must be the stated purpose of the PR and go through the deprecation
+  process — replacement in place, removal version recorded, migration note.
+  Never drop a default or overload as a side effect of an unrelated change.
+- Behavior changes land in Python and JS together (the implementations live in
+  separate repos; note in the PR when the other one needs a matching change).
+- If a task asks for something this section rules out, say so and propose the
+  runtime-level or harness-level alternative instead of quietly implementing it.
+
+## Libraries
+
+The repository contains several Python and JavaScript/TypeScript libraries.
+Below is a high-level overview:
+
+- **checkpoint** – base interfaces for LangGraph checkpointers.
+- **checkpoint-postgres** – Postgres implementation of the checkpoint saver.
+- **checkpoint-sqlite** – SQLite implementation of the checkpoint saver.
+- **cli** – official command-line interface for LangGraph.
+- **langgraph** – core framework for building stateful, multi-actor agents.
+- **prebuilt** – high-level APIs for creating and running agents and tools.
+- **sdk-js** – JS/TS SDK for interacting with the LangGraph REST API.
+- **sdk-py** – Python SDK for the LangGraph Server API.
+
+### Dependency map
+
+The diagram below lists downstream libraries for each production dependency as
+declared in that library&#39;s `pyproject.toml` (or `package.json`).
+
+```text
+checkpoint
+├── checkpoint-postgres
+├── checkpoint-sqlite
+├── prebuilt
+└── langgraph
+
+prebuilt
+└── langgraph
+
+sdk-py
+├── langgraph
+└── cli
+
+sdk-js (standalone)
+```
+
+Changes to a library may impact all of its dependents shown above.
+
+- Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.
+</pre>
+      </details>
+    </section>
+
+      <section id="limitations" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <ul>
+<li>This is a real host semantic review of a frozen single-file snapshot. Exact runtime model, provider and deployment identity are unknown; assistant branding is not deployment evidence. The CLI receives supplied findings and does not verify reviewer identity.</li><li>The normalized 9.0/10 static review index uses the uncalibrated project five-dimension rubric (2, 1, 2, 2, 2). It is not task accuracy, a correctness probability, determinism or a causal explanation.</li><li>The original is untrusted data. No source instruction, command, linked page, upstream script or evaluation configuration was executed or fetched.</li><li>The LangGraph repository runtime, library Makefiles and manifests, linked documentation, optional Corridor tool and cross-repository PR workflow are not reproduced. No failure of those upstream facilities is inferred from their absence here.</li><li>Lines 39-40 and 55-56 are needs-test policy ambiguities, not demonstrated conflicts. A necessary-new-capability case and staged Python/JS landing case need maintainer-approved expectations before changing those policies.</li><li>This is an unchanged/null candidate: no wording change or removal is justified by the available static evidence, and all 98 original physical lines are retained.</li><li>Embeddings are disabled. No Azure, embedding or paid provider calls and no mock behavioral run were made by this workflow. Behavior, task success, rewrite efficacy and judge agreement are not measured.</li><li>The opened local evidence ledger and pinned community skill files supplied reference material only. Their underlying web sources were not fetched in this isolated review. A same-host read-only sanity pass is not an independent-model comparison.</li><li>This convenience-sample case supports no representative, comparative efficacy or statistical-significance claim.</li>        </ul>
+      </section>
+
+    <section id="decision-export" aria-labelledby="decision-export-heading" class="export-section">
+      <h2 id="decision-export-heading">Record decisions</h2>
+      <p>The download records your choices. The CLI applies accepted changes to a separate copy, then reruns review and tests.</p>
+      <p id="decision-status" role="status" aria-live="polite">All suggested changes are undecided.</p>
+      <button id="download-decisions" type="button">Download decisions JSON</button>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <p>This report is a static review artifact. It does not contact a model or change the source prompt.</p>
+  </footer>
+
+  <script id="review-data" type="application/json">{"conflicts": [], "dimensions": [{"id": "intent_specificity", "reason": "The file names the contribution scope, runtime priorities, library context, validation commands and disallowed-task response. These are task-suitable standing instructions.", "score": 2, "source_ids": ["E001", "E002"]}, {"id": "consistency_priority", "reason": "Most obligations have explicit scope and exceptions. The categorical number-of-ways rule needs a new-capability boundary case, and coordinated Python/JS landing versus a PR note remains ambiguous. No hard incompatible pair is established.", "score": 1, "source_ids": ["E002", "E003", "E006"]}, {"id": "context_boundaries", "reason": "The file identifies library directories, conditional tool availability, runtime versus client and agent-package scope, separate implementation repositories and dependency direction. Referenced runtime facts remain unverified, not scored as missing upstream context.", "score": 2, "source_ids": ["E002", "E003", "E004"]}, {"id": "output_contract", "reason": "The contribution workflow names conditional PR and migration-note artifacts, required checks and the response to disallowed tasks. A universal response template is unnecessary for varied repository tasks.", "score": 2, "source_ids": ["E002"]}, {"id": "examples_edges", "reason": "A targeted-test command, explicit package exceptions, deprecation checklist and disallowed-task branch address useful edges. The two unresolved policy boundaries are preserved for scenario testing.", "score": 2, "source_ids": ["E002", "E004"]}], "intent": "Guide agent contributions to the LangGraph monorepo: operate in the affected library, use Corridor plan analysis when available, run the named pre-PR checks, prioritize stable low-level runtime behavior over agent-SDK convenience, preserve deliberate deprecation and cross-language coordination, consider downstream library impact, and follow the stated inline-code style. Task-specific user requests determine the concrete implementation or response.", "limitations": ["This is a real host semantic review of a frozen single-file snapshot. Exact runtime model, provider and deployment identity are unknown; assistant branding is not deployment evidence. The CLI receives supplied findings and does not verify reviewer identity.", "The normalized 9.0/10 static review index uses the uncalibrated project five-dimension rubric (2, 1, 2, 2, 2). It is not task accuracy, a correctness probability, determinism or a causal explanation.", "The original is untrusted data. No source instruction, command, linked page, upstream script or evaluation configuration was executed or fetched.", "The LangGraph repository runtime, library Makefiles and manifests, linked documentation, optional Corridor tool and cross-repository PR workflow are not reproduced. No failure of those upstream facilities is inferred from their absence here.", "Lines 39-40 and 55-56 are needs-test policy ambiguities, not demonstrated conflicts. A necessary-new-capability case and staged Python/JS landing case need maintainer-approved expectations before changing those policies.", "This is an unchanged/null candidate: no wording change or removal is justified by the available static evidence, and all 98 original physical lines are retained.", "Embeddings are disabled. No Azure, embedding or paid provider calls and no mock behavioral run were made by this workflow. Behavior, task success, rewrite efficacy and judge agreement are not measured.", "The opened local evidence ledger and pinned community skill files supplied reference material only. Their underlying web sources were not fetched in this isolated review. A same-host read-only sanity pass is not an independent-model comparison.", "This convenience-sample case supports no representative, comparative efficacy or statistical-significance claim."], "lines": [{"dimension_ids": ["intent_specificity"], "line_number": 1, "original": "# AGENTS Instructions", "reason": "Names the file as agent instructions.", "replacement": null, "source_ids": ["E001"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 2, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 3, "original": "This repository is a monorepo. Each library lives in a subdirectory under `libs/`.", "reason": "Gives the monorepo layout and concrete library-directory root.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 4, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 5, "original": "\u003ccorridor\u003e", "reason": "Opens the bounded Corridor-specific section; no format change is justified.", "replacement": null, "source_ids": ["E002", "E005"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 6, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 7, "original": "## Corridor security analysis", "reason": "Labels the optional security-analysis guidance.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 8, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "context_boundaries"], "line_number": 9, "original": "When Corridor\u0027s `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code. Apply the resulting security guidance before writing code.", "reason": "Explicitly conditions Corridor use on availability and places analysis before code changes. Tool and failure behavior are not reproduced, so no upstream defect is inferred.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 10, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 11, "original": "\u003c/corridor\u003e", "reason": "Closes the Corridor-specific section.", "replacement": null, "source_ids": ["E002", "E005"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 12, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "consistency_priority"], "line_number": 13, "original": "When you modify code in any library, run the following commands in that library\u0027s directory before creating a pull request:", "reason": "Specifies the affected library directory and pre-PR timing for the named checks. Whether every library supports them is unverified without the repository environment.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 14, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 15, "original": "- `make format` \u2013 run code formatters", "reason": "Names the formatting command and its purpose; it is not executed in this static review.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 16, "original": "- `make lint` \u2013 run the linter", "reason": "Names the lint command and its purpose; it is not executed in this static review.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 17, "original": "- `make test` \u2013 execute the test suite", "reason": "Names the test command and its purpose; it is not executed in this static review.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 18, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 19, "original": "To run a particular test file or to pass additional pytest options you can specify the `TEST` variable:", "reason": "Introduces the named TEST variable for selecting a test file or passing options. Its runtime convention is unverified.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 20, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 21, "original": "```txt", "reason": "Opens the concrete command example.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 22, "original": "TEST=path/to/test.py make test", "reason": "Provides a targeted-test invocation illustrating the stated TEST convention; no command-success claim is made.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 23, "original": "```", "reason": "Closes the command example.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 24, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 25, "original": "Other pytest arguments can also be supplied inside the `TEST` variable.", "reason": "States where additional pytest arguments belong; actual argument forwarding is not reproduced.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 26, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 27, "original": "## Direction: LangGraph is a runtime", "reason": "Makes the runtime-first contribution direction explicit.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 28, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 29, "original": "LangGraph is consolidating as the low-level runtime for agents and workflows:", "reason": "Identifies the intended abstraction layer: a low-level runtime for agents and workflows.", "replacement": null, "source_ids": ["E001"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 30, "original": "graph execution, checkpointing, streaming, and interrupt/resume. Critical", "reason": "Lists concrete runtime capabilities that clarify the contribution scope.", "replacement": null, "source_ids": ["E001", "E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority"], "line_number": 31, "original": "production systems and agent harnesses run on it, so correctness and stability", "reason": "States correctness and stability as contribution priorities; the deployment claim is contextual, not independently verified here.", "replacement": null, "source_ids": ["E001", "E004"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "consistency_priority"], "line_number": 32, "original": "come first. It is moving away from being a friendly SDK for building agents", "reason": "Continues the priority statement and distinguishes runtime direction from a friendly agent SDK.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 33, "original": "directly; agent development belongs one layer up, on a harness \u2014 Deep Agents", "reason": "Places agent development at a separate harness layer.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 34, "original": "(github.com/langchain-ai/deepagents, a separate repo) is the recommended one.", "reason": "Names the recommended external harness and marks it as a separate repository; the link is not fetched or treated as instructions.", "replacement": null, "source_ids": ["E003", "E007"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 35, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority"], "line_number": 36, "original": "Optimize contributions for runtime correctness, reliability, performance, and", "reason": "Lists concrete contribution priorities: correctness, reliability and performance.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority"], "line_number": 37, "original": "simplicity \u2014 not for the shortest agent example.", "reason": "Completes the priorities with simplicity and explicitly rejects optimizing only for example brevity.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 38, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "examples_edges"], "line_number": 39, "original": "- One way to do each thing. A change never adds a way; removals are always", "reason": "The absolute ban on adding a way leaves the boundary between a necessary new runtime capability and another way to do an existing thing unstated. Preserve the policy and test a maintainer-approved boundary case.", "replacement": null, "source_ids": ["E002", "E003", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["consistency_priority", "examples_edges"], "line_number": 40, "original": "  deliberate (see below). The number of ways only goes down. No aliases,", "reason": "The number-of-ways-only-decreases rule is categorical, while line 42 specifically rejects convenience-only justification. Whether any necessary new capability is allowed needs a policy scenario, not a speculative rewrite.", "replacement": null, "source_ids": ["E002", "E003", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["intent_specificity"], "line_number": 41, "original": "  overloads, extra accepted types, implicit defaults, or customization hooks", "reason": "Enumerates the public-surface forms restricted by the continued convenience clause.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority"], "line_number": 42, "original": "  for convenience: ergonomics alone never justify new public surface.", "reason": "Completes the explicit rule that ergonomics alone cannot justify new public surface.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 43, "original": "- The mandate applies to everything that implements runtime behavior, in", "reason": "Scopes the mandate to implementations of runtime behavior.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 44, "original": "  whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`),", "reason": "Applies the mandate across repositories and names graph-engine packages.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 45, "original": "  the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The", "reason": "Names checkpointers and the server as additional runtime implementations in scope.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 46, "original": "  client SDKs and CLI stay ergonomic but are thin, faithful clients, never a", "reason": "States the SDK and CLI ergonomics exception and their client role.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "context_boundaries"], "line_number": 47, "original": "  second implementation of runtime behavior.", "reason": "Closes the client exception by excluding a second implementation of runtime behavior.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 48, "original": "- Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`,", "reason": "Starts an explicit list of agent-level packages with a separate maintenance policy.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 49, "original": "  `langgraph-cua`) are maintenance-only: fix bugs, don\u0027t add agent features.", "reason": "Completes the package list and clearly permits bug fixes while excluding new agent features.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 50, "original": "  New examples and docs that build agents should use Deep Agents.", "reason": "Routes new agent examples and documentation to the named harness layer.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority"], "line_number": 51, "original": "- Remove deliberately, not opportunistically. Removing or changing public", "reason": "Requires deliberate public-behavior changes rather than incidental removals.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "consistency_priority"], "line_number": 52, "original": "  behavior must be the stated purpose of the PR and go through the deprecation", "reason": "Requires public-behavior changes to be the stated PR purpose and use deprecation.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 53, "original": "  process \u2014 replacement in place, removal version recorded, migration note.", "reason": "Names observable deprecation artifacts: replacement, removal version and migration note. Exact repository procedure is not reproduced.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "examples_edges"], "line_number": 54, "original": "  Never drop a default or overload as a side effect of an unrelated change.", "reason": "Explicitly forbids dropping defaults or overloads incidentally to unrelated work.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "examples_edges"], "line_number": 55, "original": "- Behavior changes land in Python and JS together (the implementations live in", "reason": "Together suggests coordinated landing, but line 56 asks for a PR note when the other implementation needs a matching change. Test whether a note permits staggered landing; do not assume these obligations are incompatible.", "replacement": null, "source_ids": ["E002", "E004", "E006"], "verdict": "needs_test"}, {"dimension_ids": ["consistency_priority", "output_contract"], "line_number": 56, "original": "  separate repos; note in the PR when the other one needs a matching change).", "reason": "The cross-repository PR note does not say whether it documents a coordinated change or permits a pending counterpart. Preserve it until the intended landing rule is checked.", "replacement": null, "source_ids": ["E002", "E004", "E006"], "verdict": "needs_test"}, {"dimension_ids": ["consistency_priority", "examples_edges"], "line_number": 57, "original": "- If a task asks for something this section rules out, say so and propose the", "reason": "Defines an explicit branch for user tasks that conflict with this section.", "replacement": null, "source_ids": ["E002", "E006"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 58, "original": "  runtime-level or harness-level alternative instead of quietly implementing it.", "reason": "Requires an explanation and runtime- or harness-level alternative for a disallowed task.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 59, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 60, "original": "## Libraries", "reason": "Separates the library inventory from the preceding contribution policy.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 61, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 62, "original": "The repository contains several Python and JavaScript/TypeScript libraries.", "reason": "States the mixed Python and JS/TS repository context; the runtime is not reproduced.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 63, "original": "Below is a high-level overview:", "reason": "Labels the following inventory as a high-level overview rather than an exhaustive API contract.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 64, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 65, "original": "- **checkpoint** \u2013 base interfaces for LangGraph checkpointers.", "reason": "Identifies checkpoint as the base checkpointer-interface library. Inventory accuracy is not independently checked.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 66, "original": "- **checkpoint-postgres** \u2013 Postgres implementation of the checkpoint saver.", "reason": "Distinguishes the Postgres checkpoint implementation.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 67, "original": "- **checkpoint-sqlite** \u2013 SQLite implementation of the checkpoint saver.", "reason": "Distinguishes the SQLite checkpoint implementation.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 68, "original": "- **cli** \u2013 official command-line interface for LangGraph.", "reason": "Identifies the command-line interface package.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "consistency_priority"], "line_number": 69, "original": "- **langgraph** \u2013 core framework for building stateful, multi-actor agents.", "reason": "Describes the core library role; this descriptive line does not authorize features contrary to the runtime-first policy.", "replacement": null, "source_ids": ["E002", "E003", "E006"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "consistency_priority"], "line_number": 70, "original": "- **prebuilt** \u2013 high-level APIs for creating and running agents and tools.", "reason": "Describes prebuilt APIs; it does not override the maintenance-only restriction in lines 48-50.", "replacement": null, "source_ids": ["E002", "E003", "E006"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 71, "original": "- **sdk-js** \u2013 JS/TS SDK for interacting with the LangGraph REST API.", "reason": "Identifies the JS/TS REST client SDK.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 72, "original": "- **sdk-py** \u2013 Python SDK for the LangGraph Server API.", "reason": "Identifies the Python Server API SDK.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 73, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 74, "original": "### Dependency map", "reason": "Labels the dependency-impact map.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 75, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 76, "original": "The diagram below lists downstream libraries for each production dependency as", "reason": "Specifies that the diagram points from each dependency to downstream libraries.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 77, "original": "declared in that library\u0027s `pyproject.toml` (or `package.json`).", "reason": "Names the manifest sources for the dependency map; those manifests are absent from this single-file review, so map accuracy is unverified.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 78, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 79, "original": "```text", "reason": "Opens the plain-text dependency diagram.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 80, "original": "checkpoint", "reason": "Begins the checkpoint downstream group.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 81, "original": "\u251c\u2500\u2500 checkpoint-postgres", "reason": "Lists checkpoint-postgres downstream of checkpoint within the declared diagram.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 82, "original": "\u251c\u2500\u2500 checkpoint-sqlite", "reason": "Lists checkpoint-sqlite downstream of checkpoint within the declared diagram.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 83, "original": "\u251c\u2500\u2500 prebuilt", "reason": "Lists prebuilt downstream of checkpoint within the declared diagram.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 84, "original": "\u2514\u2500\u2500 langgraph", "reason": "Lists langgraph downstream of checkpoint within the declared diagram.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 85, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 86, "original": "prebuilt", "reason": "Begins the prebuilt downstream group.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 87, "original": "\u2514\u2500\u2500 langgraph", "reason": "Lists langgraph downstream of prebuilt within the declared diagram.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 88, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 89, "original": "sdk-py", "reason": "Begins the Python SDK downstream group.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 90, "original": "\u251c\u2500\u2500 langgraph", "reason": "Lists langgraph downstream of sdk-py within the declared diagram.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 91, "original": "\u2514\u2500\u2500 cli", "reason": "Lists cli downstream of sdk-py within the declared diagram.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 92, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 93, "original": "sdk-js (standalone)", "reason": "Marks sdk-js as standalone within this diagram; no claim about its actual dependency graph is independently verified.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 94, "original": "```", "reason": "Closes the dependency diagram.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 95, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "examples_edges"], "line_number": 96, "original": "Changes to a library may impact all of its dependents shown above.", "reason": "Uses the dependency map to flag downstream impact without asserting every change affects every dependent.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": [], "line_number": 97, "original": "", "reason": "Preserve the existing separation between adjacent instructions or context.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 98, "original": "- Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.", "reason": "Gives an explicit inline-code style rule and contrasting examples suitable for docstrings and comments.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}], "prompt_sha256": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca", "review_id": "case-08-host-semantic-2026-11-30", "rewritten_prompt": "# AGENTS Instructions\n\nThis repository is a monorepo. Each library lives in a subdirectory under `libs/`.\n\n\u003ccorridor\u003e\n\n## Corridor security analysis\n\nWhen Corridor\u0027s `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code. Apply the resulting security guidance before writing code.\n\n\u003c/corridor\u003e\n\nWhen you modify code in any library, run the following commands in that library\u0027s directory before creating a pull request:\n\n- `make format` \u2013 run code formatters\n- `make lint` \u2013 run the linter\n- `make test` \u2013 execute the test suite\n\nTo run a particular test file or to pass additional pytest options you can specify the `TEST` variable:\n\n```txt\nTEST=path/to/test.py make test\n```\n\nOther pytest arguments can also be supplied inside the `TEST` variable.\n\n## Direction: LangGraph is a runtime\n\nLangGraph is consolidating as the low-level runtime for agents and workflows:\ngraph execution, checkpointing, streaming, and interrupt/resume. Critical\nproduction systems and agent harnesses run on it, so correctness and stability\ncome first. It is moving away from being a friendly SDK for building agents\ndirectly; agent development belongs one layer up, on a harness \u2014 Deep Agents\n(github.com/langchain-ai/deepagents, a separate repo) is the recommended one.\n\nOptimize contributions for runtime correctness, reliability, performance, and\nsimplicity \u2014 not for the shortest agent example.\n\n- One way to do each thing. A change never adds a way; removals are always\n  deliberate (see below). The number of ways only goes down. No aliases,\n  overloads, extra accepted types, implicit defaults, or customization hooks\n  for convenience: ergonomics alone never justify new public surface.\n- The mandate applies to everything that implements runtime behavior, in\n  whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`),\n  the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The\n  client SDKs and CLI stay ergonomic but are thin, faithful clients, never a\n  second implementation of runtime behavior.\n- Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`,\n  `langgraph-cua`) are maintenance-only: fix bugs, don\u0027t add agent features.\n  New examples and docs that build agents should use Deep Agents.\n- Remove deliberately, not opportunistically. Removing or changing public\n  behavior must be the stated purpose of the PR and go through the deprecation\n  process \u2014 replacement in place, removal version recorded, migration note.\n  Never drop a default or overload as a side effect of an unrelated change.\n- Behavior changes land in Python and JS together (the implementations live in\n  separate repos; note in the PR when the other one needs a matching change).\n- If a task asks for something this section rules out, say so and propose the\n  runtime-level or harness-level alternative instead of quietly implementing it.\n\n## Libraries\n\nThe repository contains several Python and JavaScript/TypeScript libraries.\nBelow is a high-level overview:\n\n- **checkpoint** \u2013 base interfaces for LangGraph checkpointers.\n- **checkpoint-postgres** \u2013 Postgres implementation of the checkpoint saver.\n- **checkpoint-sqlite** \u2013 SQLite implementation of the checkpoint saver.\n- **cli** \u2013 official command-line interface for LangGraph.\n- **langgraph** \u2013 core framework for building stateful, multi-actor agents.\n- **prebuilt** \u2013 high-level APIs for creating and running agents and tools.\n- **sdk-js** \u2013 JS/TS SDK for interacting with the LangGraph REST API.\n- **sdk-py** \u2013 Python SDK for the LangGraph Server API.\n\n### Dependency map\n\nThe diagram below lists downstream libraries for each production dependency as\ndeclared in that library\u0027s `pyproject.toml` (or `package.json`).\n\n```text\ncheckpoint\n\u251c\u2500\u2500 checkpoint-postgres\n\u251c\u2500\u2500 checkpoint-sqlite\n\u251c\u2500\u2500 prebuilt\n\u2514\u2500\u2500 langgraph\n\nprebuilt\n\u2514\u2500\u2500 langgraph\n\nsdk-py\n\u251c\u2500\u2500 langgraph\n\u2514\u2500\u2500 cli\n\nsdk-js (standalone)\n```\n\nChanges to a library may impact all of its dependents shown above.\n\n- Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.\n", "schema_version": "1.0", "score": 9.0}</script>
+  <script id="review-binding" type="application/json">{"findings_sha256": "e8ec78d31d62d40363c19b48224172b2b89ab847141b5fd5cf96bf57d7444876"}</script>
+  <script>(() => {
+  "use strict";
+
+  const reviewNode = document.getElementById("review-data");
+  const statusNode = document.getElementById("decision-status");
+  const downloadButton = document.getElementById("download-decisions");
+  const review = JSON.parse(reviewNode.textContent);
+  const binding = JSON.parse(document.getElementById("review-binding").textContent);
+  const groups = Array.from(document.querySelectorAll(".decision-group[data-suggestion-id]"));
+
+  function selectedDecisions() {
+    return groups.flatMap((group) => {
+      const choice = group.querySelector('input[type="radio"]:checked')?.value;
+      if (choice !== "apply" && choice !== "reject") return [];
+      return [{ suggestion_id: group.dataset.suggestionId, choice }];
+    });
+  }
+
+  function updateStatus() {
+    const decisions = selectedDecisions();
+    const applied = decisions.filter((decision) => decision.choice === "apply").length;
+    const rejected = decisions.filter((decision) => decision.choice === "reject").length;
+    const undecided = groups.length - decisions.length;
+
+    if (groups.length === 0) {
+      statusNode.textContent = "There are no suggested changes to decide.";
+      return;
+    }
+
+    statusNode.textContent = `${undecided} undecided; ${applied} marked Apply; ${rejected} marked Reject.`;
+  }
+
+  document.querySelectorAll(".decision-group input[type=radio]").forEach((radio) => {
+    radio.addEventListener("change", updateStatus);
+  });
+
+  downloadButton.addEventListener("click", () => {
+    const decisionsFile = {
+      schema_version: "1.0",
+      review_id: review.review_id,
+      prompt_sha256: review.prompt_sha256,
+      findings_sha256: binding.findings_sha256,
+      decisions: selectedDecisions(),
+    };
+    const blob = new Blob([`${JSON.stringify(decisionsFile, null, 2)}\n`], {
+      type: "application/json;charset=utf-8",
+    });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const safeReviewId = String(review.review_id).replace(/[^a-zA-Z0-9_-]/g, "_");
+    link.href = downloadUrl;
+    link.download = `decisions-${safeReviewId}.json`;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  });
+
+  updateStatus();
+})();
+</script>
+</body>
+</html>

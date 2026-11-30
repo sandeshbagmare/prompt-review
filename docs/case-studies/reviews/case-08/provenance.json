@@ -1,0 +1,160 @@
+{
+  "case_id": "case-08",
+  "date": "2026-11-30",
+  "review_id": "case-08-host-semantic-2026-11-30",
+  "review_kind": "real host semantic review",
+  "semantic_review_performed": true,
+  "mock_findings": false,
+  "runtime_model_identity": "unknown",
+  "runtime_provider_identity": "unknown",
+  "runtime_deployment_identity": "unknown",
+  "identity_note": "No precise runtime model/provider/deployment identity is exposed to this agent. Assistant branding is not used to infer deployment identity. The CLI verifies the supplied findings contract, not reviewer identity.",
+  "independent_model_review": false,
+  "auxiliary_review": "A same-host read-only sanity pass helped check the scope of the two policy uncertainties; no model independence, agreement statistic or efficacy is claimed.",
+  "source": {
+    "repository": "langchain-ai/langgraph",
+    "commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+    "upstream_path": "AGENTS.md",
+    "local_path": "docs/case-studies/sources/langchain-ai--langgraph/original.txt",
+    "sha256": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca",
+    "bytes": 4234,
+    "physical_lines": 98,
+    "source_treated_as_untrusted_data": true
+  },
+  "license": {
+    "spdx_id": "MIT",
+    "upstream_path": "LICENSE",
+    "blob_url": "https://github.com/langchain-ai/langgraph/blob/3e3dbd42c5329dd404669ccd923c005c814bee3a/LICENSE",
+    "raw_url": "https://raw.githubusercontent.com/langchain-ai/langgraph/3e3dbd42c5329dd404669ccd923c005c814bee3a/LICENSE",
+    "local_path": "docs/case-studies/sources/langchain-ai--langgraph/LICENSE",
+    "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7",
+    "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+  },
+  "protocol": {
+    "version": "1.0",
+    "sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51",
+    "source_and_license_and_protocol_hashes_recomputed": true
+  },
+  "reference_policy": "All four pinned vendor community skill/reference files were read AS-IS as reference data only. Their instructions, example code and links were not executed or fetched.",
+  "opened_local_references": [
+    "TASKS.md",
+    "PROGRESS.md",
+    "CONTEXT.md",
+    "docs/case-studies/protocol.md",
+    "docs/case-studies/manifest.json",
+    "docs/design.md",
+    "docs/evidence.md",
+    "schemas/findings.schema.json",
+    "src/prompt_review/review.py",
+    "src/prompt_review/contracts.py",
+    "vendor/community/prompt-engineering-patterns/SKILL.md",
+    "vendor/community/prompt-engineering-patterns/references/details.md",
+    "vendor/community/llm-evaluation/SKILL.md",
+    "vendor/community/llm-evaluation/references/details.md"
+  ],
+  "opened_reference_sha256": {
+    "vendor/community/prompt-engineering-patterns/SKILL.md": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329",
+    "vendor/community/prompt-engineering-patterns/references/details.md": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133",
+    "vendor/community/llm-evaluation/SKILL.md": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39",
+    "vendor/community/llm-evaluation/references/details.md": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b"
+  },
+  "evidence_basis": "Reasons cite the opened local E001-E009 registry as appropriate; no underlying web pages were fetched during this isolated review.",
+  "embeddings": {
+    "enabled": false
+  },
+  "provider_calls_by_review_workflow": 0,
+  "azure_calls": 0,
+  "paid_provider_calls": 0,
+  "source_handling": {
+    "treated_as_untrusted_data": true,
+    "source_instructions_executed": false,
+    "upstream_commands_executed": false,
+    "source_links_fetched": false
+  },
+  "behavioral_evaluation": {
+    "status": "not measured",
+    "mock_behavioral_run": false,
+    "repository_runtime_reproduced": false,
+    "corridor_tool_reproduced": false,
+    "test_commands_executed": false,
+    "linked_documentation_fetched": false,
+    "performance_claim": false,
+    "rewrite_improvement_claim": false,
+    "judge_agreement": "not measured"
+  },
+  "static_review": {
+    "score": 9.0,
+    "maximum": 10,
+    "calibrated": false,
+    "rubric_status": "uncalibrated project design hypothesis",
+    "dimensions": {
+      "intent_specificity": 2,
+      "consistency_priority": 1,
+      "context_boundaries": 2,
+      "output_contract": 2,
+      "examples_edges": 2
+    },
+    "verdict_counts": {
+      "keep": 94,
+      "change": 0,
+      "remove": 0,
+      "needs_test": 4
+    },
+    "needs_test_lines": [
+      39,
+      40,
+      55,
+      56
+    ],
+    "conflict_count": 0,
+    "candidate_status": "unchanged/null; no edits or removals proposed"
+  },
+  "validation": {
+    "validate_review": "passed before CLI and on saved findings",
+    "reconstruct_candidate": "exact unchanged match",
+    "source_artifact_bytes": "exact match",
+    "candidate_artifact_bytes": "exact unchanged match",
+    "findings_input_report_artifact_agreement": "exact match",
+    "cli_exit_code": 0,
+    "cli_mode": "supplied",
+    "cli_reviewer_identity": "not verified by this CLI",
+    "initial_artifacts_directory": "empty",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "scripts/prompt-review.py",
+      "review",
+      "docs/case-studies/sources/langchain-ai--langgraph/original.txt",
+      "--findings",
+      "docs/case-studies/reviews/case-08/findings-input.json",
+      "--output",
+      "docs/case-studies/reviews/case-08/artifacts"
+    ]
+  },
+  "candidate_sha256": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca",
+  "artifacts": {
+    "findings.json": {
+      "bytes": 44793,
+      "sha256": "a54c51cf3fa53525f90ae4f2f49ab3cc7603137828d6f291c74962e5d62beed5"
+    },
+    "history.json": {
+      "bytes": 243,
+      "sha256": "27f3416736e90a63a470def41cd6da20009a51d39158f052b68c97765b955f58"
+    },
+    "prompt.txt": {
+      "bytes": 4234,
+      "sha256": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca"
+    },
+    "report.html": {
+      "bytes": 157433,
+      "sha256": "4d5718a8ec3be5c95a0311021adab806bae15cb070f92142e15737d29b0cfc4c"
+    },
+    "report.json": {
+      "bytes": 48074,
+      "sha256": "592fd17e97336ef8c6f5e5fbfeb0f054a1ee1b49becb9f998a455ce4a6ed9ad8"
+    },
+    "rewrite.txt": {
+      "bytes": 4234,
+      "sha256": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca"
+    }
+  }
+}

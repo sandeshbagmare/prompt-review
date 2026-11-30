@@ -1,0 +1,14 @@
+{
+  "snapshot_and_license_hashes_match_manifest": true,
+  "protocol_hash_matches_frozen_manifest": true,
+  "physical_lines_exactly_covered": 5,
+  "review_validate_review": "passed before save and after CLI render",
+  "candidate_reconstruct_candidate": "passed; no changes or removals",
+  "candidate_byte_identical_to_original": true,
+  "rendered_findings_equal_input": true,
+  "literal_control_tokens_html_escaped": true,
+  "cli_exit_code": 0,
+  "cli_mode": "supplied",
+  "cli_provider_calls": 0,
+  "behavior_test_run": false
+}

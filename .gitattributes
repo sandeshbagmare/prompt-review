@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Frozen inputs and report bindings must retain their exact upstream bytes.
+vendor/community/** -text -whitespace
+docs/case-studies/** -text -whitespace
+examples/** -text whitespace=cr-at-eol

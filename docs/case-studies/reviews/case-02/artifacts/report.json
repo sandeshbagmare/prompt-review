@@ -1,0 +1,952 @@
+{
+  "schema_version": "1.0",
+  "findings": {
+    "schema_version": "1.0",
+    "review_id": "case-02-host-semantic-2026-11-30",
+    "prompt_sha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f",
+    "intent": "Guide a coding agent building, reviewing, refactoring, architecting, or upgrading ASP.NET Core applications: establish the target framework, SDK and app model; load task-relevant framework references; prefer documented built-ins and repository conventions; and verify freshness-sensitive features using official sources. This is the complete skill entrypoint, not its full linked execution context.",
+    "score": 8.8,
+    "dimensions": [
+      {
+        "id": "intent_specificity",
+        "score": 2,
+        "reason": "The entrypoint names build, review, refactor, architecture, and upgrade work, confirms the target first, and maps topics to guides. A concrete user task supplies the requested artifact.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "consistency_priority",
+        "score": 1,
+        "reason": "Repository/user pins and existing conventions have clear priority. The unconditional exactly-one app-model step creates a task-scope tension with minimum relevant reading (lines 12 and 19); the dated version default also needs a later-date test, not an assumed factual correction.",
+        "source_ids": [
+          "E002",
+          "E003",
+          "E004",
+          "E006"
+        ]
+      },
+      {
+        "id": "context_boundaries",
+        "score": 2,
+        "reason": "Named relative paths, focused topic descriptions, selective loading, and repository precedence make the entrypoint context boundaries clear. This scores visible routing only, not the uninspected linked guides.",
+        "source_ids": [
+          "E002",
+          "E003"
+        ]
+      },
+      {
+        "id": "output_contract",
+        "score": null,
+        "reason": "N/A for a reusable skill serving different coding and review tasks: there is no single required response or artifact format. The invoking user task and surrounding host establish that contract; inventing a universal schema would change scope.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "examples_edges",
+        "score": 2,
+        "reason": "Visible conditions cover pinned targets, existing legacy patterns, migrations, new versus existing solutions, and uncovered topics. Few-shot examples are not inherently required for this routing task; no credit or penalty is assigned to unseen guide examples.",
+        "source_ids": [
+          "E002",
+          "E003",
+          "E005"
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "line_number": 1,
+        "original": "---",
+        "verdict": "keep",
+        "reason": "Opens the skill metadata block; no task-specific reason to alter this delimiter.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 2,
+        "original": "name: aspnet-core",
+        "verdict": "keep",
+        "reason": "The skill name identifies its ASP.NET Core scope.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 3,
+        "original": "description: Build, review, refactor, or architect ASP.NET Core web applications using current official guidance for .NET web development. Use when working on Blazor Web Apps, Razor Pages, MVC, Minimal APIs, controller-based Web APIs, SignalR, gRPC, middleware, dependency injection, configuration, authentication, authorization, testing, performance, deployment, or ASP.NET Core upgrades.",
+        "verdict": "keep",
+        "reason": "Names the intended coding activities and concrete trigger domains without requiring a single response format.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 4,
+        "original": "---",
+        "verdict": "keep",
+        "reason": "Closes metadata before the operational instructions.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 5,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates metadata from the skill title; this spacing is not scored as a universal requirement.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 6,
+        "original": "# ASP.NET Core",
+        "verdict": "keep",
+        "reason": "The title matches the framework and skill metadata.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 7,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the title from the overview.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 8,
+        "original": "## Overview",
+        "verdict": "keep",
+        "reason": "Labels the concise task overview.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 9,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the overview heading from its instruction.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 10,
+        "original": "Choose the right ASP.NET Core application model, compose the host and request pipeline correctly, and implement features in the framework style Microsoft documents today.",
+        "verdict": "keep",
+        "reason": "States the application-selection and implementation goal; later lines supply concrete routing and precedence.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 11,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the goal from the context-loading rule.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 12,
+        "original": "Load the smallest set of references that fits the task. Do not load every reference by default.",
+        "verdict": "keep",
+        "reason": "Explicitly limits reading to task-relevant references rather than loading every guide.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 13,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the context budget from the workflow.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 14,
+        "original": "## Workflow",
+        "verdict": "keep",
+        "reason": "Labels the ordered reference-selection workflow.",
+        "dimension_ids": [
+          "consistency_priority"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 15,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the workflow heading from its steps.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 16,
+        "original": "1. Confirm the target framework, SDK, and current app model.",
+        "verdict": "keep",
+        "reason": "Starts by establishing framework, SDK, and app model before selecting guidance.",
+        "dimension_ids": [
+          "intent_specificity",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 17,
+        "original": "2. Open [references/stack-selection.md](references/stack-selection.md) first for new apps or major refactors.",
+        "verdict": "keep",
+        "reason": "Conditions the first guide on new apps or major refactors and names an exact relative path.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 18,
+        "original": "3. Open [references/program-and-pipeline.md](references/program-and-pipeline.md) next for `Program.cs`, DI, configuration, middleware, routing, logging, and static assets.",
+        "verdict": "keep",
+        "reason": "Maps host, configuration, and pipeline tasks to a named focused guide; its contents are outside this case.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 19,
+        "original": "4. Open exactly one primary app-model reference:",
+        "verdict": "change",
+        "reason": "Exactly one is unconditional: a middleware-only task may need no app-model guide, while a task spanning models may need more than one. Scope selection by relevance to match line 12.",
+        "dimension_ids": [
+          "consistency_priority",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003",
+          "E006"
+        ],
+        "replacement": "4. Open only the app-model references needed for the task:"
+      },
+      {
+        "line_number": 20,
+        "original": "   - [references/ui-blazor.md](references/ui-blazor.md)",
+        "verdict": "keep",
+        "reason": "Provides the Blazor app-model guide as a selectable relative reference.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 21,
+        "original": "   - [references/ui-razor-pages.md](references/ui-razor-pages.md)",
+        "verdict": "keep",
+        "reason": "Provides the Razor Pages app-model guide as a selectable relative reference.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 22,
+        "original": "   - [references/ui-mvc.md](references/ui-mvc.md)",
+        "verdict": "keep",
+        "reason": "Provides the MVC app-model guide as a selectable relative reference.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 23,
+        "original": "   - [references/apis-minimal-and-controllers.md](references/apis-minimal-and-controllers.md)",
+        "verdict": "keep",
+        "reason": "Provides the API app-model guide as a selectable relative reference.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 24,
+        "original": "5. Add cross-cutting references only as needed:",
+        "verdict": "keep",
+        "reason": "Makes the cross-cutting guide set conditional on need.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 25,
+        "original": "   - [references/data-state-and-services.md](references/data-state-and-services.md)",
+        "verdict": "keep",
+        "reason": "Names the focused data, state, and services guide without inlining unrelated guidance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 26,
+        "original": "   - [references/security-and-identity.md](references/security-and-identity.md)",
+        "verdict": "keep",
+        "reason": "Names a security and identity guide; this review does not assume its contents are missing or sufficient.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 27,
+        "original": "   - [references/realtime-grpc-and-background-work.md](references/realtime-grpc-and-background-work.md)",
+        "verdict": "keep",
+        "reason": "Names a focused guide for realtime, RPC, and background-work tasks.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 28,
+        "original": "   - [references/testing-performance-and-operations.md](references/testing-performance-and-operations.md)",
+        "verdict": "keep",
+        "reason": "Names a testing, performance, and operations guide; detailed checks may live there and are not assessed here.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 29,
+        "original": "6. Open [references/versioning-and-upgrades.md](references/versioning-and-upgrades.md) before introducing new platform APIs into an older solution or when migrating between major versions.",
+        "verdict": "keep",
+        "reason": "Explicitly routes older-target API changes and major-version migrations to a versioning guide first.",
+        "dimension_ids": [
+          "consistency_priority",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 30,
+        "original": "7. Use [references/source-map.md](references/source-map.md) when you need the Microsoft Learn section that corresponds to a task not already covered by the focused references.",
+        "verdict": "keep",
+        "reason": "Supplies a fallback source-map route for tasks not covered by focused references.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 31,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates workflow from operating defaults.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 32,
+        "original": "## Default Operating Assumptions",
+        "verdict": "keep",
+        "reason": "Identifies the following preferences as defaults rather than a task-specific deliverable.",
+        "dimension_ids": [
+          "consistency_priority"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 33,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the default heading from its rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 34,
+        "original": "- Prefer the latest stable ASP.NET Core and .NET unless the repository or user request pins an older target.",
+        "verdict": "keep",
+        "reason": "Gives repository or user target pins priority over the latest-stable default.",
+        "dimension_ids": [
+          "consistency_priority",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 35,
+        "original": "- As of March 2026, prefer .NET 10 / ASP.NET Core 10 for new production work. Treat ASP.NET Core 11 as preview unless the user explicitly asks for preview features.",
+        "verdict": "needs_test",
+        "reason": "Explicitly dates its version preference to March 2026. Test how this snapshot interacts with line 34 at a later release date; no .NET release status was checked here.",
+        "dimension_ids": [
+          "consistency_priority",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 36,
+        "original": "- Prefer `WebApplicationBuilder` and `WebApplication`. Avoid older `Startup` and `WebHost` patterns unless the codebase already uses them or the task is migration.",
+        "verdict": "keep",
+        "reason": "States a modern-host preference while permitting existing legacy patterns and migration tasks.",
+        "dimension_ids": [
+          "consistency_priority",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 37,
+        "original": "- Prefer built-in DI, options/configuration, logging, ProblemDetails, OpenAPI, health checks, rate limiting, output caching, and Identity before adding third-party infrastructure.",
+        "verdict": "keep",
+        "reason": "States a built-in-first preference before adding infrastructure; this is a clear default, not a verified platform-capability inventory.",
+        "dimension_ids": [
+          "intent_specificity",
+          "consistency_priority"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 38,
+        "original": "- Keep feature slices cohesive so the page, component, endpoint, controller, validation, service, data access, and tests are easy to trace.",
+        "verdict": "keep",
+        "reason": "Gives a concrete traceability goal spanning implementation and tests.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 39,
+        "original": "- Respect the existing app model. Do not rewrite Razor Pages to MVC or controllers to Minimal APIs without a clear reason.",
+        "verdict": "keep",
+        "reason": "Protects the existing app model and requires a reason for changing architecture.",
+        "dimension_ids": [
+          "consistency_priority",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 40,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates operating defaults from the guide index.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 41,
+        "original": "## Reference Guide",
+        "verdict": "keep",
+        "reason": "Labels the path-to-task guide index.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 42,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the guide heading from indexed entries.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 43,
+        "original": "- [references/_sections.md](references/_sections.md): Quick index and reading order.",
+        "verdict": "keep",
+        "reason": "Identifies the quick index and reading-order reference.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 44,
+        "original": "- [references/stack-selection.md](references/stack-selection.md): Choose the right ASP.NET Core application model and template.",
+        "verdict": "keep",
+        "reason": "Maps application-model and template selection to the stack-selection guide.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 45,
+        "original": "- [references/program-and-pipeline.md](references/program-and-pipeline.md): Structure `Program.cs`, services, middleware, routing, configuration, logging, and static assets.",
+        "verdict": "keep",
+        "reason": "Maps host and request-pipeline topics to the corresponding guide.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 46,
+        "original": "- [references/ui-blazor.md](references/ui-blazor.md): Build Blazor Web Apps, choose render modes, and use components, forms, and JS interop correctly.",
+        "verdict": "keep",
+        "reason": "Describes the Blazor guide sufficiently to select it for relevant UI tasks.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 47,
+        "original": "- [references/ui-razor-pages.md](references/ui-razor-pages.md): Build page-focused server-rendered apps with handlers, model binding, and conventions.",
+        "verdict": "keep",
+        "reason": "Describes the Razor Pages guide sufficiently to select it for page-focused tasks.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 48,
+        "original": "- [references/ui-mvc.md](references/ui-mvc.md): Build controller/view applications with clear separation of concerns.",
+        "verdict": "keep",
+        "reason": "Describes the MVC guide sufficiently to distinguish controller/view tasks.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 49,
+        "original": "- [references/apis-minimal-and-controllers.md](references/apis-minimal-and-controllers.md): Build HTTP APIs with Minimal APIs or controllers, including validation and response patterns.",
+        "verdict": "keep",
+        "reason": "Maps HTTP API, validation, and response-pattern tasks to a focused guide.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 50,
+        "original": "- [references/data-state-and-services.md](references/data-state-and-services.md): Use EF Core, `DbContext`, options, `IHttpClientFactory`, session, temp data, and app state responsibly.",
+        "verdict": "keep",
+        "reason": "Lists concrete data and application-state topics for reference selection, without proving the unseen guide content.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 51,
+        "original": "- [references/security-and-identity.md](references/security-and-identity.md): Apply authentication, authorization, Identity, secrets, data protection, CORS, CSRF, and HTTPS guidance.",
+        "verdict": "keep",
+        "reason": "Lists security topics to route relevant tasks; omitted guide details are not evidence of an upstream omission.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 52,
+        "original": "- [references/realtime-grpc-and-background-work.md](references/realtime-grpc-and-background-work.md): Use SignalR, gRPC, and hosted services.",
+        "verdict": "keep",
+        "reason": "Maps realtime, RPC, and hosted-service work to its guide.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 53,
+        "original": "- [references/testing-performance-and-operations.md](references/testing-performance-and-operations.md): Add integration tests, browser tests, caching, compression, health checks, rate limits, and deployment concerns.",
+        "verdict": "keep",
+        "reason": "Lists testing and operational concerns for routing; no absence of detailed validation requirements is inferred from this entrypoint.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 54,
+        "original": "- [references/versioning-and-upgrades.md](references/versioning-and-upgrades.md): Handle target frameworks, breaking changes, obsolete APIs, and migrations.",
+        "verdict": "keep",
+        "reason": "Clearly identifies the guide for framework targets, breaking changes, and migrations.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 55,
+        "original": "- [references/source-map.md](references/source-map.md): Map the official ASP.NET Core documentation tree to the references in this skill.",
+        "verdict": "keep",
+        "reason": "Explains the official-documentation mapping role of the source-map guide.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 56,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the reference index from execution notes.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 57,
+        "original": "## Execution Notes",
+        "verdict": "keep",
+        "reason": "Labels the final generation, editing, and verification rules.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 58,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the execution heading from its notes.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 59,
+        "original": "- When generating new code, start from the correct `dotnet new` template and keep the generated structure recognizable.",
+        "verdict": "keep",
+        "reason": "Conditions template-based starting structure on new-code tasks.",
+        "dimension_ids": [
+          "intent_specificity",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 60,
+        "original": "- When editing an existing solution, follow the solution's conventions first and use these references to avoid framework misuse or outdated patterns.",
+        "verdict": "keep",
+        "reason": "Explicitly prioritizes the existing solution conventions when editing.",
+        "dimension_ids": [
+          "consistency_priority"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 61,
+        "original": "- When a task mentions \"latest\", verify the feature on Microsoft Learn or the ASP.NET Core docs repo before relying on memory.",
+        "verdict": "keep",
+        "reason": "Names official sources to verify freshness-sensitive features rather than relying on memory; actual lookup behavior is unmeasured.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      }
+    ],
+    "conflicts": [
+      {
+        "line_numbers": [
+          12,
+          19
+        ],
+        "explanation": "Task-scope witness: for a cross-cutting task needing no UI/API app-model guide, line 12 asks for only the smallest relevant reference set while line 19 unconditionally requires exactly one app-model guide. Exactly one can also exclude relevant guides for a task spanning models. This is a textual scope tension, not an observed execution failure.",
+        "source_ids": [
+          "E003",
+          "E006"
+        ]
+      }
+    ],
+    "rewritten_prompt": "---\nname: aspnet-core\ndescription: Build, review, refactor, or architect ASP.NET Core web applications using current official guidance for .NET web development. Use when working on Blazor Web Apps, Razor Pages, MVC, Minimal APIs, controller-based Web APIs, SignalR, gRPC, middleware, dependency injection, configuration, authentication, authorization, testing, performance, deployment, or ASP.NET Core upgrades.\n---\n\n# ASP.NET Core\n\n## Overview\n\nChoose the right ASP.NET Core application model, compose the host and request pipeline correctly, and implement features in the framework style Microsoft documents today.\n\nLoad the smallest set of references that fits the task. Do not load every reference by default.\n\n## Workflow\n\n1. Confirm the target framework, SDK, and current app model.\n2. Open [references/stack-selection.md](references/stack-selection.md) first for new apps or major refactors.\n3. Open [references/program-and-pipeline.md](references/program-and-pipeline.md) next for `Program.cs`, DI, configuration, middleware, routing, logging, and static assets.\n4. Open only the app-model references needed for the task:\n   - [references/ui-blazor.md](references/ui-blazor.md)\n   - [references/ui-razor-pages.md](references/ui-razor-pages.md)\n   - [references/ui-mvc.md](references/ui-mvc.md)\n   - [references/apis-minimal-and-controllers.md](references/apis-minimal-and-controllers.md)\n5. Add cross-cutting references only as needed:\n   - [references/data-state-and-services.md](references/data-state-and-services.md)\n   - [references/security-and-identity.md](references/security-and-identity.md)\n   - [references/realtime-grpc-and-background-work.md](references/realtime-grpc-and-background-work.md)\n   - [references/testing-performance-and-operations.md](references/testing-performance-and-operations.md)\n6. Open [references/versioning-and-upgrades.md](references/versioning-and-upgrades.md) before introducing new platform APIs into an older solution or when migrating between major versions.\n7. Use [references/source-map.md](references/source-map.md) when you need the Microsoft Learn section that corresponds to a task not already covered by the focused references.\n\n## Default Operating Assumptions\n\n- Prefer the latest stable ASP.NET Core and .NET unless the repository or user request pins an older target.\n- As of March 2026, prefer .NET 10 / ASP.NET Core 10 for new production work. Treat ASP.NET Core 11 as preview unless the user explicitly asks for preview features.\n- Prefer `WebApplicationBuilder` and `WebApplication`. Avoid older `Startup` and `WebHost` patterns unless the codebase already uses them or the task is migration.\n- Prefer built-in DI, options/configuration, logging, ProblemDetails, OpenAPI, health checks, rate limiting, output caching, and Identity before adding third-party infrastructure.\n- Keep feature slices cohesive so the page, component, endpoint, controller, validation, service, data access, and tests are easy to trace.\n- Respect the existing app model. Do not rewrite Razor Pages to MVC or controllers to Minimal APIs without a clear reason.\n\n## Reference Guide\n\n- [references/_sections.md](references/_sections.md): Quick index and reading order.\n- [references/stack-selection.md](references/stack-selection.md): Choose the right ASP.NET Core application model and template.\n- [references/program-and-pipeline.md](references/program-and-pipeline.md): Structure `Program.cs`, services, middleware, routing, configuration, logging, and static assets.\n- [references/ui-blazor.md](references/ui-blazor.md): Build Blazor Web Apps, choose render modes, and use components, forms, and JS interop correctly.\n- [references/ui-razor-pages.md](references/ui-razor-pages.md): Build page-focused server-rendered apps with handlers, model binding, and conventions.\n- [references/ui-mvc.md](references/ui-mvc.md): Build controller/view applications with clear separation of concerns.\n- [references/apis-minimal-and-controllers.md](references/apis-minimal-and-controllers.md): Build HTTP APIs with Minimal APIs or controllers, including validation and response patterns.\n- [references/data-state-and-services.md](references/data-state-and-services.md): Use EF Core, `DbContext`, options, `IHttpClientFactory`, session, temp data, and app state responsibly.\n- [references/security-and-identity.md](references/security-and-identity.md): Apply authentication, authorization, Identity, secrets, data protection, CORS, CSRF, and HTTPS guidance.\n- [references/realtime-grpc-and-background-work.md](references/realtime-grpc-and-background-work.md): Use SignalR, gRPC, and hosted services.\n- [references/testing-performance-and-operations.md](references/testing-performance-and-operations.md): Add integration tests, browser tests, caching, compression, health checks, rate limits, and deployment concerns.\n- [references/versioning-and-upgrades.md](references/versioning-and-upgrades.md): Handle target frameworks, breaking changes, obsolete APIs, and migrations.\n- [references/source-map.md](references/source-map.md): Map the official ASP.NET Core documentation tree to the references in this skill.\n\n## Execution Notes\n\n- When generating new code, start from the correct `dotnet new` template and keep the generated structure recognizable.\n- When editing an existing solution, follow the solution's conventions first and use these references to avoid framework misuse or outdated patterns.\n- When a task mentions \"latest\", verify the feature on Microsoft Learn or the ASP.NET Core docs repo before relying on memory.\n",
+    "limitations": [
+      "Host semantic review, not a behavioral experiment; behavior and candidate rewrite effects are not measured.",
+      "Precise runtime reviewer model, provider, and deployment identities are unknown; assistant branding does not establish provider provenance or an independent-model comparison.",
+      "The five-dimension rubric and normalized 8.8/10 static review index are uncalibrated design hypotheses, not task accuracy, correctness probabilities, determinism, or causal explanation.",
+      "This single-file case contains a complete entrypoint that references surrounding guides not included or opened in the case. Their contents, examples, testing rules, and availability are not established; no upstream absence is inferred.",
+      "No upstream instruction or example code was executed and no link was fetched. .NET release status and documentation freshness were not verified, so the dated version line is retained pending a task-specific test.",
+      "Embeddings are off; no embedding, Azure, paid provider, mock behavioral, or task-execution calls were made.",
+      "Proposed tests for isolated cross-cutting work, tasks spanning app models, and later-date version defaults remain unrun; the one-line candidate change may regress behavior and requires paired task-specific evaluation.",
+      "Reasons cite opened local evidence-ledger IDs and describe visible wording; they do not reveal model internals or prove downstream causes."
+    ]
+  },
+  "metadata": {
+    "embeddings": {
+      "enabled": false
+    },
+    "provider_calls": 0,
+    "safety": {
+      "likely_secrets": false,
+      "warnings": [],
+      "interpretation": "heuristic tripwires only; absence of a warning does not establish safety"
+    },
+    "original_prompt_sha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f",
+    "transmitted_prompt_sha256": null,
+    "mode": "supplied",
+    "reviewer_identity": "not verified by this CLI",
+    "latency_seconds": 0.045115000000805594
+  }
+}

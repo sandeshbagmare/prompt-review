@@ -1,0 +1,316 @@
+{
+  "repository": "pydantic/pydantic-ai",
+  "default_branch": "main",
+  "commit": "ff32d39cb19a58c4a6098925a4907c793ae597b9",
+  "repository_license_spdx": "MIT",
+  "tree_truncated": false,
+  "candidate_files": [
+    {
+      "path": ".github/pr-review-checks/prompts/general.md",
+      "size": 458,
+      "class": 2
+    },
+    {
+      "path": ".github/pr-review-checks/prompts/sandboxes.md",
+      "size": 939,
+      "class": 2
+    },
+    {
+      "path": ".github/pr-review-checks/prompts/security.md",
+      "size": 3979,
+      "class": 2
+    },
+    {
+      "path": ".github/pr-review-checks/prompts/shared.md",
+      "size": 2785,
+      "class": 2
+    },
+    {
+      "path": ".github/pr-review-checks/prompts/telemetry.md",
+      "size": 1378,
+      "class": 2
+    },
+    {
+      "path": ".github/pr-review-checks/prompts/tests-and-dependencies.md",
+      "size": 6027,
+      "class": 2
+    },
+    {
+      "path": ".github/pr-review-checks/prompts/ui.md",
+      "size": 2643,
+      "class": 2
+    },
+    {
+      "path": ".github/pr-review-checks/prompts/url-fetch.md",
+      "size": 1910,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-bug-hunter.md",
+      "size": 5613,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-docs-drift.md",
+      "size": 4525,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-provider-mapping-sweep.md",
+      "size": 5560,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-provider-parity-explore.md",
+      "size": 4277,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-regression-detector.md",
+      "size": 4967,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-roundtrip-sweep.md",
+      "size": 5717,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-stale-issues-finder.md",
+      "size": 11137,
+      "class": 2
+    },
+    {
+      "path": ".github/workflows/shared/prompts/pydantic-ai-streaming-resilience-sweep.md",
+      "size": 4508,
+      "class": 2
+    },
+    {
+      "path": "docs/AGENTS.md",
+      "size": 7588,
+      "class": 3
+    },
+    {
+      "path": "docs/harness/AGENTS.md",
+      "size": 929,
+      "class": 3
+    },
+    {
+      "path": "docs/model_aliases/AGENTS.md",
+      "size": 4238,
+      "class": 3
+    },
+    {
+      "path": "docs/realtime/AGENTS.md",
+      "size": 2672,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/AGENTS.md",
+      "size": 6079,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/capabilities/AGENTS.md",
+      "size": 3652,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/durable_exec/AGENTS.md",
+      "size": 11720,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/models/anthropic/AGENTS.md",
+      "size": 1118,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/models/openai/AGENTS.md",
+      "size": 1691,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/native_tools/AGENTS.md",
+      "size": 2169,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/profiles/AGENTS.md",
+      "size": 1824,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/providers/AGENTS.md",
+      "size": 685,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/realtime/AGENTS.md",
+      "size": 4497,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/toolsets/AGENTS.md",
+      "size": 1362,
+      "class": 3
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/ui/AGENTS.md",
+      "size": 11994,
+      "class": 3
+    },
+    {
+      "path": "src/pydantic_ai_harness/AGENTS.md",
+      "size": 11477,
+      "class": 3
+    },
+    {
+      "path": ".agents/skills/branch-context/SKILL.md",
+      "size": 11942,
+      "class": 5
+    },
+    {
+      "path": ".agents/skills/docs-parity-reviewer/SKILL.md",
+      "size": 5502,
+      "class": 5
+    },
+    {
+      "path": ".agents/skills/file-followup-issue/SKILL.md",
+      "size": 5821,
+      "class": 5
+    },
+    {
+      "path": ".agents/skills/i-have-adhd/SKILL.md",
+      "size": 5669,
+      "class": 5
+    },
+    {
+      "path": ".agents/skills/initialize-worktree/SKILL.md",
+      "size": 6009,
+      "class": 5
+    },
+    {
+      "path": ".agents/skills/pre-push-review/SKILL.md",
+      "size": 7233,
+      "class": 5
+    },
+    {
+      "path": ".agents/skills/refresh-issue-brief/SKILL.md",
+      "size": 5425,
+      "class": 5
+    },
+    {
+      "path": ".claude/skills/branch-context/SKILL.md",
+      "size": 47,
+      "class": 5
+    },
+    {
+      "path": ".claude/skills/testing-skill/SKILL.md",
+      "size": 3354,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-agno-to-pydantic-ai/SKILL.md",
+      "size": 8128,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-claude-agent-sdk-to-pydantic-ai/SKILL.md",
+      "size": 6405,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-google-adk-to-pydantic-ai/SKILL.md",
+      "size": 6240,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-langchain-to-pydantic-ai/SKILL.md",
+      "size": 10107,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-mastra-to-pydantic-ai/SKILL.md",
+      "size": 8067,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-openai-agents-sdk-to-pydantic-ai/SKILL.md",
+      "size": 7019,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-pi-to-pydantic-ai/SKILL.md",
+      "size": 8477,
+      "class": 5
+    },
+    {
+      "path": "pydantic_ai_slim/pydantic_ai/.agents/skills/migrating-vercel-ai-sdk-and-eve-to-pydantic-ai/SKILL.md",
+      "size": 9228,
+      "class": 5
+    },
+    {
+      "path": "src/pydantic_ai_harness/pydantic_ai_harness/.agents/skills/migrating-deep-agents-to-pydantic-ai-harness/SKILL.md",
+      "size": 6641,
+      "class": 5
+    }
+  ],
+  "license_paths": [
+    "LICENSE",
+    "clai/LICENSE",
+    "examples/LICENSE",
+    "pydantic_ai_slim/LICENSE",
+    "pydantic_evals/LICENSE",
+    "pydantic_graph/LICENSE",
+    "src/pydantic_ai_harness/LICENSE",
+    "src/pydantic_ai_pax/LICENSE",
+    "src/pydantic_clai2/LICENSE",
+    "tests/json_schema_test_suite/LICENSE"
+  ],
+  "status": "eligible_reserve_selected",
+  "exclusions": [],
+  "selected": {
+    "repository": "pydantic/pydantic-ai",
+    "commit": "ff32d39cb19a58c4a6098925a4907c793ae597b9",
+    "default_branch": "main",
+    "path": ".github/pr-review-checks/prompts/general.md",
+    "raw_url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/ff32d39cb19a58c4a6098925a4907c793ae597b9/.github/pr-review-checks/prompts/general.md",
+    "blob_url": "https://github.com/pydantic/pydantic-ai/blob/ff32d39cb19a58c4a6098925a4907c793ae597b9/.github/pr-review-checks/prompts/general.md",
+    "snapshot_path": "docs/case-studies/sources/reserve-pydantic-ai/prompt.md",
+    "sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6",
+    "physical_lines": 5,
+    "byte_count": 458,
+    "retrieved_at_utc": "2026-11-30T02:04:11.702729+00:00",
+    "category": "code-review prompt",
+    "selection_rationale": "First eligible file in the fixed first-reserve repository, using the frozen rank and case-insensitive lexicographic ordering. Complete prompt file retained unchanged.",
+    "license": {
+      "spdx_id": "MIT",
+      "path": "LICENSE",
+      "raw_url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/ff32d39cb19a58c4a6098925a4907c793ae597b9/LICENSE",
+      "url": "https://github.com/pydantic/pydantic-ai/blob/ff32d39cb19a58c4a6098925a4907c793ae597b9/LICENSE",
+      "snapshot_path": "docs/case-studies/sources/reserve-pydantic-ai/LICENSE",
+      "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "coverage": "Nearest ancestor licence in complete tree; no directory-specific licence is listed for .github/pr-review-checks/prompts/."
+    },
+    "limitations": [
+      "This prompt is a complete file but its repository review workflow and any additional shared instructions are not executed or reproduced as context.",
+      "Semantic review is not yet started; behavior and rewrite efficacy are not measured."
+    ],
+    "embeddings": {
+      "enabled": false
+    }
+  },
+  "verification": {
+    "passed": true,
+    "checks": [
+      "full 40-character commit SHA",
+      "prompt SHA-256 and byte count",
+      "licence SHA-256 and MIT grant",
+      "UTF-8 decode and frozen physical-line bounds",
+      "full non-truncated tree used for nearest-ancestor licence check",
+      "embedding mode off",
+      "original prompt and licence files stored unchanged"
+    ]
+  }
+}

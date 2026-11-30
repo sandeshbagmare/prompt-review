@@ -1,0 +1,18 @@
+[
+  {
+    "repository": "anthropics/skills",
+    "path": "skills/academy-guide/SKILL.md",
+    "physical_lines": 147,
+    "bytes": 7755,
+    "sha256": "f27992510c051355dfe68c92394d509af730da5298094ec86834ee40bbd31376",
+    "action": "excluded by frozen physical-line limit"
+  },
+  {
+    "repository": "microsoft/vscode",
+    "path": "extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+    "physical_lines": 25,
+    "bytes": 1392,
+    "sha256": "b601835f26138d7840354e6050c3b5579b930543d4d5f72c5f9b991518d44dd1",
+    "action": "saved higher-ranked eligible file after earlier raw rate-limit failure"
+  }
+]

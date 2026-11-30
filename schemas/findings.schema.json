@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "review_id": {"type": "string"},
+    "prompt_sha256": {"type": "string"},
+    "intent": {"type": "string"},
+    "score": {"type": ["number", "null"]},
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "enum": ["intent_specificity", "consistency_priority", "context_boundaries", "output_contract", "examples_edges"]},
+          "score": {"type": ["integer", "null"]},
+          "reason": {"type": "string"},
+          "source_ids": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["id", "score", "reason", "source_ids"]
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "line_number": {"type": "integer"},
+          "original": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["keep", "change", "remove", "needs_test"]},
+          "reason": {"type": "string"},
+          "dimension_ids": {"type": "array", "items": {"type": "string", "enum": ["intent_specificity", "consistency_priority", "context_boundaries", "output_contract", "examples_edges"]}},
+          "source_ids": {"type": "array", "items": {"type": "string"}},
+          "replacement": {"type": ["string", "null"]}
+        },
+        "required": ["line_number", "original", "verdict", "reason", "dimension_ids", "source_ids", "replacement"]
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "line_numbers": {"type": "array", "items": {"type": "integer"}},
+          "explanation": {"type": "string"},
+          "source_ids": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["line_numbers", "explanation", "source_ids"]
+      }
+    },
+    "rewritten_prompt": {"type": "string"},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["schema_version", "review_id", "prompt_sha256", "intent", "score", "dimensions", "lines", "conflicts", "rewritten_prompt", "limitations"]
+}

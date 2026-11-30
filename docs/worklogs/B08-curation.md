@@ -1,0 +1,15 @@
+# B08 — Frozen public-prompt case selection
+
+Owner: case_study_curator. Status: curation complete; semantic review and behavior evaluation are separate pending tasks. Shared task-board updates belong to root. Date: 2026-11-30.
+
+Read TASKS.md, PROGRESS.md, CONTEXT.md, design, implementation plan, R17, R20 and the evidence ledger before starting. Wrote `docs/case-studies/protocol.md` before fetching repository payloads; its frozen SHA-256 is `a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51`.
+
+The fixed ten-repository queue and reserve order, file-path classes, 5–100 physical-line bounds, 12,000-byte cap, compatible-licence list, outcome-retention rule, embedding-off setting and measurement limits were frozen before semantic scoring. This is an exploratory convenience sample, not a representative benchmark. The rubric and selection rules are explicit project policies. Evidence supporting the evaluation boundaries: E001–E009, E014–E017; R17's isolation/provenance checks and R20's requirement to freeze metrics and retain null/regression results.
+
+Queried public primary GitHub repository metadata, default-branch refs and complete recursive trees without credentials. Stored exact full prompt bytes from pinned commits and retained the nearest applicable ancestor licence notice. The initial concurrent raw-file batch hit HTTP 429 after saving nine candidate prompts; inspected saved files before recovery. Recovered the missing VS Code licence and higher-ranked eligible VS Code prompt via the public Contents API. No semantic review had started, and no score or rewrite outcome influenced selection. `sources/_retrieval-recovery.json` records the recovery. Full Apache 2.0 text accompanying Vercel's short notice was obtained from the Apache Software Foundation's primary licence URL.
+
+Promptflow had no file matching the frozen path classes/size range, so a delegated reserve collector selected the first fixed reserve, `pydantic/pydantic-ai`, with a complete five-line review prompt and MIT licence. Its discovery and integrity records are retained at `sources/_reserve-discovery.json`; the prompt's missing shared/workflow context is disclosed. The delegate wrote only its owned reserve files and did not score, rewrite, execute repository code or call a model.
+
+The final manifest contains ten distinct repositories and 404 physical lines, with full 40-character commit SHAs, source URLs, local snapshot paths, SHA-256, byte counts, line counts, licence/source hashes, selection rationale and context limits. All source/licence hashes and physical-line bounds were independently checked before handoff. Root was notified when the frozen selection became ready for isolated semantic reviewers.
+
+No product code or shared coordination file was edited. No dependency was installed, no downloaded config/script/hook was executed, no Azure/embedding/target/judge inference was called, no GitHub write or pull request was made, and no case-study improvement claim was produced. Source snapshots are licensed upstream material; this collection does not change their ownership or licences.

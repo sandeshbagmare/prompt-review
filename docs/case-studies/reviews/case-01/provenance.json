@@ -1,0 +1,94 @@
+{
+  "case_id": "case-01",
+  "date": "2026-11-30",
+  "review_id": "case-01-host-semantic-2026-11-30",
+  "review_kind": "real host semantic review",
+  "semantic_review_performed": true,
+  "mock_findings": false,
+  "runtime_model_identity": "unknown",
+  "runtime_provider_identity": "unknown",
+  "runtime_deployment_identity": "unknown",
+  "identity_note": "No precise provider/deployment identity is exposed to this review agent; assistant branding is not used to infer it.",
+  "independent_model_review": false,
+  "source": {
+    "repository": "anthropics/skills",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "upstream_path": "skills/brand-guidelines/SKILL.md",
+    "local_path": "docs/case-studies/sources/anthropics--skills/original.txt",
+    "sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+    "bytes": 2235,
+    "physical_lines": 73,
+    "source_treated_as_untrusted_data": true
+  },
+  "protocol": {
+    "version": "1.0",
+    "sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51"
+  },
+  "reference_policy": "Read pinned vendor files AS-IS as reference data only; no instructions or code in them were executed.",
+  "opened_local_references": [
+    "TASKS.md",
+    "PROGRESS.md",
+    "CONTEXT.md",
+    "docs/case-studies/protocol.md",
+    "docs/case-studies/manifest.json",
+    "docs/design.md",
+    "docs/evidence.md",
+    "schemas/findings.schema.json",
+    "src/prompt_review/review.py",
+    "src/prompt_review/contracts.py",
+    "vendor/community/prompt-engineering-patterns/SKILL.md",
+    "vendor/community/prompt-engineering-patterns/references/details.md",
+    "vendor/community/llm-evaluation/SKILL.md",
+    "vendor/community/llm-evaluation/references/details.md"
+  ],
+  "evidence_basis": "Opened local E001-E009 registry entries; no underlying web pages fetched in this isolated review.",
+  "embeddings": {
+    "enabled": false
+  },
+  "provider_calls_by_review_workflow": 0,
+  "azure_calls": 0,
+  "paid_provider_calls": 0,
+  "behavioral_evaluation": {
+    "status": "not measured",
+    "mock_behavioral_run": false,
+    "performance_claim": false,
+    "rewrite_improvement_claim": false,
+    "judge_agreement": "not measured"
+  },
+  "static_review": {
+    "score": 8.0,
+    "maximum": 10,
+    "calibrated": false,
+    "dimensions": {
+      "intent_specificity": 2,
+      "consistency_priority": 1,
+      "context_boundaries": 1,
+      "output_contract": 2,
+      "examples_edges": 2
+    },
+    "verdict_counts": {
+      "keep": 65,
+      "change": 1,
+      "remove": 0,
+      "needs_test": 7
+    },
+    "conflict_count": 0
+  },
+  "validation": {
+    "validate_review": "passed",
+    "reconstruct_candidate": "exact match",
+    "cli_exit_code": 0,
+    "cli_mode": "supplied",
+    "cli_reviewer_identity": "not verified by this CLI",
+    "command": [
+      "scripts/prompt-review.py",
+      "review",
+      "docs\\case-studies\\sources\\anthropics--skills\\original.txt",
+      "--findings",
+      "docs\\case-studies\\reviews\\case-01\\findings-input.json",
+      "--output",
+      "docs\\case-studies\\reviews\\case-01\\artifacts"
+    ]
+  },
+  "candidate_sha256": "6be95cf906ab55ef99fea2c3ba0d82174e5fc31f29382f66b46cd7fb3038f60f"
+}

@@ -1,0 +1,52 @@
+{
+  "review": {
+    "deployment": "REPLACE-WITH-REVIEW-DEPLOYMENT",
+    "api_base": "https://REPLACE-WITH-RESOURCE.openai.azure.com",
+    "api_version": "REPLACE-WITH-SUPPORTED-API-VERSION",
+    "cost_estimate": {
+      "amount_usd": null,
+      "status": "unknown",
+      "calls": 2,
+      "input_tokens": 65536,
+      "output_tokens": 4096,
+      "pricing_source": null,
+      "pricing_date": null
+    },
+    "settings": {
+      "max_tokens": 2048,
+      "temperature": 0
+    }
+  },
+  "harness": {
+    "deployment": "REPLACE-WITH-HARNESS-DEPLOYMENT",
+    "api_base": "https://REPLACE-WITH-RESOURCE.openai.azure.com",
+    "api_version": "REPLACE-WITH-SUPPORTED-API-VERSION",
+    "cost_estimate": {
+      "amount_usd": null,
+      "status": "unknown",
+      "calls": 9,
+      "input_tokens": 9000,
+      "output_tokens": 2304,
+      "pricing_source": null,
+      "pricing_date": null
+    },
+    "settings": {
+      "max_tokens": 256,
+      "temperature": 0
+    }
+  },
+  "embeddings": {
+    "deployment": "REPLACE-WITH-EMBEDDINGS-DEPLOYMENT",
+    "api_base": "https://REPLACE-WITH-RESOURCE.openai.azure.com",
+    "api_version": "REPLACE-WITH-SUPPORTED-API-VERSION",
+    "cost_estimate": {
+      "amount_usd": null,
+      "status": "unknown",
+      "calls": 1,
+      "input_tokens": 4096,
+      "output_tokens": 0,
+      "pricing_source": null,
+      "pricing_date": null
+    }
+  }
+}

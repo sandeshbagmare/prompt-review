@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "findings": {
+    "schema_version": "1.0",
+    "review_id": "case-10-host-semantic-2026-11-30",
+    "prompt_sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6",
+    "intent": "Review every supplied file against shared issue classes and the named threat-model boundaries; for GitHub workflows and actions, flag changes that let pull-request code or text use job-held secrets, write tokens, or model tools. This is a focused check composed with caller-supplied review context, not a standalone review system.",
+    "score": 9.0,
+    "dimensions": [
+      {
+        "id": "intent_specificity",
+        "score": 2,
+        "reason": "The check names all listed files, the relevant threat-model sections, the CI/action subset, and the capability escalation to flag. Shared issue classes are caller context, not reproduced here.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "consistency_priority",
+        "score": 2,
+        "reason": "Applying shared classes to all files and adding boundary checks for CI/action jobs are compatible obligations; no visible instruction pair conflicts. Compatibility with the unreproduced parent instructions is unassessed.",
+        "source_ids": [
+          "E002",
+          "E006"
+        ]
+      },
+      {
+        "id": "context_boundaries",
+        "score": 2,
+        "reason": "The text explicitly separates pull-request code or text from job-held secrets, write tokens, and model tools, and points to named boundary sections. The supplied file list and threat-model contents were not available for verification.",
+        "source_ids": [
+          "E003",
+          "E007"
+        ]
+      },
+      {
+        "id": "output_contract",
+        "score": 1,
+        "reason": "\"Flag a change\" gives a reporting action but this file does not state a finding representation. The composed caller may supply it; this rates only local explicitness, not an established upstream defect.",
+        "source_ids": [
+          "E002",
+          "E004"
+        ]
+      },
+      {
+        "id": "examples_edges",
+        "score": 2,
+        "reason": "The workflow/action path condition and PR-content capability escalation specify a concrete security edge case. Extra demonstrations are not required for this focused check; coverage still needs task-specific tests.",
+        "source_ids": [
+          "E002",
+          "E004"
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "line_number": 1,
+        "original": "## This check",
+        "verdict": "keep",
+        "reason": "The heading identifies this section as a focused check within a larger review prompt.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 2,
+        "original": "",
+        "verdict": "keep",
+        "reason": "The blank line separates the heading from the check without adding an obligation; no formatting defect is evident.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 3,
+        "original": "Apply the classes above to every listed file. Also check each boundary in `THREAT_MODEL.md` \"Core boundaries\" and \"Harness and CLI execution boundaries\" that a listed file crosses.",
+        "verdict": "needs_test",
+        "reason": "The all-file scope and named boundary checks are clear. Whether \"classes above\", the file list, and the cited threat-model sections are supplied and interpreted correctly requires the missing caller context; preserve the line rather than invent replacements.",
+        "dimension_ids": [
+          "intent_specificity",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 4,
+        "original": "",
+        "verdict": "keep",
+        "reason": "The blank line separates the general file check from the CI/action-specific condition; no change is justified.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 5,
+        "original": "For files under `.github/workflows/` and `.github/actions/`, hold each job to `THREAT_MODEL.md` \"Repository CI and agentic workflows\". Flag a change that lets code or text from a pull request act with a secret, a write token or a model tool that the job holds.",
+        "verdict": "keep",
+        "reason": "The path-scoped rule identifies the dangerous trust crossing and capabilities to flag. Retain this concrete condition; the cited threat-model policy and actual review behavior remain unverified.",
+        "dimension_ids": [
+          "intent_specificity",
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E007"
+        ],
+        "replacement": null
+      }
+    ],
+    "conflicts": [],
+    "rewritten_prompt": "## This check\n\nApply the classes above to every listed file. Also check each boundary in `THREAT_MODEL.md` \"Core boundaries\" and \"Harness and CLI execution boundaries\" that a listed file crosses.\n\nFor files under `.github/workflows/` and `.github/actions/`, hold each job to `THREAT_MODEL.md` \"Repository CI and agentic workflows\". Flag a change that lets code or text from a pull request act with a secret, a write token or a model tool that the job holds.\n",
+    "limitations": [
+      "Host semantic review only. The precise provider/model/deployment runtime identity is unknown; assistant branding is not treated as deployment evidence.",
+      "The 9.0/10 static review index uses the project five-dimension 0/1/2/N/A rubric and normalization. It is an uncalibrated design hypothesis, not measured accuracy, a probability, determinism, or a causal explanation.",
+      "Only the complete five-line selected file was reviewed. Shared classes above, listed files or diffs, the threat-model document, surrounding prompt, and review-output schema are not reproduced; their absence in this snapshot is not evidence of an upstream omission.",
+      "The candidate is byte-identical to the original because no local wording change is justified. No rewrite benefit or prompt efficacy is claimed.",
+      "Embeddings were off. No Azure call, behavior mock, upstream execution, link fetching, behavioral comparison, or independent-model evaluation was performed. Behavior, judge agreement, and rewrite efficacy are not measured.",
+      "Evidence IDs support task-specific review principles; they do not prove this score or any downstream effect. Line reasons are observable editorial judgments, not internal model explanations.",
+      "This case belongs to a frozen convenience sample of ten public repositories and does not establish prevalence, a leaderboard, or generalizable improvement."
+    ]
+  },
+  "metadata": {
+    "embeddings": {
+      "enabled": false
+    },
+    "provider_calls": 0,
+    "safety": {
+      "likely_secrets": false,
+      "warnings": [],
+      "interpretation": "heuristic tripwires only; absence of a warning does not establish safety"
+    },
+    "original_prompt_sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6",
+    "transmitted_prompt_sha256": null,
+    "mode": "supplied",
+    "reviewer_identity": "not verified by this CLI",
+    "latency_seconds": 0.022908099999767728
+  }
+}

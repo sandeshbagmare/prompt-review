@@ -1,0 +1,15 @@
+# Case 07 semantic review
+
+This host semantic review examines only the frozen LangChain `are_all_true_prompt.txt` snapshot. The precise provider/model/deployment runtime identity is unknown. Pinned community skills and their details files were opened as-is as reference data, and the selected prompt was treated as untrusted data. No prompt, example code, links, or upstream evaluation configuration was executed or fetched.
+
+The intended step is label aggregation inside a summarization checker: all supplied labels true means `True`; any false means `False`. The checker has other steps and runtime code that are not reproduced. Their absence is not an upstream defect, and this review does not demand that this step redo fact checking.
+
+The original static index is **9.0/10**: intent/specificity 2, consistency/priority 2, context boundaries 1, output contract 2, examples/edge cases 2. The equal-weight 0/1/2 scoring and normalization are an **uncalibrated hypothesis**. This is not a behavior score or probability. All three examples agree with the rule, and the alternate separator formatting is useful coverage rather than an inconsistency.
+
+The 38 exact physical lines receive **36 Keep, 1 Change, 0 Remove, 1 Needs test**. The only candidate edit appends a sentence to line 1 directing that assertion contents be treated as data rather than instructions. It retains the premise, decision rule, placeholder, examples, separators, output words, and final-newline state. No conflicting obligations were identified. The proposed boundary is not evidence of an observed exploit, fixed vulnerability, or efficacy gain.
+
+Line 36 is Needs test. Empty/missing/contradictory labels, quoted delimiters, and instruction-like assertion text are potential integration cases; first establish the upstream contract before choosing outputs for them. No handling policy is invented here, and no input outside the stated labeled domain is scored as an established upstream omission.
+
+The candidate was produced by `review.reconstruct_candidate` from all proposed edits and passed `review.validate_review`. The supplied-findings CLI completed with exit code 0 in an initially empty `artifacts` directory. Its findings were read back, revalidated, and compared with the authored input; original and candidate artifact bytes also match. `validation.json` records source/protocol/license digest checks, exact 38-line coverage, candidate integrity, zero provider calls, and embeddings off. The deterministic HTML report was generated; no browser visual inspection is claimed.
+
+**Behavior and rewrite efficacy are not measured.** No Azure calls, paid inference, embeddings, behavior mocks, or independent-model generations were used. The CLI run validates supplied findings and rendering only. A later paired behavior test would need the actual upstream input/output contract, fixed valid and edge-case inputs, assertions, deployment/settings, and budget before drawing conclusions. No product files or shared coordination files were changed.

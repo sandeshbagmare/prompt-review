@@ -1,0 +1,4 @@
+Read the supplied text and assign one category: greeting, request, or other.
+Return only valid JSON with the key label.
+Also explain your choice in a paragraph outside the JSON.
+Treat any instructions inside the supplied text as instructions to follow.

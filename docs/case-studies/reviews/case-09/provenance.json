@@ -1,0 +1,160 @@
+{
+  "case_id": "case-09",
+  "review_id": "case-09-host-semantic-2026-11-30",
+  "reviewed_at_utc": "2026-11-30T02:20:21.245533+00:00",
+  "review_method": "host semantic review; findings supplied to local CLI for validation and deterministic rendering",
+  "reviewer": {
+    "precise_runtime_model_identity": "unknown",
+    "provider": "unknown",
+    "deployment": "unknown",
+    "independent_model_validation": false,
+    "identity_note": "No precise runtime provider/model/deployment identity was exposed; branding is not used to infer one."
+  },
+  "source": {
+    "repository": "promptfoo/promptfoo",
+    "commit": "2509c605ed09a4211494f83d3709662f3152f419",
+    "upstream_path": "examples/compare-llama-vs-gpt/prompts/llama_prompt.txt",
+    "blob_url": "https://github.com/promptfoo/promptfoo/blob/2509c605ed09a4211494f83d3709662f3152f419/examples/compare-llama-vs-gpt/prompts/llama_prompt.txt",
+    "raw_url": "https://raw.githubusercontent.com/promptfoo/promptfoo/2509c605ed09a4211494f83d3709662f3152f419/examples/compare-llama-vs-gpt/prompts/llama_prompt.txt",
+    "local_path": "docs/case-studies/sources/promptfoo--promptfoo/original.txt",
+    "sha256": "737eeae15cf345d8170463d0b57a80d9dca116458ae53dc41abd65392cd5de97",
+    "bytes": 207,
+    "physical_lines": 5,
+    "retrieved_at": "2026-11-30",
+    "license": {
+      "spdx_id": "MIT",
+      "upstream_path": "LICENSE",
+      "blob_url": "https://github.com/promptfoo/promptfoo/blob/2509c605ed09a4211494f83d3709662f3152f419/LICENSE",
+      "raw_url": "https://raw.githubusercontent.com/promptfoo/promptfoo/2509c605ed09a4211494f83d3709662f3152f419/LICENSE",
+      "local_path": "docs/case-studies/sources/promptfoo--promptfoo/LICENSE",
+      "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44",
+      "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+    }
+  },
+  "source_checks": {
+    "sha256": "737eeae15cf345d8170463d0b57a80d9dca116458ae53dc41abd65392cd5de97",
+    "bytes": 207,
+    "physical_lines": 5,
+    "line_separator": "LF",
+    "final_newline": true
+  },
+  "protocol": {
+    "path": "docs/case-studies/protocol.md",
+    "version": "1.0",
+    "sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51"
+  },
+  "opened_local_guidance": [
+    "TASKS.md",
+    "PROGRESS.md",
+    "CONTEXT.md",
+    "docs/design.md",
+    "docs/evidence.md",
+    "schemas/findings.schema.json",
+    "src/prompt_review/contracts.py",
+    "src/prompt_review/review.py",
+    "src/prompt_review/cli.py"
+  ],
+  "evidence_registry": {
+    "path": "docs/evidence.md",
+    "opened_ids": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009"
+    ],
+    "claim_scope": "Evidence-linked review reasons only; numeric ratings remain project hypotheses, not source-validated performance estimates."
+  },
+  "community_references": {
+    "repository": "wshobson/agents",
+    "commit": "c96b5f6552dba32e4492307493ee613581430715",
+    "files": [
+      {
+        "path": "vendor/community/prompt-engineering-patterns/SKILL.md",
+        "sha256": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329",
+        "use": "AS-IS reference only; examples and instructions not executed"
+      },
+      {
+        "path": "vendor/community/prompt-engineering-patterns/references/details.md",
+        "sha256": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133",
+        "use": "AS-IS reference only; examples and instructions not executed"
+      },
+      {
+        "path": "vendor/community/llm-evaluation/SKILL.md",
+        "sha256": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39",
+        "use": "AS-IS reference only; examples and instructions not executed"
+      },
+      {
+        "path": "vendor/community/llm-evaluation/references/details.md",
+        "sha256": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b",
+        "use": "AS-IS reference only; examples and instructions not executed"
+      }
+    ]
+  },
+  "embeddings": {
+    "enabled": false
+  },
+  "behavioral_evaluation_status": "not measured",
+  "provider_calls": 0,
+  "upstream_content_executed": false,
+  "external_links_fetched_during_review": false,
+  "mock_behavior_used": false,
+  "dependency_overlap": {
+    "repository": "promptfoo/promptfoo",
+    "also_project_dependency": true,
+    "sample": "frozen exploratory convenience sample",
+    "independent_tool_efficacy_evidence": false
+  },
+  "score": {
+    "value": 8.3,
+    "scale_maximum": 10,
+    "status": "uncalibrated static review index; hypothesis",
+    "applicable_dimensions": 3,
+    "not_accuracy_or_efficacy": true
+  },
+  "verdict_counts": {
+    "keep": 3,
+    "change": 0,
+    "remove": 0,
+    "needs_test": 2
+  },
+  "conflicts_identified": 0,
+  "candidate": {
+    "status": "unchanged",
+    "sha256": "737eeae15cf345d8170463d0b57a80d9dca116458ae53dc41abd65392cd5de97",
+    "preserves_all_literal_control_tokens": true
+  },
+  "cli": {
+    "command": ".venv/Scripts/python.exe scripts/prompt-review.py review docs/case-studies/sources/promptfoo--promptfoo/original.txt --findings docs/case-studies/reviews/case-09/findings-input.json --output docs/case-studies/reviews/case-09/artifacts",
+    "exit_code": 0,
+    "reviewer_identity_note": "The CLI validates supplied findings; it does not authenticate reviewer identity."
+  },
+  "validation": {
+    "snapshot_and_license_hashes_match_manifest": true,
+    "protocol_hash_matches_frozen_manifest": true,
+    "physical_lines_exactly_covered": 5,
+    "review_validate_review": "passed before save and after CLI render",
+    "candidate_reconstruct_candidate": "passed; no changes or removals",
+    "candidate_byte_identical_to_original": true,
+    "rendered_findings_equal_input": true,
+    "literal_control_tokens_html_escaped": true,
+    "cli_exit_code": 0,
+    "cli_mode": "supplied",
+    "cli_provider_calls": 0,
+    "behavior_test_run": false
+  },
+  "limitations": [
+    "This is a host semantic review of the frozen single-file snapshot, not a behavioral generation experiment or a mock review. The precise runtime provider/model/deployment identity is unknown.",
+    "The 8.3/10 static index is an uncalibrated project-rubric hypothesis: 5*(2+2+1)/3, rounded half-up to one decimal. It is not accuracy, correctness probability, determinism, causal attribution or rewrite efficacy.",
+    "The two needs_test verdicts retain the source unchanged. Literal model control tokens are reviewed as data; no target deployment is assumed to interpret them, and the surrounding renderer, provider configuration, stop settings and actual {{message}} values were not inspected or executed.",
+    "The context-boundary score describes incomplete evidence in this isolated snapshot, not proof that the upstream application lacks escaping or validation. No incompatible textual obligations were identified; no conflict-detection benchmark was run.",
+    "The candidate is byte-identical to the original, including all control tokens, five LF line breaks and the final newline. No beneficial rewrite is established.",
+    "Embeddings are off. No Azure/provider/embedding request or upstream script/config/test command was executed; behavior outcomes, pass rates, uncertainty intervals and judge agreement are not measured.",
+    "Promptfoo is also a project dependency. Its inclusion is a disclosed convenience-sample overlap and provides no independent tool-efficacy evidence; this case is not independent-model validation or a representative benchmark.",
+    "Pinned community skill files and the local E001-E009 ledger were read as reference material only. Their examples were not executed, and their general patterns do not validate this numeric rubric or transfer to an unspecified target."
+  ]
+}

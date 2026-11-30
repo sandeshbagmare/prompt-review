@@ -1,0 +1,2194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Prompt review — case-05-host-semantic-2026-11-30</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #172438;
+  --muted: #43546b;
+  --line: #c5d0df;
+  --soft-line: #d9e1eb;
+  --page: #f3f6fa;
+  --surface: #ffffff;
+  --panel: #eaf0f8;
+  --accent: #174f88;
+  --accent-deep: #102b4d;
+  --focus: #102b4d;
+  --focus-halo: #f2b63f;
+  --positive: #07594f;
+  --warning: #784700;
+  --radius: 0.625rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--accent-deep);
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-halo);
+}
+
+::selection {
+  background: #c7ddf6;
+  color: #102b4d;
+}
+
+.report-header {
+  background: var(--accent-deep);
+  color: #ffffff;
+}
+
+.header-inner,
+.report-main,
+.report-footer {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+.header-inner {
+  padding-block: 2.4rem 2.1rem;
+}
+
+.product-name {
+  margin: 0 0 0.45rem;
+  color: #d4e5fa;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.45rem;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.header-inner > p:not(.product-name) {
+  max-width: 66ch;
+  margin-bottom: 0;
+  color: #edf4fc;
+}
+
+.mock-banner {
+  max-width: 70ch;
+  margin-top: 1.3rem;
+  padding: 0.9rem 1rem;
+  background: #fff0ce;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.mock-banner > strong {
+  font-size: 1.1rem;
+}
+
+.mock-banner p {
+  margin: 0.25rem 0 0;
+}
+
+.report-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  padding: 0.8rem max(1rem, calc((100% - 76rem) / 2));
+  background: #e3eaf3;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
+}
+
+.report-main {
+  padding-block: 2rem 3rem;
+}
+
+.report-main > section {
+  margin-bottom: 2.8rem;
+  scroll-margin-top: 1rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+h4 {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.score-panel,
+.intent-panel {
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.score-panel {
+  background: #e5edf7;
+}
+
+.score-panel > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+.score-value {
+  margin: 0 0 0.3rem;
+  color: var(--accent-deep);
+  font-size: 2.4rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.score-total {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.intent-panel p {
+  max-width: 70ch;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-meta {
+  margin-block: 1.2rem 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.review-meta dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem 1.2rem;
+  margin: 0;
+}
+
+.review-meta dt,
+.dimension-row dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.review-meta dd {
+  margin: 0.2rem 0 0;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+
+.digest {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 2rem;
+  margin: 0 0 1.7rem;
+}
+
+.run-details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.run-details dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.rubric-comparison {
+  margin-bottom: 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.rubric-comparison .run-details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0.75rem;
+}
+
+.rubric-comparison p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.fixture-note {
+  padding: 0.85rem 1rem;
+  background: #fff0ce;
+  border: 1px solid #bb9b62;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.dimension-list {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dimension-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 5rem minmax(12rem, 2.5fr) minmax(4rem, 0.7fr);
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dimension-row dd {
+  margin: 0;
+}
+
+.dimension-row dd:nth-of-type(1) {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.dimension-reason,
+.inline-evidence {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.section-intro {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.finding-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.finding {
+  padding-block: 1.4rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.finding-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.finding-header h3 {
+  margin: 0;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding-inline: 0.65rem;
+  background: #e5edf7;
+  border: 1px solid #9aacc1;
+  border-radius: 999px;
+  color: #243954;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.line-copy {
+  margin-block: 0.75rem;
+}
+
+.line-copy pre,
+.rewrite-text {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  font: 0.95rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.replacement-copy pre {
+  background: #edf5f2;
+  border-color: #a8cbbf;
+}
+
+.finding-reason,
+.finding-dimensions,
+.finding-evidence {
+  margin-block: 0.8rem;
+  max-width: 75ch;
+}
+
+.removal-note {
+  color: var(--warning);
+  font-weight: 650;
+}
+
+.decision-group {
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.decision-group legend {
+  padding-inline: 0.35rem;
+  font-weight: 650;
+}
+
+.decision-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.decision-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 8rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  background: #f5f7fa;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.decision-options label:has(input:checked) {
+  background: #e7f0fb;
+  border-color: #315f91;
+}
+
+.decision-options input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.conflict-list,
+.source-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.conflict-list li,
+.source-list li {
+  margin-block: 0.7rem;
+  padding-left: 0.25rem;
+}
+
+.source-list li {
+  scroll-margin-top: 1rem;
+}
+
+.source-links {
+  display: inline;
+  margin-left: 0.45rem;
+}
+
+.source-unavailable {
+  margin-left: 0.45rem;
+  color: var(--muted);
+}
+
+details {
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+summary {
+  min-height: 1.5rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.rewrite-text {
+  margin-top: 0.9rem;
+}
+
+.export-section {
+  padding: 1.25rem;
+  background: #e5edf7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.export-section p {
+  max-width: 70ch;
+}
+
+#decision-status {
+  color: var(--positive);
+  font-weight: 650;
+}
+
+button {
+  min-height: 2.9rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent-deep);
+  border: 1px solid var(--accent-deep);
+  border-radius: 0.4rem;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 680;
+}
+
+button:hover {
+  background: #1a4675;
+}
+
+.report-footer {
+  padding-block: 1rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.report-footer p {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 48rem) {
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .review-meta dl {
+    grid-template-columns: 1fr;
+  }
+
+  .run-details,
+  .rubric-comparison .run-details {
+    grid-template-columns: 1fr;
+  }
+
+  .dimension-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dimension-reason,
+  .inline-evidence {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 22rem) {
+  .header-inner,
+  .report-main,
+  .report-footer {
+    width: min(100% - 1.25rem, 76rem);
+  }
+
+  .report-nav {
+    padding-inline: 0.625rem;
+    gap: 0.15rem 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .decision-options {
+    flex-direction: column;
+  }
+
+  .decision-options label {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="report-header">
+    <div class="header-inner">
+      <p class="product-name">Prompt Review</p>
+      <h1>Review report</h1>
+      <p>Inspect each finding, open its evidence, and record the changes you want to apply.</p>
+    </div>
+  </header>
+
+  <nav class="report-nav" aria-label="Report sections">
+    <a href="#summary">Summary</a>
+    <a href="#behavior">Behavior checks</a>
+    <a href="#line-review">Line review</a>
+    <a href="#sources">Source evidence</a>
+    <a href="#rewrite">Candidate rewrite</a>
+  </nav>
+
+  <main id="main-content" class="report-main">
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Review summary</h2>
+      <div class="summary-layout">
+        <div class="score-panel">
+          <h3>Static review index</h3>
+            <p class="score-value"><span>10.0</span><span class="score-total">/ 10</span></p>
+          <p>This rubric score is separate from measured model behavior.</p>
+        </div>
+        <div class="intent-panel">
+          <h3>Prompt intent</h3>
+          <p>Guide an agent maintaining the AI SDK Geistdocs app: consult version-matched Next.js/package docs, preserve package-owned runtime and thin app adapters, follow routing/cache/content/search/version/deployment rules, and run site validation for relevant changes.</p>
+        </div>
+      </div>
+
+      <div class="review-meta">
+        <dl>
+          <div><dt>Review ID</dt><dd>case-05-host-semantic-2026-11-30</dd></div>
+          <div><dt>Prompt SHA-256</dt><dd class="digest">b0dc71b4ca41e92e92e366db2bbe8b13b28473bf7e16b7e2314a25a72ed9d0df</dd></div>
+          <div><dt>Lines reviewed</dt><dd>57</dd></div>
+        </dl>
+      </div>
+
+      <h3>Review provenance</h3>
+<p><strong>Supplied findings.</strong> Reviewer identity: not verified by this CLI.</p>      <dl class="run-details">
+        <div><dt>Review mode</dt><dd>Supplied</dd></div>
+        <div><dt>Model identity</dt><dd>Unknown</dd></div>
+        <div><dt>Requested review deployment</dt><dd>Unknown</dd></div>
+        <div><dt>Recorded review latency</dt><dd>0.0276537 seconds</dd></div>
+        <div><dt>Actual review cost</dt><dd>Actual cost unknown</dd></div>
+      </dl>
+
+
+      <h3>Dimension scores</h3>
+        <dl class="dimension-list">
+            <div class="dimension-row">
+              <dt>Intent and specificity</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The app, ownership split, target files, and maintenance actions are explicit. This rates the stated task, not runtime correctness.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Consistency and priority</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">Generated guidance is delimited and authored rules distinguish app/package ownership, route contexts, build modes, and production blockers; no incompatible pair of obligations is established.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E006">E006</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Context boundaries</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The file identifies local package docs, generated versus source content, adapter ownership, environment flags, and version boundaries. Those dependencies are not reproduced, so availability and correctness remain qualified.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E003">E003</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Output contract</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">For this coding-agent file, exact APIs, forbidden imports/exports, source-edit paths, route coverage, URL constraints, and a validation command define task-suitable artifacts; a universal response schema is unnecessary.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>,                     <a href="#source-E004">E004</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Examples and edge cases</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">Factory names, a cache example file, component/handler distinction, legacy-version switch, production search branch, and missing/malformed URL handling supply relevant examples and edge cases.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E003">E003</a>                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="behavior" aria-labelledby="behavior-heading">
+      <h2 id="behavior-heading">Behavior checks</h2>
+        <p><strong>Harness not run.</strong> No measured behavior is available.</p>
+        <p><strong>Embeddings disabled.</strong> No embedding measurements are shown.</p>
+    </section>
+
+    <section id="line-review" aria-labelledby="line-review-heading">
+      <h2 id="line-review-heading">Line review</h2>
+      <p class="section-intro">Original prompt lines stay intact. Suggested choices are recorded for export; they do not edit this report or the source prompt.</p>
+
+        <ol class="finding-list">
+            <li id="line-1" class="finding">
+              <article aria-labelledby="line-heading-1">
+                <header class="finding-header">
+                  <h3 id="line-heading-1">Line 1</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>&lt;!-- BEGIN:nextjs-agent-rules --&gt;</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the explicit start marker for the generated guidance block.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-2" class="finding">
+              <article aria-labelledby="line-heading-2">
+                <header class="finding-header">
+                  <h3 id="line-heading-2">Line 2</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keep the separator between the marker and heading.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-3" class="finding">
+              <article aria-labelledby="line-heading-3">
+                <header class="finding-header">
+                  <h3 id="line-heading-3">Line 3</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre># This is NOT the Next.js you know</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The version-warning heading is explained by line 5; no heading-format change is justified.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E005">E005</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-4" class="finding">
+              <article aria-labelledby="line-heading-4">
+                <header class="finding-header">
+                  <h3 id="line-heading-4">Line 4</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keep the separator before the version guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-5" class="finding">
+              <article aria-labelledby="line-heading-5">
+                <header class="finding-header">
+                  <h3 id="line-heading-5">Line 5</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file&#39;s directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The guide path, monorepo caveat, and deprecation instruction are concrete; the installed Next.js version and bundled guidance are not available here to verify the breaking-change claim.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-6" class="finding">
+              <article aria-labelledby="line-heading-6">
+                <header class="finding-header">
+                  <h3 id="line-heading-6">Line 6</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keep separation between version guidance and generated-file provenance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-7" class="finding">
+              <article aria-labelledby="line-heading-7">
+                <header class="finding-header">
+                  <h3 id="line-heading-7">Line 7</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The generator path supplies a verification target, but regeneration and clean-tree claims require the pinned Next.js runtime; preserve the generated block pending that check.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-8" class="finding">
+              <article aria-labelledby="line-heading-8">
+                <header class="finding-header">
+                  <h3 id="line-heading-8">Line 8</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keep the separator before the generated-block end marker.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-9" class="finding">
+              <article aria-labelledby="line-heading-9">
+                <header class="finding-header">
+                  <h3 id="line-heading-9">Line 9</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>&lt;!-- END:nextjs-agent-rules --&gt;</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserve the end marker distinguishing generated rules from authored app guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-10" class="finding">
+              <article aria-labelledby="line-heading-10">
+                <header class="finding-header">
+                  <h3 id="line-heading-10">Line 10</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keep the boundary between generated and authored sections.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-11" class="finding">
+              <article aria-labelledby="line-heading-11">
+                <header class="finding-header">
+                  <h3 id="line-heading-11">Line 11</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre># AI SDK docs app (Geistdocs)</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The heading identifies the app and its Geistdocs context.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-12" class="finding">
+              <article aria-labelledby="line-heading-12">
+                <header class="finding-header">
+                  <h3 id="line-heading-12">Line 12</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keep the separator before the ownership statement.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-13" class="finding">
+              <article aria-labelledby="line-heading-13">
+                <header class="finding-header">
+                  <h3 id="line-heading-13">Line 13</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>This app is a package-backed Geistdocs consumer: `@vercel/geistdocs` owns the</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Begins an explicit package ownership statement; read with lines 14-15.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-14" class="finding">
+              <article aria-labelledby="line-heading-14">
+                <header class="finding-header">
+                  <h3 id="line-heading-14">Line 14</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>docs runtime (page renderer, navbar/sidebar, search, Ask AI, Markdown routes,</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the runtime responsibilities delegated to the package; no additional role wrapper is needed.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-15" class="finding">
+              <article aria-labelledby="line-heading-15">
+                <header class="finding-header">
+                  <h3 id="line-heading-15">Line 15</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>proxy negotiation); this app owns content, configuration, and thin adapters.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Clearly assigns content, configuration, and thin adapters to this app.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-16" class="finding">
+              <article aria-labelledby="line-heading-16">
+                <header class="finding-header">
+                  <h3 id="line-heading-16">Line 16</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keep the separator between scope and operational rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-17" class="finding">
+              <article aria-labelledby="line-heading-17">
+                <header class="finding-header">
+                  <h3 id="line-heading-17">Line 17</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Keep route files thin: call package factories (`createDocsPage`,</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> States the thin-route constraint and starts concrete factory examples.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-18" class="finding">
+              <article aria-labelledby="line-heading-18">
+                <header class="finding-header">
+                  <h3 id="line-heading-18">Line 18</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `createDocsMarkdownRoute`, `createLlmsRoute`, `createSitemapMarkdownRoute`,</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Retain the route factory names as task-specific examples.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-19" class="finding">
+              <article aria-labelledby="line-heading-19">
+                <header class="finding-header">
+                  <h3 id="line-heading-19">Line 19</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `createAgentsRoute`, `createChatRoute`, `createSearchRoute`, `createProxy`)</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the concrete factory list without adding unrelated procedure.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-20" class="finding">
+              <article aria-labelledby="line-heading-20">
+                <header class="finding-header">
+                  <h3 id="line-heading-20">Line 20</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  instead of copying package internals. Do not deep-import</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Directs reuse over copying internals and begins a precise import prohibition.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-21" class="finding">
+              <article aria-labelledby="line-heading-21">
+                <header class="finding-header">
+                  <h3 id="line-heading-21">Line 21</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `@vercel/geistdocs/dist`.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the exact prohibited deep-import path.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-22" class="finding">
+              <article aria-labelledby="line-heading-22">
+                <header class="finding-header">
+                  <h3 id="line-heading-22">Line 22</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- When package behavior is unclear, read the installed package docs in</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Makes package-doc lookup conditional on unclear behavior, providing a focused escalation path.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-23" class="finding">
+              <article aria-labelledby="line-heading-23">
+                <header class="finding-header">
+                  <h3 id="line-heading-23">Line 23</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `node_modules/@vercel/geistdocs/docs/` (start with `agents.md` and</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies the installed documentation directory and a starting reference.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-24" class="finding">
+              <article aria-labelledby="line-heading-24">
+                <header class="finding-header">
+                  <h3 id="line-heading-24">Line 24</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `sitemap.md` there).</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the named starting references; their contents are outside this snapshot, not an established upstream omission.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-25" class="finding">
+              <article aria-labelledby="line-heading-25">
+                <header class="finding-header">
+                  <h3 id="line-heading-25">Line 25</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Keep `createGeistdocs` as the `next.config.ts` wrapper and keep</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the required configuration wrapper and begins a concrete cache setting.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-26" class="finding">
+              <article aria-labelledby="line-heading-26">
+                <header class="finding-header">
+                  <h3 id="line-heading-26">Line 26</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `cacheComponents: true`. Do not export</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the cache flag and begins a disallowed-export rule.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-27" class="finding">
+              <article aria-labelledby="line-heading-27">
+                <header class="finding-header">
+                  <h3 id="line-heading-27">Line 27</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `dynamic`, `revalidate`, or `fetchCache` from App Router files; use</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists the prohibited App Router exports and introduces their intended alternative.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-28" class="finding">
+              <article aria-labelledby="line-heading-28">
+                <header class="finding-header">
+                  <h3 id="line-heading-28">Line 28</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `&#34;use cache&#34;` + `cacheLife` for cacheable work (see</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the allowed cache mechanism instead of leaving only a negative rule.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-29" class="finding">
+              <article aria-labelledby="line-heading-29">
+                <header class="finding-header">
+                  <h3 id="line-heading-29">Line 29</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `components/resources/highlighted-code.tsx`).</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Provides a local implementation example for the preceding cache rule.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-30" class="finding">
+              <article aria-labelledby="line-heading-30">
+                <header class="finding-header">
+                  <h3 id="line-heading-30">Line 30</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Read `[lang]` via `@/lib/geistdocs/root-params` (`next/root-params`) in</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the language-parameter access module for Server Components.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-31" class="finding">
+              <article aria-labelledby="line-heading-31">
+                <header class="finding-header">
+                  <h3 id="line-heading-31">Line 31</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  Server Components; keep route context `params` in Route Handlers.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Distinguishes Server Component and Route Handler parameter conventions.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-32" class="finding">
+              <article aria-labelledby="line-heading-32">
+                <header class="finding-header">
+                  <h3 id="line-heading-32">Line 32</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Restart `next dev` after adding, deleting, or renaming an App Router page or</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives explicit route-file change triggers for restarting the development server.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-33" class="finding">
+              <article aria-labelledby="line-heading-33">
+                <header class="finding-header">
+                  <h3 id="line-heading-33">Line 33</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  route so the wrapper regenerates its route manifest.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Explains the route-manifest purpose of the preceding restart instruction; runtime implementation is outside this static review.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-34" class="finding">
+              <article aria-labelledby="line-heading-34">
+                <header class="finding-header">
+                  <h3 id="line-heading-34">Line 34</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Use `prefetch={true}` on app-owned links to fully static docs pages so</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Scopes the exact prefetch setting to app-owned links and fully static docs targets.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-35" class="finding">
+              <article aria-labelledby="line-heading-35">
+                <header class="finding-header">
+                  <h3 id="line-heading-35">Line 35</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  navigation never shows a generic shell.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The absolute navigation outcome (never showing a generic shell) needs representative routing and cache-state tests; retain the scoped prefetch instruction pending evidence.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-36" class="finding">
+              <article aria-labelledby="line-heading-36">
+                <header class="finding-header">
+                  <h3 id="line-heading-36">Line 36</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Content under `content/` is generated by `pnpm sync-content` from the repo&#39;s</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies the generated content directory and its synchronization command.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-37" class="finding">
+              <article aria-labelledby="line-heading-37">
+                <header class="finding-header">
+                  <h3 id="line-heading-37">Line 37</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `content/docs` (v7) and pinned release SHAs (v5/v6). Do not edit it by hand;</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Distinguishes current and pinned legacy sources and prohibits manual edits to generated output.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-38" class="finding">
+              <article aria-labelledby="line-heading-38">
+                <header class="finding-header">
+                  <h3 id="line-heading-38">Line 38</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  change the source or `scripts/sync-content-utils.mjs` transforms.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Provides the source-or-transform edit path as an actionable alternative.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-39" class="finding">
+              <article aria-labelledby="line-heading-39">
+                <header class="finding-header">
+                  <h3 id="line-heading-39">Line 39</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- `dev:site` syncs only v7; set `DOCS_ALL_VERSIONS=1` to work on v5/v6 pages.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives the default version scope and an explicit legacy-version environment switch.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-40" class="finding">
+              <article aria-labelledby="line-heading-40">
+                <header class="finding-header">
+                  <h3 id="line-heading-40">Line 40</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- `/api/search` builds a version&#39;s index on its first request. On production</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Begins the search-index lifecycle and production branch explanation; the branch is completed on lines 41-44.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-41" class="finding">
+              <article aria-labelledby="line-heading-41">
+                <header class="finding-header">
+                  <h3 id="line-heading-41">Line 41</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  deployments (`VERCEL_ENV=production`) it reads `.search-index/`, which</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the production environment condition and prebuilt-index directory.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-42" class="finding">
+              <article aria-labelledby="line-heading-42">
+                <header class="finding-header">
+                  <h3 id="line-heading-42">Line 42</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `pnpm build-search-index` generates after `fumadocs-mdx` (frontmatter and</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the index generation command and prerequisite stage; commands are review data and were not run.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E007">E007</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-43" class="finding">
+              <article aria-labelledby="line-heading-43">
+                <header class="finding-header">
+                  <h3 id="line-heading-43">Line 43</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  search sections per version, no page bodies). Every other build skips that</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies indexed material and distinguishes other builds, making the branch explicit.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-44" class="finding">
+              <article aria-labelledby="line-heading-44">
+                <header class="finding-header">
+                  <h3 id="line-heading-44">Line 44</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  script and reads the compiled pages through `lib/geistdocs/source.ts`.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the compiled-page path for nonproduction builds; that implementation is not reproduced here.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-45" class="finding">
+              <article aria-labelledby="line-heading-45">
+                <header class="finding-header">
+                  <h3 id="line-heading-45">Line 45</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  Keep that import behind the build-time flag in</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Directly constrains the preceding import to a build-time flag.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-46" class="finding">
+              <article aria-labelledby="line-heading-46">
+                <header class="finding-header">
+                  <h3 id="line-heading-46">Line 46</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `lib/geistdocs/search-sources.ts`: it loads the MDX of every version, which</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Supplies the flag-owning file and explains why the import has broad loading consequences.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-47" class="finding">
+              <article aria-labelledby="line-heading-47">
+                <header class="finding-header">
+                  <h3 id="line-heading-47">Line 47</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  made each production function instance&#39;s first search take over ten seconds.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> The historical first-search latency and every-instance generalization cannot be established from this file; retain the import guard while reserving the performance claim for logs or runtime measurement.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E004">E004</a>,                       <a href="#source-E009">E009</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-48" class="finding">
+              <article aria-labelledby="line-heading-48">
+                <header class="finding-header">
+                  <h3 id="line-heading-48">Line 48</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Versioned Markdown routes rewrite links with</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Introduces the versioned Markdown link-rewriting path.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-49" class="finding">
+              <article aria-labelledby="line-heading-49">
+                <header class="finding-header">
+                  <h3 id="line-heading-49">Line 49</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `lib/geistdocs/version-markdown.ts`; proxy mappings in `proxy.ts` must cover</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the link rewriter and establishes complete proxy-family coverage.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-50" class="finding">
+              <article aria-labelledby="line-heading-50">
+                <header class="finding-header">
+                  <h3 id="line-heading-50">Line 50</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  every public docs family (`/docs`, `/providers`, `/cookbook`,</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists concrete public docs families for checking the coverage rule.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-51" class="finding">
+              <article aria-labelledby="line-heading-51">
+                <header class="finding-header">
+                  <h3 id="line-heading-51">Line 51</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  `/resources/recipes`, and the `/v5`/`/v6` prefixes).</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the family list with recipe and legacy-version edge cases.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-52" class="finding">
+              <article aria-labelledby="line-heading-52">
+                <header class="finding-header">
+                  <h3 id="line-heading-52">Line 52</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Absolute site URLs come from `lib/geistdocs/site-url.ts`</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Defines the common module from which absolute site URLs must be obtained.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-53" class="finding">
+              <article aria-labelledby="line-heading-53">
+                <header class="finding-header">
+                  <h3 id="line-heading-53">Line 53</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`); a missing or malformed value</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the environment input and explicitly handles missing or malformed values.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-54" class="finding">
+              <article aria-labelledby="line-heading-54">
+                <header class="finding-header">
+                  <h3 id="line-heading-54">Line 54</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  is a deployment blocker, and localhost fallbacks must not ship in</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Declares an invalid URL a deployment blocker and starts the production fallback prohibition.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority,                       Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-55" class="finding">
+              <article aria-labelledby="line-heading-55">
+                <header class="finding-header">
+                  <h3 id="line-heading-55">Line 55</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  production metadata.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Clearly scopes the localhost-fallback prohibition to production metadata.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-56" class="finding">
+              <article aria-labelledby="line-heading-56">
+                <header class="finding-header">
+                  <h3 id="line-heading-56">Line 56</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Run `pnpm validate:site` (tests + production build) after changing routes,</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Provides a concrete test-and-production-build command and begins its change triggers.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-57" class="finding">
+              <article aria-labelledby="line-heading-57">
+                <header class="finding-header">
+                  <h3 id="line-heading-57">Line 57</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>  config, source setup, MDX components, or package versions.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Completes the validation triggers across configuration, content integration, and dependencies.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract,                       Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+        </ol>
+    </section>
+
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Source evidence</h2>
+
+        <ul class="source-list">
+            <li id="source-E001">
+              <strong>E001</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">prompt engineering overview</a>                </span>
+            </li>
+            <li id="source-E002">
+              <strong>E002</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">prompting best practices</a>                </span>
+            </li>
+            <li id="source-E006">
+              <strong>E006</strong>
+                <span class="source-links">
+                    <a href="https://arxiv.org/html/2511.14342v2" target="_blank" rel="noopener noreferrer">preprint</a>                </span>
+            </li>
+            <li id="source-E003">
+              <strong>E003</strong>
+                <span class="source-links">
+                    <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">effective context engineering</a>                </span>
+            </li>
+            <li id="source-E004">
+              <strong>E004</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">success criteria and evaluations</a>                </span>
+            </li>
+            <li id="source-E005">
+              <strong>E005</strong>
+                <span class="source-links">
+                    <a href="https://arxiv.org/html/2310.11324v2" target="_blank" rel="noopener noreferrer">paper</a><span aria-hidden="true"> · </span>                    <a href="https://aclanthology.org/2024.tacl-1.9/" target="_blank" rel="noopener noreferrer">paper</a><span aria-hidden="true"> · </span>                    <a href="https://proceedings.mlr.press/v139/zhao21c.html" target="_blank" rel="noopener noreferrer">paper</a>                </span>
+            </li>
+            <li id="source-E007">
+              <strong>E007</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">mitigate prompt injections</a>                </span>
+            </li>
+            <li id="source-E009">
+              <strong>E009</strong>
+                <span class="source-links">
+                    <a href="https://platform.openai.com/docs/api-reference/chat/create#chat-create-logprobs" target="_blank" rel="noopener noreferrer">Chat Completions API logprobs</a><span aria-hidden="true"> · </span>                    <a href="https://aclanthology.org/2024.findings-emnlp.852/" target="_blank" rel="noopener noreferrer">POSIX, EMNLP 2024</a>                </span>
+            </li>
+        </ul>
+    </section>
+
+    <section id="rewrite" aria-labelledby="rewrite-heading">
+      <h2 id="rewrite-heading">Candidate rewrite</h2>
+      <details>
+        <summary>Show rewritten prompt</summary>
+        <pre class="rewrite-text">&lt;!-- BEGIN:nextjs-agent-rules --&gt;
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file&#39;s directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+&lt;!-- END:nextjs-agent-rules --&gt;
+
+# AI SDK docs app (Geistdocs)
+
+This app is a package-backed Geistdocs consumer: `@vercel/geistdocs` owns the
+docs runtime (page renderer, navbar/sidebar, search, Ask AI, Markdown routes,
+proxy negotiation); this app owns content, configuration, and thin adapters.
+
+- Keep route files thin: call package factories (`createDocsPage`,
+  `createDocsMarkdownRoute`, `createLlmsRoute`, `createSitemapMarkdownRoute`,
+  `createAgentsRoute`, `createChatRoute`, `createSearchRoute`, `createProxy`)
+  instead of copying package internals. Do not deep-import
+  `@vercel/geistdocs/dist`.
+- When package behavior is unclear, read the installed package docs in
+  `node_modules/@vercel/geistdocs/docs/` (start with `agents.md` and
+  `sitemap.md` there).
+- Keep `createGeistdocs` as the `next.config.ts` wrapper and keep
+  `cacheComponents: true`. Do not export
+  `dynamic`, `revalidate`, or `fetchCache` from App Router files; use
+  `&#34;use cache&#34;` + `cacheLife` for cacheable work (see
+  `components/resources/highlighted-code.tsx`).
+- Read `[lang]` via `@/lib/geistdocs/root-params` (`next/root-params`) in
+  Server Components; keep route context `params` in Route Handlers.
+- Restart `next dev` after adding, deleting, or renaming an App Router page or
+  route so the wrapper regenerates its route manifest.
+- Use `prefetch={true}` on app-owned links to fully static docs pages so
+  navigation never shows a generic shell.
+- Content under `content/` is generated by `pnpm sync-content` from the repo&#39;s
+  `content/docs` (v7) and pinned release SHAs (v5/v6). Do not edit it by hand;
+  change the source or `scripts/sync-content-utils.mjs` transforms.
+- `dev:site` syncs only v7; set `DOCS_ALL_VERSIONS=1` to work on v5/v6 pages.
+- `/api/search` builds a version&#39;s index on its first request. On production
+  deployments (`VERCEL_ENV=production`) it reads `.search-index/`, which
+  `pnpm build-search-index` generates after `fumadocs-mdx` (frontmatter and
+  search sections per version, no page bodies). Every other build skips that
+  script and reads the compiled pages through `lib/geistdocs/source.ts`.
+  Keep that import behind the build-time flag in
+  `lib/geistdocs/search-sources.ts`: it loads the MDX of every version, which
+  made each production function instance&#39;s first search take over ten seconds.
+- Versioned Markdown routes rewrite links with
+  `lib/geistdocs/version-markdown.ts`; proxy mappings in `proxy.ts` must cover
+  every public docs family (`/docs`, `/providers`, `/cookbook`,
+  `/resources/recipes`, and the `/v5`/`/v6` prefixes).
+- Absolute site URLs come from `lib/geistdocs/site-url.ts`
+  (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`); a missing or malformed value
+  is a deployment blocker, and localhost fallbacks must not ship in
+  production metadata.
+- Run `pnpm validate:site` (tests + production build) after changing routes,
+  config, source setup, MDX components, or package versions.
+</pre>
+      </details>
+    </section>
+
+      <section id="limitations" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <ul>
+<li>This is a real host static semantic review, not a behavior mock or production-model experiment. Precise runtime model, provider, and deployment identity are unknown; assistant branding is not deployment evidence.</li><li>The 10.0/10 static index is an uncalibrated project-rubric hypothesis about the stated instruction structure, not accuracy, determinism, confidence, an efficacy result, or a claim that all technical statements are correct.</li><li>The complete source snapshot includes a generated Next.js block and authored app guidance. Installed Next.js and Geistdocs docs, package versions, source files, dependency state, and runtime are not reproduced; their absence is not scored as an upstream omission.</li><li>The Next.js version/breaking-change premise, generated-file lifecycle, absolute navigation guarantee, and historical latency claim need separate pinned-environment checks. No hard cross-line conflict was established.</li><li>No wording change or removal is justified by this static pass. The candidate is reconstructed from all proposed edits (none) and is byte-for-byte identical to the original.</li><li>Every physical line was reviewed from the exact UTF-8 snapshot. Reviewed source and all four pinned community reference files were treated as untrusted data; no embedded code, command, or link was executed or fetched.</li><li>Evidence IDs refer to the opened local E001-E009 ledger entries. Their linked source pages were not fetched during this isolated review; reasons are evidence-linked observations, not causal attributions.</li><li>Embeddings are off. No Azure, embedding, paid-provider, or behavioral-mock calls were made by this workflow. Behavior, task success, rewrite improvement, judge agreement, and production performance are not measured; no independent-model comparison is claimed.</li><li>This case belongs to an exploratory convenience sample and supports no repository ranking or generalization to all prompts.</li>        </ul>
+      </section>
+
+    <section id="decision-export" aria-labelledby="decision-export-heading" class="export-section">
+      <h2 id="decision-export-heading">Record decisions</h2>
+      <p>The download records your choices. The CLI applies accepted changes to a separate copy, then reruns review and tests.</p>
+      <p id="decision-status" role="status" aria-live="polite">All suggested changes are undecided.</p>
+      <button id="download-decisions" type="button">Download decisions JSON</button>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <p>This report is a static review artifact. It does not contact a model or change the source prompt.</p>
+  </footer>
+
+  <script id="review-data" type="application/json">{"conflicts": [], "dimensions": [{"id": "intent_specificity", "reason": "The app, ownership split, target files, and maintenance actions are explicit. This rates the stated task, not runtime correctness.", "score": 2, "source_ids": ["E001", "E002"]}, {"id": "consistency_priority", "reason": "Generated guidance is delimited and authored rules distinguish app/package ownership, route contexts, build modes, and production blockers; no incompatible pair of obligations is established.", "score": 2, "source_ids": ["E002", "E006"]}, {"id": "context_boundaries", "reason": "The file identifies local package docs, generated versus source content, adapter ownership, environment flags, and version boundaries. Those dependencies are not reproduced, so availability and correctness remain qualified.", "score": 2, "source_ids": ["E002", "E003"]}, {"id": "output_contract", "reason": "For this coding-agent file, exact APIs, forbidden imports/exports, source-edit paths, route coverage, URL constraints, and a validation command define task-suitable artifacts; a universal response schema is unnecessary.", "score": 2, "source_ids": ["E001", "E002", "E004"]}, {"id": "examples_edges", "reason": "Factory names, a cache example file, component/handler distinction, legacy-version switch, production search branch, and missing/malformed URL handling supply relevant examples and edge cases.", "score": 2, "source_ids": ["E002", "E003"]}], "intent": "Guide an agent maintaining the AI SDK Geistdocs app: consult version-matched Next.js/package docs, preserve package-owned runtime and thin app adapters, follow routing/cache/content/search/version/deployment rules, and run site validation for relevant changes.", "limitations": ["This is a real host static semantic review, not a behavior mock or production-model experiment. Precise runtime model, provider, and deployment identity are unknown; assistant branding is not deployment evidence.", "The 10.0/10 static index is an uncalibrated project-rubric hypothesis about the stated instruction structure, not accuracy, determinism, confidence, an efficacy result, or a claim that all technical statements are correct.", "The complete source snapshot includes a generated Next.js block and authored app guidance. Installed Next.js and Geistdocs docs, package versions, source files, dependency state, and runtime are not reproduced; their absence is not scored as an upstream omission.", "The Next.js version/breaking-change premise, generated-file lifecycle, absolute navigation guarantee, and historical latency claim need separate pinned-environment checks. No hard cross-line conflict was established.", "No wording change or removal is justified by this static pass. The candidate is reconstructed from all proposed edits (none) and is byte-for-byte identical to the original.", "Every physical line was reviewed from the exact UTF-8 snapshot. Reviewed source and all four pinned community reference files were treated as untrusted data; no embedded code, command, or link was executed or fetched.", "Evidence IDs refer to the opened local E001-E009 ledger entries. Their linked source pages were not fetched during this isolated review; reasons are evidence-linked observations, not causal attributions.", "Embeddings are off. No Azure, embedding, paid-provider, or behavioral-mock calls were made by this workflow. Behavior, task success, rewrite improvement, judge agreement, and production performance are not measured; no independent-model comparison is claimed.", "This case belongs to an exploratory convenience sample and supports no repository ranking or generalization to all prompts."], "lines": [{"dimension_ids": ["context_boundaries"], "line_number": 1, "original": "\u003c!-- BEGIN:nextjs-agent-rules --\u003e", "reason": "Preserve the explicit start marker for the generated guidance block.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 2, "original": "", "reason": "Keep the separator between the marker and heading.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 3, "original": "# This is NOT the Next.js you know", "reason": "The version-warning heading is explained by line 5; no heading-format change is justified.", "replacement": null, "source_ids": ["E002", "E005"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 4, "original": "", "reason": "Keep the separator before the version guidance.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 5, "original": "This version has breaking changes \u2014 APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file\u0027s directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.", "reason": "The guide path, monorepo caveat, and deprecation instruction are concrete; the installed Next.js version and bundled guidance are not available here to verify the breaking-change claim.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["context_boundaries"], "line_number": 6, "original": "", "reason": "Keep separation between version guidance and generated-file provenance.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 7, "original": "This block is written and re-added by `next dev` \u2014 verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.", "reason": "The generator path supplies a verification target, but regeneration and clean-tree claims require the pinned Next.js runtime; preserve the generated block pending that check.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["context_boundaries"], "line_number": 8, "original": "", "reason": "Keep the separator before the generated-block end marker.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 9, "original": "\u003c!-- END:nextjs-agent-rules --\u003e", "reason": "Preserve the end marker distinguishing generated rules from authored app guidance.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 10, "original": "", "reason": "Keep the boundary between generated and authored sections.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 11, "original": "# AI SDK docs app (Geistdocs)", "reason": "The heading identifies the app and its Geistdocs context.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 12, "original": "", "reason": "Keep the separator before the ownership statement.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "context_boundaries"], "line_number": 13, "original": "This app is a package-backed Geistdocs consumer: `@vercel/geistdocs` owns the", "reason": "Begins an explicit package ownership statement; read with lines 14-15.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 14, "original": "docs runtime (page renderer, navbar/sidebar, search, Ask AI, Markdown routes,", "reason": "Names the runtime responsibilities delegated to the package; no additional role wrapper is needed.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "context_boundaries"], "line_number": 15, "original": "proxy negotiation); this app owns content, configuration, and thin adapters.", "reason": "Clearly assigns content, configuration, and thin adapters to this app.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 16, "original": "", "reason": "Keep the separator between scope and operational rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "output_contract"], "line_number": 17, "original": "- Keep route files thin: call package factories (`createDocsPage`,", "reason": "States the thin-route constraint and starts concrete factory examples.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["examples_edges", "output_contract"], "line_number": 18, "original": "  `createDocsMarkdownRoute`, `createLlmsRoute`, `createSitemapMarkdownRoute`,", "reason": "Retain the route factory names as task-specific examples.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["examples_edges", "output_contract"], "line_number": 19, "original": "  `createAgentsRoute`, `createChatRoute`, `createSearchRoute`, `createProxy`)", "reason": "Completes the concrete factory list without adding unrelated procedure.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "output_contract"], "line_number": 20, "original": "  instead of copying package internals. Do not deep-import", "reason": "Directs reuse over copying internals and begins a precise import prohibition.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 21, "original": "  `@vercel/geistdocs/dist`.", "reason": "Completes the exact prohibited deep-import path.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 22, "original": "- When package behavior is unclear, read the installed package docs in", "reason": "Makes package-doc lookup conditional on unclear behavior, providing a focused escalation path.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 23, "original": "  `node_modules/@vercel/geistdocs/docs/` (start with `agents.md` and", "reason": "Identifies the installed documentation directory and a starting reference.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 24, "original": "  `sitemap.md` there).", "reason": "Completes the named starting references; their contents are outside this snapshot, not an established upstream omission.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 25, "original": "- Keep `createGeistdocs` as the `next.config.ts` wrapper and keep", "reason": "Names the required configuration wrapper and begins a concrete cache setting.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 26, "original": "  `cacheComponents: true`. Do not export", "reason": "Specifies the cache flag and begins a disallowed-export rule.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "output_contract"], "line_number": 27, "original": "  `dynamic`, `revalidate`, or `fetchCache` from App Router files; use", "reason": "Lists the prohibited App Router exports and introduces their intended alternative.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 28, "original": "  `\"use cache\"` + `cacheLife` for cacheable work (see", "reason": "Names the allowed cache mechanism instead of leaving only a negative rule.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 29, "original": "  `components/resources/highlighted-code.tsx`).", "reason": "Provides a local implementation example for the preceding cache rule.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "context_boundaries"], "line_number": 30, "original": "- Read `[lang]` via `@/lib/geistdocs/root-params` (`next/root-params`) in", "reason": "Specifies the language-parameter access module for Server Components.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "examples_edges"], "line_number": 31, "original": "  Server Components; keep route context `params` in Route Handlers.", "reason": "Distinguishes Server Component and Route Handler parameter conventions.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "examples_edges"], "line_number": 32, "original": "- Restart `next dev` after adding, deleting, or renaming an App Router page or", "reason": "Gives explicit route-file change triggers for restarting the development server.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 33, "original": "  route so the wrapper regenerates its route manifest.", "reason": "Explains the route-manifest purpose of the preceding restart instruction; runtime implementation is outside this static review.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "context_boundaries"], "line_number": 34, "original": "- Use `prefetch={true}` on app-owned links to fully static docs pages so", "reason": "Scopes the exact prefetch setting to app-owned links and fully static docs targets.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 35, "original": "  navigation never shows a generic shell.", "reason": "The absolute navigation outcome (never showing a generic shell) needs representative routing and cache-state tests; retain the scoped prefetch instruction pending evidence.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["context_boundaries"], "line_number": 36, "original": "- Content under `content/` is generated by `pnpm sync-content` from the repo\u0027s", "reason": "Identifies the generated content directory and its synchronization command.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 37, "original": "  `content/docs` (v7) and pinned release SHAs (v5/v6). Do not edit it by hand;", "reason": "Distinguishes current and pinned legacy sources and prohibits manual edits to generated output.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity", "output_contract"], "line_number": 38, "original": "  change the source or `scripts/sync-content-utils.mjs` transforms.", "reason": "Provides the source-or-transform edit path as an actionable alternative.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["examples_edges", "context_boundaries"], "line_number": 39, "original": "- `dev:site` syncs only v7; set `DOCS_ALL_VERSIONS=1` to work on v5/v6 pages.", "reason": "Gives the default version scope and an explicit legacy-version environment switch.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 40, "original": "- `/api/search` builds a version\u0027s index on its first request. On production", "reason": "Begins the search-index lifecycle and production branch explanation; the branch is completed on lines 41-44.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 41, "original": "  deployments (`VERCEL_ENV=production`) it reads `.search-index/`, which", "reason": "Names the production environment condition and prebuilt-index directory.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "context_boundaries"], "line_number": 42, "original": "  `pnpm build-search-index` generates after `fumadocs-mdx` (frontmatter and", "reason": "Specifies the index generation command and prerequisite stage; commands are review data and were not run.", "replacement": null, "source_ids": ["E002", "E007"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries", "examples_edges"], "line_number": 43, "original": "  search sections per version, no page bodies). Every other build skips that", "reason": "Identifies indexed material and distinguishes other builds, making the branch explicit.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 44, "original": "  script and reads the compiled pages through `lib/geistdocs/source.ts`.", "reason": "Names the compiled-page path for nonproduction builds; that implementation is not reproduced here.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 45, "original": "  Keep that import behind the build-time flag in", "reason": "Directly constrains the preceding import to a build-time flag.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 46, "original": "  `lib/geistdocs/search-sources.ts`: it loads the MDX of every version, which", "reason": "Supplies the flag-owning file and explains why the import has broad loading consequences.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 47, "original": "  made each production function instance\u0027s first search take over ten seconds.", "reason": "The historical first-search latency and every-instance generalization cannot be established from this file; retain the import guard while reserving the performance claim for logs or runtime measurement.", "replacement": null, "source_ids": ["E004", "E009"], "verdict": "needs_test"}, {"dimension_ids": ["intent_specificity", "context_boundaries"], "line_number": 48, "original": "- Versioned Markdown routes rewrite links with", "reason": "Introduces the versioned Markdown link-rewriting path.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 49, "original": "  `lib/geistdocs/version-markdown.ts`; proxy mappings in `proxy.ts` must cover", "reason": "Names the link rewriter and establishes complete proxy-family coverage.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 50, "original": "  every public docs family (`/docs`, `/providers`, `/cookbook`,", "reason": "Lists concrete public docs families for checking the coverage rule.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 51, "original": "  `/resources/recipes`, and the `/v5`/`/v6` prefixes).", "reason": "Completes the family list with recipe and legacy-version edge cases.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "context_boundaries"], "line_number": 52, "original": "- Absolute site URLs come from `lib/geistdocs/site-url.ts`", "reason": "Defines the common module from which absolute site URLs must be obtained.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["examples_edges", "context_boundaries"], "line_number": 53, "original": "  (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`); a missing or malformed value", "reason": "Names the environment input and explicitly handles missing or malformed values.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority", "output_contract"], "line_number": 54, "original": "  is a deployment blocker, and localhost fallbacks must not ship in", "reason": "Declares an invalid URL a deployment blocker and starts the production fallback prohibition.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "context_boundaries"], "line_number": 55, "original": "  production metadata.", "reason": "Clearly scopes the localhost-fallback prohibition to production metadata.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 56, "original": "- Run `pnpm validate:site` (tests + production build) after changing routes,", "reason": "Provides a concrete test-and-production-build command and begins its change triggers.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}, {"dimension_ids": ["output_contract", "examples_edges"], "line_number": 57, "original": "  config, source setup, MDX components, or package versions.", "reason": "Completes the validation triggers across configuration, content integration, and dependencies.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "keep"}], "prompt_sha256": "b0dc71b4ca41e92e92e366db2bbe8b13b28473bf7e16b7e2314a25a72ed9d0df", "review_id": "case-05-host-semantic-2026-11-30", "rewritten_prompt": "\u003c!-- BEGIN:nextjs-agent-rules --\u003e\n\n# This is NOT the Next.js you know\n\nThis version has breaking changes \u2014 APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file\u0027s directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.\n\nThis block is written and re-added by `next dev` \u2014 verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.\n\n\u003c!-- END:nextjs-agent-rules --\u003e\n\n# AI SDK docs app (Geistdocs)\n\nThis app is a package-backed Geistdocs consumer: `@vercel/geistdocs` owns the\ndocs runtime (page renderer, navbar/sidebar, search, Ask AI, Markdown routes,\nproxy negotiation); this app owns content, configuration, and thin adapters.\n\n- Keep route files thin: call package factories (`createDocsPage`,\n  `createDocsMarkdownRoute`, `createLlmsRoute`, `createSitemapMarkdownRoute`,\n  `createAgentsRoute`, `createChatRoute`, `createSearchRoute`, `createProxy`)\n  instead of copying package internals. Do not deep-import\n  `@vercel/geistdocs/dist`.\n- When package behavior is unclear, read the installed package docs in\n  `node_modules/@vercel/geistdocs/docs/` (start with `agents.md` and\n  `sitemap.md` there).\n- Keep `createGeistdocs` as the `next.config.ts` wrapper and keep\n  `cacheComponents: true`. Do not export\n  `dynamic`, `revalidate`, or `fetchCache` from App Router files; use\n  `\"use cache\"` + `cacheLife` for cacheable work (see\n  `components/resources/highlighted-code.tsx`).\n- Read `[lang]` via `@/lib/geistdocs/root-params` (`next/root-params`) in\n  Server Components; keep route context `params` in Route Handlers.\n- Restart `next dev` after adding, deleting, or renaming an App Router page or\n  route so the wrapper regenerates its route manifest.\n- Use `prefetch={true}` on app-owned links to fully static docs pages so\n  navigation never shows a generic shell.\n- Content under `content/` is generated by `pnpm sync-content` from the repo\u0027s\n  `content/docs` (v7) and pinned release SHAs (v5/v6). Do not edit it by hand;\n  change the source or `scripts/sync-content-utils.mjs` transforms.\n- `dev:site` syncs only v7; set `DOCS_ALL_VERSIONS=1` to work on v5/v6 pages.\n- `/api/search` builds a version\u0027s index on its first request. On production\n  deployments (`VERCEL_ENV=production`) it reads `.search-index/`, which\n  `pnpm build-search-index` generates after `fumadocs-mdx` (frontmatter and\n  search sections per version, no page bodies). Every other build skips that\n  script and reads the compiled pages through `lib/geistdocs/source.ts`.\n  Keep that import behind the build-time flag in\n  `lib/geistdocs/search-sources.ts`: it loads the MDX of every version, which\n  made each production function instance\u0027s first search take over ten seconds.\n- Versioned Markdown routes rewrite links with\n  `lib/geistdocs/version-markdown.ts`; proxy mappings in `proxy.ts` must cover\n  every public docs family (`/docs`, `/providers`, `/cookbook`,\n  `/resources/recipes`, and the `/v5`/`/v6` prefixes).\n- Absolute site URLs come from `lib/geistdocs/site-url.ts`\n  (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`); a missing or malformed value\n  is a deployment blocker, and localhost fallbacks must not ship in\n  production metadata.\n- Run `pnpm validate:site` (tests + production build) after changing routes,\n  config, source setup, MDX components, or package versions.\n", "schema_version": "1.0", "score": 10.0}</script>
+  <script id="review-binding" type="application/json">{"findings_sha256": "37141858b47fc6cc529458aab340bae40fde04e0fe650dc37257cbf7f8cdd145"}</script>
+  <script>(() => {
+  "use strict";
+
+  const reviewNode = document.getElementById("review-data");
+  const statusNode = document.getElementById("decision-status");
+  const downloadButton = document.getElementById("download-decisions");
+  const review = JSON.parse(reviewNode.textContent);
+  const binding = JSON.parse(document.getElementById("review-binding").textContent);
+  const groups = Array.from(document.querySelectorAll(".decision-group[data-suggestion-id]"));
+
+  function selectedDecisions() {
+    return groups.flatMap((group) => {
+      const choice = group.querySelector('input[type="radio"]:checked')?.value;
+      if (choice !== "apply" && choice !== "reject") return [];
+      return [{ suggestion_id: group.dataset.suggestionId, choice }];
+    });
+  }
+
+  function updateStatus() {
+    const decisions = selectedDecisions();
+    const applied = decisions.filter((decision) => decision.choice === "apply").length;
+    const rejected = decisions.filter((decision) => decision.choice === "reject").length;
+    const undecided = groups.length - decisions.length;
+
+    if (groups.length === 0) {
+      statusNode.textContent = "There are no suggested changes to decide.";
+      return;
+    }
+
+    statusNode.textContent = `${undecided} undecided; ${applied} marked Apply; ${rejected} marked Reject.`;
+  }
+
+  document.querySelectorAll(".decision-group input[type=radio]").forEach((radio) => {
+    radio.addEventListener("change", updateStatus);
+  });
+
+  downloadButton.addEventListener("click", () => {
+    const decisionsFile = {
+      schema_version: "1.0",
+      review_id: review.review_id,
+      prompt_sha256: review.prompt_sha256,
+      findings_sha256: binding.findings_sha256,
+      decisions: selectedDecisions(),
+    };
+    const blob = new Blob([`${JSON.stringify(decisionsFile, null, 2)}\n`], {
+      type: "application/json;charset=utf-8",
+    });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const safeReviewId = String(review.review_id).replace(/[^a-zA-Z0-9_-]/g, "_");
+    link.href = downloadUrl;
+    link.download = `decisions-${safeReviewId}.json`;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  });
+
+  updateStatus();
+})();
+</script>
+</body>
+</html>

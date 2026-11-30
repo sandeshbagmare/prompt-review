@@ -1,0 +1,26 @@
+{
+  "findings_schema_and_local_invariants": "passed",
+  "rendered_findings_readback": "passed",
+  "source_snapshot_sha256": "c966715c94f262d6a8ef76acc7fb44faa514e5e65927c8aedb4596def3262c5f",
+  "source_bytes": 654,
+  "physical_lines": 38,
+  "source_final_newline": false,
+  "protocol_hash_matches_manifest": true,
+  "license_hash_matches_manifest": true,
+  "candidate_exactly_reconstructed_from_all_edits": true,
+  "source_and_candidate_artifact_bytes_match": true,
+  "cli_exit_code": 0,
+  "cli_mode": "supplied",
+  "cli_provider_calls": 0,
+  "score": 9.0,
+  "verdict_counts": {
+    "change": 1,
+    "keep": 36,
+    "needs_test": 1
+  },
+  "conflict_count": 0,
+  "behavioral_evaluation": "not measured",
+  "embeddings": {
+    "enabled": false
+  }
+}

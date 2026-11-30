@@ -1,0 +1,8 @@
+{
+  "name": "prompt-review",
+  "version": "0.1.0",
+  "description": "Evidence-linked line review, explicit edit decisions, and measured prompt checks.",
+  "author": {"name": "Prompt Review maintainers"},
+  "license": "MIT",
+  "keywords": ["prompts", "review", "evaluation", "azure"]
+}

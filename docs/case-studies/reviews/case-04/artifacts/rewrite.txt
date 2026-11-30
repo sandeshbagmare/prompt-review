@@ -1,0 +1,10 @@
+[History]
+{{$history}}
+
+User: {{$input}}
+
+---------------------------------------------
+
+Provide only the intent of the user, without explanation. The intent should be one of the following: {{$options}}
+
+INTENT: 

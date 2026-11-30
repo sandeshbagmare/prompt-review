@@ -1,0 +1,1060 @@
+{
+  "schema_version": "1.0",
+  "findings": {
+    "schema_version": "1.0",
+    "review_id": "case-01-host-semantic-2026-11-30",
+    "prompt_sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+    "intent": "Apply Anthropic's palette and typography to user-requested visual artifacts, using exact brand colors, Poppins/Lora with named fallbacks, preserved text hierarchy, and ordered accent colors. Treat this as reusable styling guidance whose artifact and delivery format come from the invoking task, not as a general chatbot prompt.",
+    "score": 8.0,
+    "dimensions": [
+      {
+        "id": "intent_specificity",
+        "score": 2,
+        "reason": "The metadata, title, palette, fonts, and styling rules identify a concrete brand-styling task. A role prompt or universal response template is unnecessary.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "consistency_priority",
+        "score": 1,
+        "reason": "The font and color rules mostly agree, but semantic headings at line 34 and the 24pt qualification at lines 42/49 leave smaller-heading treatment ambiguous. No incompatible obligation is established.",
+        "source_ids": [
+          "E002",
+          "E006"
+        ]
+      },
+      {
+        "id": "context_boundaries",
+        "score": 1,
+        "reason": "Sections separate palette, typography, and technical guidance, but the any-artifact scope at line 3 is not qualified when line 72 prescribes python-pptx.",
+        "source_ids": [
+          "E002",
+          "E003"
+        ]
+      },
+      {
+        "id": "output_contract",
+        "score": 2,
+        "reason": "Exact color values, text-role fonts, accent ordering, and hierarchy preservation supply a suitable styling contract. The invoking task can choose the artifact format; a JSON schema is not needed. Rendering claims remain untested.",
+        "source_ids": [
+          "E001",
+          "E002",
+          "E004"
+        ]
+      },
+      {
+        "id": "examples_edges",
+        "score": 2,
+        "reason": "The relevant unavailable-font edge case has explicit preferred/fallback names and availability guidance. Examples are not necessary to understand these direct assignments; automatic substitution still needs runtime verification.",
+        "source_ids": [
+          "E002",
+          "E004"
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "line_number": 1,
+        "original": "---",
+        "verdict": "keep",
+        "reason": "Opens a recognizable front-matter block for skill metadata.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 2,
+        "original": "name: brand-guidelines",
+        "verdict": "keep",
+        "reason": "Names the skill for the brand-styling task.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 3,
+        "original": "description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+        "verdict": "keep",
+        "reason": "States the brand, styling purpose, and broad artifact trigger; no extra role prompt is needed.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 4,
+        "original": "license: Complete terms in LICENSE.txt",
+        "verdict": "keep",
+        "reason": "Retains the reference to the accompanying license rather than mixing terms into styling rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003",
+          "E007"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 5,
+        "original": "---",
+        "verdict": "keep",
+        "reason": "Closes the metadata block before the operative guidance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 6,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates metadata from the skill title.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 7,
+        "original": "# Anthropic Brand Styling",
+        "verdict": "keep",
+        "reason": "Identifies the brand and styling subject explicitly.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 8,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the title from the overview.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 9,
+        "original": "## Overview",
+        "verdict": "keep",
+        "reason": "Labels the introductory section.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 10,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the overview heading from its content.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 11,
+        "original": "To access Anthropic's official brand identity and style resources, use this skill.",
+        "verdict": "keep",
+        "reason": "Reinforces that this skill supplies the named brand identity guidance.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 12,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the introduction from discovery keywords.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 13,
+        "original": "**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design",
+        "verdict": "keep",
+        "reason": "Lists styling and brand-related activation terms; no observed conflict warrants deletion.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 14,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates discovery metadata from the actual brand rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 15,
+        "original": "## Brand Guidelines",
+        "verdict": "keep",
+        "reason": "Groups the palette and typography rules under a clear heading.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 16,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the brand-rules heading from the palette section.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 17,
+        "original": "### Colors",
+        "verdict": "keep",
+        "reason": "Labels the palette section.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 18,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the palette heading from the main-color group.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 19,
+        "original": "**Main Colors:**",
+        "verdict": "keep",
+        "reason": "Distinguishes the main palette from accent colors.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 20,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the main-color label from its values.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 21,
+        "original": "- Dark: `#141413` - Primary text and dark backgrounds",
+        "verdict": "keep",
+        "reason": "Gives an exact dark color and its text/background roles.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 22,
+        "original": "- Light: `#faf9f5` - Light backgrounds and text on dark",
+        "verdict": "keep",
+        "reason": "Gives an exact light color and a contrasting text-on-dark use.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 23,
+        "original": "- Mid Gray: `#b0aea5` - Secondary elements",
+        "verdict": "keep",
+        "reason": "Gives an exact gray value and secondary-element role.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 24,
+        "original": "- Light Gray: `#e8e6dc` - Subtle backgrounds",
+        "verdict": "keep",
+        "reason": "Gives an exact light-gray value and subtle-background role.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 25,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the main palette from the accent group.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 26,
+        "original": "**Accent Colors:**",
+        "verdict": "keep",
+        "reason": "Labels the accent-color group.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 27,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the accent label from its values.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 28,
+        "original": "- Orange: `#d97757` - Primary accent",
+        "verdict": "keep",
+        "reason": "Specifies the orange hex value and primary-accent priority.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 29,
+        "original": "- Blue: `#6a9bcc` - Secondary accent",
+        "verdict": "keep",
+        "reason": "Specifies the blue hex value and secondary-accent priority.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 30,
+        "original": "- Green: `#788c5d` - Tertiary accent",
+        "verdict": "keep",
+        "reason": "Specifies the green hex value and tertiary-accent priority.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 31,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates palette values from typography guidance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 32,
+        "original": "### Typography",
+        "verdict": "keep",
+        "reason": "Labels the font-selection section.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 33,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the typography heading from font rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 34,
+        "original": "- **Headings**: Poppins (with Arial fallback)",
+        "verdict": "keep",
+        "reason": "Names the heading font and a specific fallback; retain this general role rule.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 35,
+        "original": "- **Body Text**: Lora (with Georgia fallback)",
+        "verdict": "keep",
+        "reason": "Names the body font and a specific fallback.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 36,
+        "original": "- **Note**: Fonts should be pre-installed in your environment for best results",
+        "verdict": "keep",
+        "reason": "Explains the font-availability precondition without requiring installation.",
+        "dimension_ids": [
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 37,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the font summary from application details.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 38,
+        "original": "## Features",
+        "verdict": "keep",
+        "reason": "Groups the subsequent application guidance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 39,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the feature group heading from font application.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 40,
+        "original": "### Smart Font Application",
+        "verdict": "keep",
+        "reason": "Labels font application details.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 41,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the font-application heading from its rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 42,
+        "original": "- Applies Poppins font to headings (24pt and larger)",
+        "verdict": "needs_test",
+        "reason": "Adds a 24pt heading threshold while line 34 uses semantic heading roles; check intended handling of smaller headings before changing either rule.",
+        "dimension_ids": [
+          "consistency_priority"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 43,
+        "original": "- Applies Lora font to body text",
+        "verdict": "keep",
+        "reason": "Repeats the same Lora body-text rule in the application section without a conflict.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 44,
+        "original": "- Automatically falls back to Arial/Georgia if custom fonts unavailable",
+        "verdict": "needs_test",
+        "reason": "Names fallback fonts, but automatic font detection/substitution depends on the artifact tool and environment; no implementation is exercised here.",
+        "dimension_ids": [
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E003",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 45,
+        "original": "- Preserves readability across all systems",
+        "verdict": "needs_test",
+        "reason": "Readability across all systems is a rendering outcome; verify representative outputs rather than infer that guarantee from the text.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E004",
+          "E009"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 46,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates font-application details from text styling.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 47,
+        "original": "### Text Styling",
+        "verdict": "keep",
+        "reason": "Labels the text-styling rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 48,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the text-styling heading from its rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 49,
+        "original": "- Headings (24pt+): Poppins font",
+        "verdict": "needs_test",
+        "reason": "Repeats the 24pt heading cutoff; test the same smaller-heading case noted at line 42 rather than silently changing the cutoff.",
+        "dimension_ids": [
+          "consistency_priority"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 50,
+        "original": "- Body text: Lora font",
+        "verdict": "keep",
+        "reason": "Keeps the body-font instruction consistent with lines 35 and 43.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 51,
+        "original": "- Smart color selection based on background",
+        "verdict": "keep",
+        "reason": "Calls for background-aware text colors; main-color roles in lines 21-22 supply useful context.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 52,
+        "original": "- Preserves text hierarchy and formatting",
+        "verdict": "keep",
+        "reason": "Preserves existing text hierarchy and formatting while styling it.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 53,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates text styling from shape/accent styling.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 54,
+        "original": "### Shape and Accent Colors",
+        "verdict": "keep",
+        "reason": "Labels shape and accent rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 55,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the shape/accent heading from its rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 56,
+        "original": "- Non-text shapes use accent colors",
+        "verdict": "keep",
+        "reason": "Identifies non-text shapes as a target for the defined accent palette.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 57,
+        "original": "- Cycles through orange, blue, and green accents",
+        "verdict": "keep",
+        "reason": "Specifies the accent sequence using colors already defined above.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 58,
+        "original": "- Maintains visual interest while staying on-brand",
+        "verdict": "keep",
+        "reason": "States the aesthetic aim of the accent rules; no stronger measurable guarantee is inferred.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E009"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 59,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates styling rules from environment and implementation details.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 60,
+        "original": "## Technical Details",
+        "verdict": "keep",
+        "reason": "Labels the technical-detail section.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 61,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the technical heading from font-management details.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 62,
+        "original": "### Font Management",
+        "verdict": "keep",
+        "reason": "Labels environment-dependent font-management guidance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 63,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the font-management heading from its rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 64,
+        "original": "- Uses system-installed Poppins and Lora fonts when available",
+        "verdict": "keep",
+        "reason": "Makes preferred-font usage conditional on system availability.",
+        "dimension_ids": [
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 65,
+        "original": "- Provides automatic fallback to Arial (headings) and Georgia (body)",
+        "verdict": "needs_test",
+        "reason": "Maps each fallback to its text role clearly, but repeats an automatic behavior claim that needs tool-specific verification.",
+        "dimension_ids": [
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 66,
+        "original": "- No font installation required - works with existing system fonts",
+        "verdict": "needs_test",
+        "reason": "Existing-font operation is compatible with named fallbacks, but their availability and rendering are not demonstrated in this single-file review.",
+        "dimension_ids": [
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E003",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 67,
+        "original": "- For best results, pre-install Poppins and Lora fonts in your environment",
+        "verdict": "keep",
+        "reason": "Treats preferred-font installation as a best-results option, consistent with the fallback policy.",
+        "dimension_ids": [
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 68,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates font management from color implementation.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 69,
+        "original": "### Color Application",
+        "verdict": "keep",
+        "reason": "Labels color-application details.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 70,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the color-application heading from its rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 71,
+        "original": "- Uses RGB color values for precise brand matching",
+        "verdict": "keep",
+        "reason": "Calls for explicit RGB values, consistent with the exact hex palette.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 72,
+        "original": "- Applied via python-pptx's RGBColor class",
+        "verdict": "change",
+        "reason": "The skill covers any artifact at line 3, but this unqualified implementation rule names a PowerPoint library; scope it to the artifact type it addresses.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": "- For PowerPoint artifacts created with python-pptx, apply colors via its RGBColor class"
+      },
+      {
+        "line_number": 73,
+        "original": "- Maintains color fidelity across different systems",
+        "verdict": "needs_test",
+        "reason": "Cross-system color fidelity is an output/rendering claim; this static review has no rendered artifacts to substantiate it.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E004",
+          "E009"
+        ],
+        "replacement": null
+      }
+    ],
+    "conflicts": [],
+    "rewritten_prompt": "---\nname: brand-guidelines\ndescription: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.\nlicense: Complete terms in LICENSE.txt\n---\n\n# Anthropic Brand Styling\n\n## Overview\n\nTo access Anthropic's official brand identity and style resources, use this skill.\n\n**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design\n\n## Brand Guidelines\n\n### Colors\n\n**Main Colors:**\n\n- Dark: `#141413` - Primary text and dark backgrounds\n- Light: `#faf9f5` - Light backgrounds and text on dark\n- Mid Gray: `#b0aea5` - Secondary elements\n- Light Gray: `#e8e6dc` - Subtle backgrounds\n\n**Accent Colors:**\n\n- Orange: `#d97757` - Primary accent\n- Blue: `#6a9bcc` - Secondary accent\n- Green: `#788c5d` - Tertiary accent\n\n### Typography\n\n- **Headings**: Poppins (with Arial fallback)\n- **Body Text**: Lora (with Georgia fallback)\n- **Note**: Fonts should be pre-installed in your environment for best results\n\n## Features\n\n### Smart Font Application\n\n- Applies Poppins font to headings (24pt and larger)\n- Applies Lora font to body text\n- Automatically falls back to Arial/Georgia if custom fonts unavailable\n- Preserves readability across all systems\n\n### Text Styling\n\n- Headings (24pt+): Poppins font\n- Body text: Lora font\n- Smart color selection based on background\n- Preserves text hierarchy and formatting\n\n### Shape and Accent Colors\n\n- Non-text shapes use accent colors\n- Cycles through orange, blue, and green accents\n- Maintains visual interest while staying on-brand\n\n## Technical Details\n\n### Font Management\n\n- Uses system-installed Poppins and Lora fonts when available\n- Provides automatic fallback to Arial (headings) and Georgia (body)\n- No font installation required - works with existing system fonts\n- For best results, pre-install Poppins and Lora fonts in your environment\n\n### Color Application\n\n- Uses RGB color values for precise brand matching\n- For PowerPoint artifacts created with python-pptx, apply colors via its RGBColor class\n- Maintains color fidelity across different systems\n",
+    "limitations": [
+      "This is a real host semantic review of the complete pinned source as untrusted data, not mock findings. Exact runtime model, provider, and deployment identity are unknown.",
+      "The five-dimension 0-2 scores and normalized 8.0/10 static review index are uncalibrated project judgments, not accuracy, determinism, probability, or causal evidence.",
+      "Behavior, rewrite improvement, task success, rendering, and judge agreement were not measured. No original/candidate behavior comparison or mock behavioral run was performed.",
+      "Embeddings are disabled. No Azure, paid provider, or embedding calls were made by the review workflow, and upstream instructions/scripts/links were not executed or fetched.",
+      "Only this skill file and retained local provenance were reviewed. Artifact-tool behavior, installed fonts, fallback mechanics, and cross-system fidelity were not exercised; related lines are marked needs_test.",
+      "The 24pt threshold may be deliberate presentation guidance. Smaller-heading treatment needs a task-specific test before any change; no hard conflict is asserted.",
+      "The only proposed edit scopes the existing python-pptx instruction to PowerPoint artifacts. Its effect on generated artifacts is not measured.",
+      "Evidence IDs cite the opened local evidence ledger and its source-backed criteria. Underlying web pages were not fetched during this isolated review. The pinned community reference files were read unchanged as reference data only.",
+      "This exploratory convenience-sample case does not establish general effectiveness or an independent-model comparison."
+    ]
+  },
+  "metadata": {
+    "embeddings": {
+      "enabled": false
+    },
+    "provider_calls": 0,
+    "safety": {
+      "likely_secrets": false,
+      "warnings": [],
+      "interpretation": "heuristic tripwires only; absence of a warning does not establish safety"
+    },
+    "original_prompt_sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+    "transmitted_prompt_sha256": null,
+    "mode": "supplied",
+    "reviewer_identity": "not verified by this CLI",
+    "latency_seconds": 0.05034420000083628
+  }
+}

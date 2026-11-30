@@ -1,0 +1,3768 @@
+{
+  "protocol_version": "1.0",
+  "protocol_sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51",
+  "selection_frozen_before_payload_retrieval": true,
+  "date": "2026-11-30",
+  "selected": [
+    {
+      "case_id": "case-01",
+      "repository": "anthropics/skills",
+      "default_branch": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "upstream_path": "skills/brand-guidelines/SKILL.md",
+      "blob_url": "https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/brand-guidelines/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/anthropics/skills/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/brand-guidelines/SKILL.md",
+      "local_path": "docs/case-studies/sources/anthropics--skills/original.txt",
+      "sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe",
+      "bytes": 2235,
+      "physical_lines": 73,
+      "retrieved_at": "2026-11-30",
+      "category": "agent instruction file",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "Apache-2.0",
+        "upstream_path": "skills/brand-guidelines/LICENSE.txt",
+        "blob_url": "https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/brand-guidelines/LICENSE.txt",
+        "raw_url": "https://raw.githubusercontent.com/anthropics/skills/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/skills/brand-guidelines/LICENSE.txt",
+        "local_path": "docs/case-studies/sources/anthropics--skills/LICENSE",
+        "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "This is a brand-style skill, not a general chatbot prompt; referenced font and python-pptx behavior is not executed.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-02",
+      "repository": "openai/skills",
+      "default_branch": "main",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "upstream_path": "skills/.curated/aspnet-core/SKILL.md",
+      "blob_url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/SKILL.md",
+      "raw_url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/SKILL.md",
+      "local_path": "docs/case-studies/sources/openai--skills/original.txt",
+      "sha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f",
+      "bytes": 5544,
+      "physical_lines": 61,
+      "retrieved_at": "2026-11-30",
+      "category": "agent instruction file",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "Apache-2.0",
+        "upstream_path": "skills/.curated/aspnet-core/LICENSE.txt",
+        "blob_url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/LICENSE.txt",
+        "raw_url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/LICENSE.txt",
+        "local_path": "docs/case-studies/sources/openai--skills/LICENSE",
+        "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "The complete entrypoint references many guidance files not included in this single-file case; their absence must not be scored as an upstream omission without qualification.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-03",
+      "repository": "github/awesome-copilot",
+      "default_branch": "main",
+      "commit": "15befe8a46d477ad87e654669482cd3efe238ba2",
+      "upstream_path": "skills/repo-standardizer/templates/AGENTS.md",
+      "blob_url": "https://github.com/github/awesome-copilot/blob/15befe8a46d477ad87e654669482cd3efe238ba2/skills/repo-standardizer/templates/AGENTS.md",
+      "raw_url": "https://raw.githubusercontent.com/github/awesome-copilot/15befe8a46d477ad87e654669482cd3efe238ba2/skills/repo-standardizer/templates/AGENTS.md",
+      "local_path": "docs/case-studies/sources/github--awesome-copilot/original.txt",
+      "sha256": "8e5b04e596697df98cdb7ce40f71fb6e321dfc9bb61fca96df764bc4509ed5d2",
+      "bytes": 1426,
+      "physical_lines": 32,
+      "retrieved_at": "2026-11-30",
+      "category": "agent instruction file",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "MIT",
+        "upstream_path": "LICENSE",
+        "blob_url": "https://github.com/github/awesome-copilot/blob/15befe8a46d477ad87e654669482cd3efe238ba2/LICENSE",
+        "raw_url": "https://raw.githubusercontent.com/github/awesome-copilot/15befe8a46d477ad87e654669482cd3efe238ba2/LICENSE",
+        "local_path": "docs/case-studies/sources/github--awesome-copilot/LICENSE",
+        "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "This is a reusable AGENTS.md template with placeholders; it is not evidence of the repository's own deployed instructions.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-04",
+      "repository": "microsoft/semantic-kernel",
+      "default_branch": "main",
+      "commit": "e370432d6881409c6bd6ec05653bc88913562b4c",
+      "upstream_path": "dotnet/samples/LearnResources/Plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+      "blob_url": "https://github.com/microsoft/semantic-kernel/blob/e370432d6881409c6bd6ec05653bc88913562b4c/dotnet/samples/LearnResources/Plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/semantic-kernel/e370432d6881409c6bd6ec05653bc88913562b4c/dotnet/samples/LearnResources/Plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+      "local_path": "docs/case-studies/sources/microsoft--semantic-kernel/original.txt",
+      "sha256": "d415a47dd2722c821cdd8b2465a0491d785ffa03f8fb606174999b56e612bc38",
+      "bytes": 186,
+      "physical_lines": 10,
+      "retrieved_at": "2026-11-30",
+      "category": "task prompt",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "MIT",
+        "upstream_path": "LICENSE",
+        "blob_url": "https://github.com/microsoft/semantic-kernel/blob/e370432d6881409c6bd6ec05653bc88913562b4c/LICENSE",
+        "raw_url": "https://raw.githubusercontent.com/microsoft/semantic-kernel/e370432d6881409c6bd6ec05653bc88913562b4c/LICENSE",
+        "local_path": "docs/case-studies/sources/microsoft--semantic-kernel/LICENSE",
+        "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "The prompt expects history, input, and allowed-intent options supplied by its surrounding application; those runtime values are not reproduced.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-05",
+      "repository": "vercel/ai",
+      "default_branch": "main",
+      "commit": "0ebc3a9c35d6c5855c9fe271a59263a23997ff47",
+      "upstream_path": "apps/docs/AGENTS.md",
+      "blob_url": "https://github.com/vercel/ai/blob/0ebc3a9c35d6c5855c9fe271a59263a23997ff47/apps/docs/AGENTS.md",
+      "raw_url": "https://raw.githubusercontent.com/vercel/ai/0ebc3a9c35d6c5855c9fe271a59263a23997ff47/apps/docs/AGENTS.md",
+      "local_path": "docs/case-studies/sources/vercel--ai/original.txt",
+      "sha256": "b0dc71b4ca41e92e92e366db2bbe8b13b28473bf7e16b7e2314a25a72ed9d0df",
+      "bytes": 3584,
+      "physical_lines": 57,
+      "retrieved_at": "2026-11-30",
+      "category": "agent instruction file",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "Apache-2.0",
+        "upstream_path": "LICENSE",
+        "blob_url": "https://github.com/vercel/ai/blob/0ebc3a9c35d6c5855c9fe271a59263a23997ff47/LICENSE",
+        "raw_url": "https://raw.githubusercontent.com/vercel/ai/0ebc3a9c35d6c5855c9fe271a59263a23997ff47/LICENSE",
+        "local_path": "docs/case-studies/sources/vercel--ai/LICENSE",
+        "sha256": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained.",
+        "full_license": {
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "local_path": "docs/case-studies/sources/vercel--ai/APACHE-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      },
+      "limitations": [
+        "The complete AGENTS.md includes a generated Next.js guidance block and authored app guidance; surrounding package documentation and runtime are not reproduced.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-06",
+      "repository": "microsoft/vscode",
+      "default_branch": "main",
+      "commit": "723015baec0b0f0a31f9ceb8e76dbf06b61e5e18",
+      "upstream_path": "extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+      "blob_url": "https://github.com/microsoft/vscode/blob/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/vscode/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+      "local_path": "docs/case-studies/sources/microsoft--vscode/original.txt",
+      "sha256": "b601835f26138d7840354e6050c3b5579b930543d4d5f72c5f9b991518d44dd1",
+      "bytes": 1392,
+      "physical_lines": 25,
+      "retrieved_at": "2026-11-30",
+      "category": "task prompt",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "MIT",
+        "upstream_path": "extensions/copilot/LICENSE.txt",
+        "blob_url": "https://github.com/microsoft/vscode/blob/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/LICENSE.txt",
+        "raw_url": "https://raw.githubusercontent.com/microsoft/vscode/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/LICENSE.txt",
+        "local_path": "docs/case-studies/sources/microsoft--vscode/LICENSE",
+        "sha256": "8f3b85643422256a936daede0159c60fe5d140ace61a4fbb7de8b912e1274260",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "This maintenance prompt references repository mappings and upstream SDK tools; those dependencies are not executed or included as a full workflow.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-07",
+      "repository": "langchain-ai/langchain",
+      "default_branch": "master",
+      "commit": "fbe26955936c0af7c0c5616ca62ebbbf0f0de216",
+      "upstream_path": "libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/are_all_true_prompt.txt",
+      "blob_url": "https://github.com/langchain-ai/langchain/blob/fbe26955936c0af7c0c5616ca62ebbbf0f0de216/libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/are_all_true_prompt.txt",
+      "raw_url": "https://raw.githubusercontent.com/langchain-ai/langchain/fbe26955936c0af7c0c5616ca62ebbbf0f0de216/libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/are_all_true_prompt.txt",
+      "local_path": "docs/case-studies/sources/langchain-ai--langchain/original.txt",
+      "sha256": "c966715c94f262d6a8ef76acc7fb44faa514e5e65927c8aedb4596def3262c5f",
+      "bytes": 654,
+      "physical_lines": 38,
+      "retrieved_at": "2026-11-30",
+      "category": "task prompt",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "MIT",
+        "upstream_path": "libs/langchain/LICENSE",
+        "blob_url": "https://github.com/langchain-ai/langchain/blob/fbe26955936c0af7c0c5616ca62ebbbf0f0de216/libs/langchain/LICENSE",
+        "raw_url": "https://raw.githubusercontent.com/langchain-ai/langchain/fbe26955936c0af7c0c5616ca62ebbbf0f0de216/libs/langchain/LICENSE",
+        "local_path": "docs/case-studies/sources/langchain-ai--langchain/LICENSE",
+        "sha256": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "This is a prompt template inside a multi-step summarization checker; upstream checked assertions and other pipeline steps are not reproduced.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-08",
+      "repository": "langchain-ai/langgraph",
+      "default_branch": "main",
+      "commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+      "upstream_path": "AGENTS.md",
+      "blob_url": "https://github.com/langchain-ai/langgraph/blob/3e3dbd42c5329dd404669ccd923c005c814bee3a/AGENTS.md",
+      "raw_url": "https://raw.githubusercontent.com/langchain-ai/langgraph/3e3dbd42c5329dd404669ccd923c005c814bee3a/AGENTS.md",
+      "local_path": "docs/case-studies/sources/langchain-ai--langgraph/original.txt",
+      "sha256": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca",
+      "bytes": 4234,
+      "physical_lines": 98,
+      "retrieved_at": "2026-11-30",
+      "category": "agent instruction file",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "MIT",
+        "upstream_path": "LICENSE",
+        "blob_url": "https://github.com/langchain-ai/langgraph/blob/3e3dbd42c5329dd404669ccd923c005c814bee3a/LICENSE",
+        "raw_url": "https://raw.githubusercontent.com/langchain-ai/langgraph/3e3dbd42c5329dd404669ccd923c005c814bee3a/LICENSE",
+        "local_path": "docs/case-studies/sources/langchain-ai--langgraph/LICENSE",
+        "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "This is repository-wide agent guidance; the repository, optional Corridor tool, test commands, and linked documentation are not executed.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-09",
+      "repository": "promptfoo/promptfoo",
+      "default_branch": "main",
+      "commit": "2509c605ed09a4211494f83d3709662f3152f419",
+      "upstream_path": "examples/compare-llama-vs-gpt/prompts/llama_prompt.txt",
+      "blob_url": "https://github.com/promptfoo/promptfoo/blob/2509c605ed09a4211494f83d3709662f3152f419/examples/compare-llama-vs-gpt/prompts/llama_prompt.txt",
+      "raw_url": "https://raw.githubusercontent.com/promptfoo/promptfoo/2509c605ed09a4211494f83d3709662f3152f419/examples/compare-llama-vs-gpt/prompts/llama_prompt.txt",
+      "local_path": "docs/case-studies/sources/promptfoo--promptfoo/original.txt",
+      "sha256": "737eeae15cf345d8170463d0b57a80d9dca116458ae53dc41abd65392cd5de97",
+      "bytes": 207,
+      "physical_lines": 5,
+      "retrieved_at": "2026-11-30",
+      "category": "task prompt",
+      "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+      "license": {
+        "spdx_id": "MIT",
+        "upstream_path": "LICENSE",
+        "blob_url": "https://github.com/promptfoo/promptfoo/blob/2509c605ed09a4211494f83d3709662f3152f419/LICENSE",
+        "raw_url": "https://raw.githubusercontent.com/promptfoo/promptfoo/2509c605ed09a4211494f83d3709662f3152f419/LICENSE",
+        "local_path": "docs/case-studies/sources/promptfoo--promptfoo/LICENSE",
+        "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44",
+        "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+      },
+      "limitations": [
+        "This template contains model-specific control tokens; it is reviewed as literal source text, without assuming that any target deployment interprets them.",
+        "Promptfoo is also a dependency of this project; this convenience-sample overlap is disclosed and provides no independent tool-efficacy evidence.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    },
+    {
+      "case_id": "case-10",
+      "repository": "pydantic/pydantic-ai",
+      "default_branch": "main",
+      "commit": "ff32d39cb19a58c4a6098925a4907c793ae597b9",
+      "upstream_path": ".github/pr-review-checks/prompts/general.md",
+      "blob_url": "https://github.com/pydantic/pydantic-ai/blob/ff32d39cb19a58c4a6098925a4907c793ae597b9/.github/pr-review-checks/prompts/general.md",
+      "raw_url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/ff32d39cb19a58c4a6098925a4907c793ae597b9/.github/pr-review-checks/prompts/general.md",
+      "local_path": "docs/case-studies/sources/reserve-pydantic-ai/prompt.md",
+      "sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6",
+      "bytes": 458,
+      "physical_lines": 5,
+      "retrieved_at": "2026-11-30",
+      "category": "code-review prompt",
+      "selection_rationale": "First eligible file in the fixed first-reserve repository, using the frozen rank and case-insensitive lexicographic ordering. Complete prompt file retained unchanged.",
+      "license": {
+        "spdx_id": "MIT",
+        "upstream_path": "LICENSE",
+        "blob_url": "https://github.com/pydantic/pydantic-ai/blob/ff32d39cb19a58c4a6098925a4907c793ae597b9/LICENSE",
+        "raw_url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/ff32d39cb19a58c4a6098925a4907c793ae597b9/LICENSE",
+        "local_path": "docs/case-studies/sources/reserve-pydantic-ai/LICENSE",
+        "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+        "coverage": "Nearest ancestor licence in complete tree; no directory-specific licence is listed for .github/pr-review-checks/prompts/."
+      },
+      "limitations": [
+        "The complete prompt refers to shared classes above and a threat-model document, not included in this single-file review.",
+        "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+      ],
+      "embeddings": {
+        "enabled": false
+      },
+      "semantic_review_status": "not started",
+      "behavioral_evaluation_status": "not measured"
+    }
+  ],
+  "discovery": [
+    {
+      "repository": "anthropics/skills",
+      "default_branch": "main",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "repository_license_spdx": null,
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "skills/academy-guide/SKILL.md",
+          "size": 7755,
+          "class": 5
+        },
+        {
+          "path": "skills/brand-guidelines/SKILL.md",
+          "size": 2235,
+          "class": 5
+        },
+        {
+          "path": "skills/canvas-design/SKILL.md",
+          "size": 11939,
+          "class": 5
+        },
+        {
+          "path": "skills/discernment-nudge/SKILL.md",
+          "size": 10592,
+          "class": 5
+        },
+        {
+          "path": "skills/docx/SKILL.md",
+          "size": 7488,
+          "class": 5
+        },
+        {
+          "path": "skills/frontend-design/SKILL.md",
+          "size": 9390,
+          "class": 5
+        },
+        {
+          "path": "skills/internal-comms/SKILL.md",
+          "size": 1511,
+          "class": 5
+        },
+        {
+          "path": "skills/mcp-builder/SKILL.md",
+          "size": 11129,
+          "class": 5
+        },
+        {
+          "path": "skills/pdf/SKILL.md",
+          "size": 8058,
+          "class": 5
+        },
+        {
+          "path": "skills/slack-gif-creator/SKILL.md",
+          "size": 7841,
+          "class": 5
+        },
+        {
+          "path": "skills/theme-factory/SKILL.md",
+          "size": 3124,
+          "class": 5
+        },
+        {
+          "path": "skills/web-artifacts-builder/SKILL.md",
+          "size": 3087,
+          "class": 5
+        },
+        {
+          "path": "skills/webapp-testing/SKILL.md",
+          "size": 3913,
+          "class": 5
+        },
+        {
+          "path": "skills/xlsx/SKILL.md",
+          "size": 9770,
+          "class": 5
+        },
+        {
+          "path": "template/SKILL.md",
+          "size": 140,
+          "class": 5
+        }
+      ],
+      "license_paths": [
+        "skills/academy-guide/LICENSE.txt",
+        "skills/algorithmic-art/LICENSE.txt",
+        "skills/brand-guidelines/LICENSE.txt",
+        "skills/canvas-design/LICENSE.txt",
+        "skills/claude-api/LICENSE.txt",
+        "skills/discernment-nudge/LICENSE.txt",
+        "skills/docx/LICENSE.txt",
+        "skills/frontend-design/LICENSE.txt",
+        "skills/internal-comms/LICENSE.txt",
+        "skills/mcp-builder/LICENSE.txt",
+        "skills/pdf/LICENSE.txt",
+        "skills/pptx/LICENSE.txt",
+        "skills/skill-creator/LICENSE.txt",
+        "skills/slack-gif-creator/LICENSE.txt",
+        "skills/theme-factory/LICENSE.txt",
+        "skills/web-artifacts-builder/LICENSE.txt",
+        "skills/webapp-testing/LICENSE.txt",
+        "skills/xlsx/LICENSE.txt"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "openai/skills",
+      "default_branch": "main",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "repository_license_spdx": null,
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "skills/.curated/aspnet-core/SKILL.md",
+          "size": 5544,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/cli-creator/SKILL.md",
+          "size": 10502,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/cloudflare-deploy/SKILL.md",
+          "size": 7377,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/define-goal/SKILL.md",
+          "size": 5647,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/figma-create-new-file/SKILL.md",
+          "size": 2731,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/figma-implement-design/SKILL.md",
+          "size": 11621,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/figma/SKILL.md",
+          "size": 3170,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/gh-address-comments/SKILL.md",
+          "size": 1278,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/gh-fix-ci/SKILL.md",
+          "size": 3651,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/jupyter-notebook/SKILL.md",
+          "size": 4154,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/linear/SKILL.md",
+          "size": 4952,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/migrate-to-codex/SKILL.md",
+          "size": 7939,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/netlify-deploy/SKILL.md",
+          "size": 7011,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/notion-knowledge-capture/SKILL.md",
+          "size": 3316,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/notion-meeting-intelligence/SKILL.md",
+          "size": 3418,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/notion-research-documentation/SKILL.md",
+          "size": 3404,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/notion-spec-to-implementation/SKILL.md",
+          "size": 3521,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/pdf/SKILL.md",
+          "size": 2517,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/playwright/SKILL.md",
+          "size": 3771,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/screenshot/SKILL.md",
+          "size": 7754,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/security-best-practices/SKILL.md",
+          "size": 8612,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/security-ownership-map/SKILL.md",
+          "size": 8736,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/security-threat-model/SKILL.md",
+          "size": 5561,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/sentry/SKILL.md",
+          "size": 3810,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/speech/SKILL.md",
+          "size": 7241,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/transcribe/SKILL.md",
+          "size": 2834,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/vercel-deploy/SKILL.md",
+          "size": 2653,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/winui-app/SKILL.md",
+          "size": 11272,
+          "class": 5
+        },
+        {
+          "path": "skills/.curated/yeet/SKILL.md",
+          "size": 6952,
+          "class": 5
+        },
+        {
+          "path": "skills/.system/plugin-creator/SKILL.md",
+          "size": 6382,
+          "class": 5
+        },
+        {
+          "path": "skills/.system/skill-installer/SKILL.md",
+          "size": 3240,
+          "class": 5
+        }
+      ],
+      "license_paths": [
+        "skills/.curated/aspnet-core/LICENSE.txt",
+        "skills/.curated/chatgpt-apps/LICENSE.txt",
+        "skills/.curated/cli-creator/LICENSE.txt",
+        "skills/.curated/cloudflare-deploy/LICENSE.txt",
+        "skills/.curated/define-goal/LICENSE.txt",
+        "skills/.curated/figma-code-connect-components/LICENSE.TXT",
+        "skills/.curated/figma-create-design-system-rules/LICENSE.TXT",
+        "skills/.curated/figma-create-new-file/LICENSE.TXT",
+        "skills/.curated/figma-generate-design/LICENSE.TXT",
+        "skills/.curated/figma-generate-library/LICENSE.TXT",
+        "skills/.curated/figma-implement-design/LICENSE.txt",
+        "skills/.curated/figma-use/LICENSE.TXT",
+        "skills/.curated/figma/LICENSE.txt",
+        "skills/.curated/gh-address-comments/LICENSE.txt",
+        "skills/.curated/gh-fix-ci/LICENSE.txt",
+        "skills/.curated/hatch-pet/LICENSE.txt",
+        "skills/.curated/jupyter-notebook/LICENSE.txt",
+        "skills/.curated/linear/LICENSE.txt",
+        "skills/.curated/migrate-to-codex/LICENSE.txt",
+        "skills/.curated/netlify-deploy/LICENSE.txt",
+        "skills/.curated/notion-knowledge-capture/LICENSE.txt",
+        "skills/.curated/notion-meeting-intelligence/LICENSE.txt",
+        "skills/.curated/notion-research-documentation/LICENSE.txt",
+        "skills/.curated/notion-spec-to-implementation/LICENSE.txt",
+        "skills/.curated/openai-docs/LICENSE.txt",
+        "skills/.curated/pdf/LICENSE.txt",
+        "skills/.curated/playwright-interactive/LICENSE.txt",
+        "skills/.curated/playwright/LICENSE.txt",
+        "skills/.curated/render-deploy/LICENSE.txt",
+        "skills/.curated/screenshot/LICENSE.txt",
+        "skills/.curated/security-best-practices/LICENSE.txt",
+        "skills/.curated/security-ownership-map/LICENSE.txt",
+        "skills/.curated/security-threat-model/LICENSE.txt",
+        "skills/.curated/sentry/LICENSE.txt",
+        "skills/.curated/speech/LICENSE.txt",
+        "skills/.curated/transcribe/LICENSE.txt",
+        "skills/.curated/vercel-deploy/LICENSE.txt",
+        "skills/.curated/winui-app/LICENSE.txt",
+        "skills/.curated/yeet/LICENSE.txt",
+        "skills/.system/imagegen/LICENSE.txt",
+        "skills/.system/openai-docs/LICENSE.txt",
+        "skills/.system/plugin-creator/LICENSE.txt",
+        "skills/.system/skill-creator/LICENSE.txt",
+        "skills/.system/skill-installer/LICENSE.txt"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "github/awesome-copilot",
+      "default_branch": "main",
+      "commit": "15befe8a46d477ad87e654669482cd3efe238ba2",
+      "repository_license_spdx": "MIT",
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "skills/repo-standardizer/templates/AGENTS.md",
+          "size": 1426,
+          "class": 3
+        },
+        {
+          "path": "skills/setup-my-iq/assets/templates/AGENTS.md",
+          "size": 4210,
+          "class": 3
+        },
+        {
+          "path": "skills/repo-standardizer/templates/CLAUDE.md",
+          "size": 1321,
+          "class": 4
+        },
+        {
+          "path": ".github/skills/agentic-workflows/SKILL.md",
+          "size": 4910,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/code-review/SKILL.md",
+          "size": 9718,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/create-canvas-extension/SKILL.md",
+          "size": 5243,
+          "class": 5
+        },
+        {
+          "path": "skills/acquire-codebase-knowledge/SKILL.md",
+          "size": 9123,
+          "class": 5
+        },
+        {
+          "path": "skills/acreadiness-assess/SKILL.md",
+          "size": 3371,
+          "class": 5
+        },
+        {
+          "path": "skills/acreadiness-generate-instructions/SKILL.md",
+          "size": 8450,
+          "class": 5
+        },
+        {
+          "path": "skills/acreadiness-policy/SKILL.md",
+          "size": 3788,
+          "class": 5
+        },
+        {
+          "path": "skills/add-educational-comments/SKILL.md",
+          "size": 6235,
+          "class": 5
+        },
+        {
+          "path": "skills/adobe-illustrator-integrations/SKILL.md",
+          "size": 9856,
+          "class": 5
+        },
+        {
+          "path": "skills/agent-architecture/SKILL.md",
+          "size": 10048,
+          "class": 5
+        },
+        {
+          "path": "skills/agent-owasp-compliance/SKILL.md",
+          "size": 11894,
+          "class": 5
+        },
+        {
+          "path": "skills/agent-skill-stack/SKILL.md",
+          "size": 10340,
+          "class": 5
+        },
+        {
+          "path": "skills/agent-supply-chain/SKILL.md",
+          "size": 10732,
+          "class": 5
+        },
+        {
+          "path": "skills/agentic-eval/SKILL.md",
+          "size": 5940,
+          "class": 5
+        },
+        {
+          "path": "skills/ai-prompt-engineering-safety-review/SKILL.md",
+          "size": 10167,
+          "class": 5
+        },
+        {
+          "path": "skills/ai-ready/SKILL.md",
+          "size": 1457,
+          "class": 5
+        },
+        {
+          "path": "skills/anti-ui-slop/SKILL.md",
+          "size": 3244,
+          "class": 5
+        },
+        {
+          "path": "skills/api-breaking-change-detector/SKILL.md",
+          "size": 6741,
+          "class": 5
+        },
+        {
+          "path": "skills/appinsights-instrumentation/SKILL.md",
+          "size": 2462,
+          "class": 5
+        },
+        {
+          "path": "skills/arch-linux-triage/SKILL.md",
+          "size": 930,
+          "class": 5
+        },
+        {
+          "path": "skills/arduino-azure-iot-edge-integration/SKILL.md",
+          "size": 4783,
+          "class": 5
+        },
+        {
+          "path": "skills/arize-ai-provider-integration/SKILL.md",
+          "size": 10434,
+          "class": 5
+        },
+        {
+          "path": "skills/arize-annotation/SKILL.md",
+          "size": 10807,
+          "class": 5
+        },
+        {
+          "path": "skills/arize-link/SKILL.md",
+          "size": 4517,
+          "class": 5
+        },
+        {
+          "path": "skills/aspire/SKILL.md",
+          "size": 9365,
+          "class": 5
+        },
+        {
+          "path": "skills/aspnet-minimal-api-openapi/SKILL.md",
+          "size": 1754,
+          "class": 5
+        },
+        {
+          "path": "skills/audit-integrity/SKILL.md",
+          "size": 4028,
+          "class": 5
+        },
+        {
+          "path": "skills/autoresearch/SKILL.md",
+          "size": 11126,
+          "class": 5
+        },
+        {
+          "path": "skills/aws-cdk-python-setup/SKILL.md",
+          "size": 2621,
+          "class": 5
+        },
+        {
+          "path": "skills/aws-cloudwatch-investigation/SKILL.md",
+          "size": 10587,
+          "class": 5
+        },
+        {
+          "path": "skills/aws-cost-optimize/SKILL.md",
+          "size": 8256,
+          "class": 5
+        },
+        {
+          "path": "skills/aws-resource-health-diagnose/SKILL.md",
+          "size": 7014,
+          "class": 5
+        },
+        {
+          "path": "skills/aws-well-architected-review/SKILL.md",
+          "size": 7622,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-architecture-autopilot/SKILL.md",
+          "size": 7649,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-container-registry-cli/SKILL.md",
+          "size": 5119,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-deployment-preflight/SKILL.md",
+          "size": 7490,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-developer-cli/SKILL.md",
+          "size": 7667,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-devops-cli/SKILL.md",
+          "size": 4285,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-pricing/SKILL.md",
+          "size": 9494,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-resource-health-diagnose/SKILL.md",
+          "size": 11501,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-resource-visualizer/SKILL.md",
+          "size": 9772,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-role-selector/SKILL.md",
+          "size": 983,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-smart-city-iot-solution-builder/SKILL.md",
+          "size": 5436,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-static-web-apps/SKILL.md",
+          "size": 9499,
+          "class": 5
+        },
+        {
+          "path": "skills/azure-well-architected-review/SKILL.md",
+          "size": 10158,
+          "class": 5
+        },
+        {
+          "path": "skills/batch-script-progress/SKILL.md",
+          "size": 9212,
+          "class": 5
+        },
+        {
+          "path": "skills/bench-read/SKILL.md",
+          "size": 3234,
+          "class": 5
+        },
+        {
+          "path": "skills/bigquery-pipeline-audit/SKILL.md",
+          "size": 5003,
+          "class": 5
+        },
+        {
+          "path": "skills/boost-prompt/SKILL.md",
+          "size": 1413,
+          "class": 5
+        },
+        {
+          "path": "skills/brag-sheet/SKILL.md",
+          "size": 11976,
+          "class": 5
+        },
+        {
+          "path": "skills/breakdown-epic-arch/SKILL.md",
+          "size": 2846,
+          "class": 5
+        },
+        {
+          "path": "skills/breakdown-epic-pm/SKILL.md",
+          "size": 2297,
+          "class": 5
+        },
+        {
+          "path": "skills/breakdown-feature-implementation/SKILL.md",
+          "size": 4837,
+          "class": 5
+        },
+        {
+          "path": "skills/breakdown-feature-prd/SKILL.md",
+          "size": 2479,
+          "class": 5
+        },
+        {
+          "path": "skills/bug-receipt/SKILL.md",
+          "size": 4361,
+          "class": 5
+        },
+        {
+          "path": "skills/bug-reproduction-brief/SKILL.md",
+          "size": 2958,
+          "class": 5
+        },
+        {
+          "path": "skills/build-evidence-map/SKILL.md",
+          "size": 5080,
+          "class": 5
+        },
+        {
+          "path": "skills/caption-qa/SKILL.md",
+          "size": 8394,
+          "class": 5
+        },
+        {
+          "path": "skills/centos-linux-triage/SKILL.md",
+          "size": 959,
+          "class": 5
+        },
+        {
+          "path": "skills/chrome-devtools/SKILL.md",
+          "size": 4145,
+          "class": 5
+        },
+        {
+          "path": "skills/cli-mastery/SKILL.md",
+          "size": 2070,
+          "class": 5
+        },
+        {
+          "path": "skills/cloud-design-patterns/SKILL.md",
+          "size": 4555,
+          "class": 5
+        },
+        {
+          "path": "skills/code-exemplars-blueprint-generator/SKILL.md",
+          "size": 6710,
+          "class": 5
+        },
+        {
+          "path": "skills/comment-code-generate-a-tutorial/SKILL.md",
+          "size": 1389,
+          "class": 5
+        },
+        {
+          "path": "skills/commit-message-storyteller/SKILL.md",
+          "size": 5240,
+          "class": 5
+        },
+        {
+          "path": "skills/content-management-systems/SKILL.md",
+          "size": 5296,
+          "class": 5
+        },
+        {
+          "path": "skills/context-map/SKILL.md",
+          "size": 1146,
+          "class": 5
+        },
+        {
+          "path": "skills/conventional-branch/SKILL.md",
+          "size": 5418,
+          "class": 5
+        },
+        {
+          "path": "skills/conventional-commit/SKILL.md",
+          "size": 2648,
+          "class": 5
+        },
+        {
+          "path": "skills/convert-excel-to-md/SKILL.md",
+          "size": 6768,
+          "class": 5
+        },
+        {
+          "path": "skills/convert-pdf-to-md/SKILL.md",
+          "size": 6890,
+          "class": 5
+        },
+        {
+          "path": "skills/convert-plaintext-to-md/SKILL.md",
+          "size": 11400,
+          "class": 5
+        },
+        {
+          "path": "skills/convert-word-to-md/SKILL.md",
+          "size": 6386,
+          "class": 5
+        },
+        {
+          "path": "skills/copilot-spaces/SKILL.md",
+          "size": 8726,
+          "class": 5
+        },
+        {
+          "path": "skills/copilot-usage-metrics/SKILL.md",
+          "size": 2441,
+          "class": 5
+        },
+        {
+          "path": "skills/create-agentsmd/SKILL.md",
+          "size": 7859,
+          "class": 5
+        },
+        {
+          "path": "skills/create-architectural-decision-record/SKILL.md",
+          "size": 3061,
+          "class": 5
+        },
+        {
+          "path": "skills/create-github-action-workflow-specification/SKILL.md",
+          "size": 7660,
+          "class": 5
+        },
+        {
+          "path": "skills/create-github-issue-feature-from-specification/SKILL.md",
+          "size": 912,
+          "class": 5
+        },
+        {
+          "path": "skills/create-github-issues-feature-from-implementation-plan/SKILL.md",
+          "size": 945,
+          "class": 5
+        },
+        {
+          "path": "skills/create-github-issues-for-unmet-specification-requirements/SKILL.md",
+          "size": 1275,
+          "class": 5
+        },
+        {
+          "path": "skills/create-implementation-plan/SKILL.md",
+          "size": 8366,
+          "class": 5
+        },
+        {
+          "path": "skills/create-llms/SKILL.md",
+          "size": 7323,
+          "class": 5
+        },
+        {
+          "path": "skills/create-quarkus-project/SKILL.md",
+          "size": 4483,
+          "class": 5
+        },
+        {
+          "path": "skills/create-readme/SKILL.md",
+          "size": 1331,
+          "class": 5
+        },
+        {
+          "path": "skills/create-specification/SKILL.md",
+          "size": 5510,
+          "class": 5
+        },
+        {
+          "path": "skills/create-spring-boot-java-project/SKILL.md",
+          "size": 4622,
+          "class": 5
+        },
+        {
+          "path": "skills/create-spring-boot-kotlin-project/SKILL.md",
+          "size": 4180,
+          "class": 5
+        },
+        {
+          "path": "skills/create-technical-spike/SKILL.md",
+          "size": 6578,
+          "class": 5
+        },
+        {
+          "path": "skills/create-tldr-page/SKILL.md",
+          "size": 6331,
+          "class": 5
+        },
+        {
+          "path": "skills/creating-oracle-to-postgres-master-migration-plan/SKILL.md",
+          "size": 3457,
+          "class": 5
+        },
+        {
+          "path": "skills/creating-oracle-to-postgres-migration-bug-report/SKILL.md",
+          "size": 2472,
+          "class": 5
+        },
+        {
+          "path": "skills/creating-oracle-to-postgres-migration-integration-tests/SKILL.md",
+          "size": 4318,
+          "class": 5
+        },
+        {
+          "path": "skills/csharp-async/SKILL.md",
+          "size": 1862,
+          "class": 5
+        },
+        {
+          "path": "skills/csharp-docs/SKILL.md",
+          "size": 4082,
+          "class": 5
+        },
+        {
+          "path": "skills/csharp-nunit/SKILL.md",
+          "size": 2843,
+          "class": 5
+        },
+        {
+          "path": "skills/csharp-tunit/SKILL.md",
+          "size": 5145,
+          "class": 5
+        },
+        {
+          "path": "skills/csharp-xunit/SKILL.md",
+          "size": 2707,
+          "class": 5
+        },
+        {
+          "path": "skills/cypress-flake-fixer/SKILL.md",
+          "size": 10127,
+          "class": 5
+        },
+        {
+          "path": "skills/d365-solution-blueprint/SKILL.md",
+          "size": 10889,
+          "class": 5
+        },
+        {
+          "path": "skills/daily-focus-board/SKILL.md",
+          "size": 11984,
+          "class": 5
+        },
+        {
+          "path": "skills/daily-prep/SKILL.md",
+          "size": 8626,
+          "class": 5
+        },
+        {
+          "path": "skills/datanalysis-credit-risk/SKILL.md",
+          "size": 6301,
+          "class": 5
+        },
+        {
+          "path": "skills/dataverse-python-advanced-patterns/SKILL.md",
+          "size": 1177,
+          "class": 5
+        },
+        {
+          "path": "skills/dataverse-python-production-code/SKILL.md",
+          "size": 3670,
+          "class": 5
+        },
+        {
+          "path": "skills/dataverse-python-quickstart/SKILL.md",
+          "size": 652,
+          "class": 5
+        },
+        {
+          "path": "skills/dataverse-python-usecase-builder/SKILL.md",
+          "size": 6753,
+          "class": 5
+        },
+        {
+          "path": "skills/debian-linux-triage/SKILL.md",
+          "size": 961,
+          "class": 5
+        },
+        {
+          "path": "skills/declarative-agents/SKILL.md",
+          "size": 4710,
+          "class": 5
+        },
+        {
+          "path": "skills/desk-journal/SKILL.md",
+          "size": 2583,
+          "class": 5
+        },
+        {
+          "path": "skills/desk-open/SKILL.md",
+          "size": 3547,
+          "class": 5
+        },
+        {
+          "path": "skills/devops-rollout-plan/SKILL.md",
+          "size": 3994,
+          "class": 5
+        },
+        {
+          "path": "skills/diagnose-ci-gate/SKILL.md",
+          "size": 9289,
+          "class": 5
+        },
+        {
+          "path": "skills/diagnose/SKILL.md",
+          "size": 4442,
+          "class": 5
+        },
+        {
+          "path": "skills/documentation-writer/SKILL.md",
+          "size": 2748,
+          "class": 5
+        },
+        {
+          "path": "skills/dotnet-best-practices/SKILL.md",
+          "size": 3230,
+          "class": 5
+        },
+        {
+          "path": "skills/dotnet-design-pattern-review/SKILL.md",
+          "size": 3284,
+          "class": 5
+        },
+        {
+          "path": "skills/dotnet-mcp-builder/SKILL.md",
+          "size": 8614,
+          "class": 5
+        },
+        {
+          "path": "skills/dotnet-timezone/SKILL.md",
+          "size": 3901,
+          "class": 5
+        },
+        {
+          "path": "skills/dotnet-upgrade/SKILL.md",
+          "size": 7074,
+          "class": 5
+        },
+        {
+          "path": "skills/drawio/SKILL.md",
+          "size": 3224,
+          "class": 5
+        },
+        {
+          "path": "skills/editorconfig/SKILL.md",
+          "size": 4169,
+          "class": 5
+        },
+        {
+          "path": "skills/ef-core/SKILL.md",
+          "size": 2677,
+          "class": 5
+        },
+        {
+          "path": "skills/efcore-d2-db-diagram/SKILL.md",
+          "size": 9145,
+          "class": 5
+        },
+        {
+          "path": "skills/em-dash/SKILL.md",
+          "size": 9668,
+          "class": 5
+        },
+        {
+          "path": "skills/email-drafter/SKILL.md",
+          "size": 4603,
+          "class": 5
+        },
+        {
+          "path": "skills/embedding-anisotropy-check/SKILL.md",
+          "size": 7348,
+          "class": 5
+        },
+        {
+          "path": "skills/entra-agent-user/SKILL.md",
+          "size": 9306,
+          "class": 5
+        },
+        {
+          "path": "skills/exam-ready/SKILL.md",
+          "size": 3954,
+          "class": 5
+        },
+        {
+          "path": "skills/eyeball/SKILL.md",
+          "size": 6547,
+          "class": 5
+        },
+        {
+          "path": "skills/fabric-lakehouse/SKILL.md",
+          "size": 6099,
+          "class": 5
+        },
+        {
+          "path": "skills/fedora-linux-triage/SKILL.md",
+          "size": 920,
+          "class": 5
+        },
+        {
+          "path": "skills/finalize-agent-prompt/SKILL.md",
+          "size": 897,
+          "class": 5
+        },
+        {
+          "path": "skills/finnish-humanizer/SKILL.md",
+          "size": 7247,
+          "class": 5
+        },
+        {
+          "path": "skills/first-ask/SKILL.md",
+          "size": 1576,
+          "class": 5
+        },
+        {
+          "path": "skills/fluentui-blazor/SKILL.md",
+          "size": 7513,
+          "class": 5
+        },
+        {
+          "path": "skills/foundry-agent-sync/SKILL.md",
+          "size": 8422,
+          "class": 5
+        },
+        {
+          "path": "skills/foundry-hosted-agent-copilotkit/SKILL.md",
+          "size": 9856,
+          "class": 5
+        },
+        {
+          "path": "skills/from-the-other-side-anitta/SKILL.md",
+          "size": 3995,
+          "class": 5
+        },
+        {
+          "path": "skills/from-the-other-side-quinn/SKILL.md",
+          "size": 2778,
+          "class": 5
+        },
+        {
+          "path": "skills/from-the-other-side-vega/SKILL.md",
+          "size": 3592,
+          "class": 5
+        },
+        {
+          "path": "skills/from-the-other-side-wiggins/SKILL.md",
+          "size": 3921,
+          "class": 5
+        },
+        {
+          "path": "skills/game-engine/SKILL.md",
+          "size": 6322,
+          "class": 5
+        },
+        {
+          "path": "skills/gdpr-compliant/SKILL.md",
+          "size": 11891,
+          "class": 5
+        },
+        {
+          "path": "skills/gem-devops-guidelines/SKILL.md",
+          "size": 4687,
+          "class": 5
+        },
+        {
+          "path": "skills/gen-specs-as-issues/SKILL.md",
+          "size": 5870,
+          "class": 5
+        },
+        {
+          "path": "skills/generate-custom-instructions-from-codebase/SKILL.md",
+          "size": 8670,
+          "class": 5
+        },
+        {
+          "path": "skills/generate-image/SKILL.md",
+          "size": 3849,
+          "class": 5
+        },
+        {
+          "path": "skills/gh-attach/SKILL.md",
+          "size": 2115,
+          "class": 5
+        },
+        {
+          "path": "skills/git-commit/SKILL.md",
+          "size": 8575,
+          "class": 5
+        },
+        {
+          "path": "skills/git-flow-branch-creator/SKILL.md",
+          "size": 10417,
+          "class": 5
+        },
+        {
+          "path": "skills/github-actions-efficiency/SKILL.md",
+          "size": 4575,
+          "class": 5
+        },
+        {
+          "path": "skills/github-actions-hardening/SKILL.md",
+          "size": 9852,
+          "class": 5
+        },
+        {
+          "path": "skills/github-actions-runtime-upgrade-conventions/SKILL.md",
+          "size": 2887,
+          "class": 5
+        },
+        {
+          "path": "skills/github-codespaces-efficiency/SKILL.md",
+          "size": 4688,
+          "class": 5
+        },
+        {
+          "path": "skills/github-issues/SKILL.md",
+          "size": 9192,
+          "class": 5
+        },
+        {
+          "path": "skills/gitmoji/SKILL.md",
+          "size": 7260,
+          "class": 5
+        },
+        {
+          "path": "skills/go-mcp-server-generator/SKILL.md",
+          "size": 7115,
+          "class": 5
+        },
+        {
+          "path": "skills/gsap-framer-scroll-animation/SKILL.md",
+          "size": 6399,
+          "class": 5
+        },
+        {
+          "path": "skills/gtm-developer-ecosystem/SKILL.md",
+          "size": 9307,
+          "class": 5
+        },
+        {
+          "path": "skills/harness-engineering/SKILL.md",
+          "size": 7884,
+          "class": 5
+        },
+        {
+          "path": "skills/image-manipulation-image-magick/SKILL.md",
+          "size": 6963,
+          "class": 5
+        },
+        {
+          "path": "skills/impediment-prioritization/SKILL.md",
+          "size": 9072,
+          "class": 5
+        },
+        {
+          "path": "skills/incident-postmortem/SKILL.md",
+          "size": 9902,
+          "class": 5
+        },
+        {
+          "path": "skills/integrate-context-matic/SKILL.md",
+          "size": 6311,
+          "class": 5
+        },
+        {
+          "path": "skills/intent-drift/SKILL.md",
+          "size": 7635,
+          "class": 5
+        },
+        {
+          "path": "skills/java-add-graalvm-native-image-support/SKILL.md",
+          "size": 9173,
+          "class": 5
+        },
+        {
+          "path": "skills/java-debugging/SKILL.md",
+          "size": 8510,
+          "class": 5
+        },
+        {
+          "path": "skills/java-development/SKILL.md",
+          "size": 7933,
+          "class": 5
+        },
+        {
+          "path": "skills/java-diagnostics/SKILL.md",
+          "size": 7325,
+          "class": 5
+        },
+        {
+          "path": "skills/java-docs/SKILL.md",
+          "size": 2087,
+          "class": 5
+        },
+        {
+          "path": "skills/java-hibernate-jpa/SKILL.md",
+          "size": 6627,
+          "class": 5
+        },
+        {
+          "path": "skills/java-junit/SKILL.md",
+          "size": 8417,
+          "class": 5
+        },
+        {
+          "path": "skills/java-refactoring-extract-method/SKILL.md",
+          "size": 4891,
+          "class": 5
+        },
+        {
+          "path": "skills/java-refactoring-remove-parameter/SKILL.md",
+          "size": 4594,
+          "class": 5
+        },
+        {
+          "path": "skills/java-springboot/SKILL.md",
+          "size": 4433,
+          "class": 5
+        },
+        {
+          "path": "skills/java-testcontainers/SKILL.md",
+          "size": 6038,
+          "class": 5
+        },
+        {
+          "path": "skills/java-upgrade/SKILL.md",
+          "size": 4917,
+          "class": 5
+        },
+        {
+          "path": "skills/javascript-typescript-jest/SKILL.md",
+          "size": 2235,
+          "class": 5
+        },
+        {
+          "path": "skills/javax-to-jakarta-migration/SKILL.md",
+          "size": 4875,
+          "class": 5
+        },
+        {
+          "path": "skills/kotlin-mcp-server-generator/SKILL.md",
+          "size": 10848,
+          "class": 5
+        },
+        {
+          "path": "skills/kotlin-springboot/SKILL.md",
+          "size": 4406,
+          "class": 5
+        },
+        {
+          "path": "skills/landing-page-conversion-audit/SKILL.md",
+          "size": 7379,
+          "class": 5
+        },
+        {
+          "path": "skills/latchshot-page-capture/SKILL.md",
+          "size": 5133,
+          "class": 5
+        },
+        {
+          "path": "skills/legacy-circuit-mockups/SKILL.md",
+          "size": 9249,
+          "class": 5
+        },
+        {
+          "path": "skills/lightweight-charts-react-components/SKILL.md",
+          "size": 10369,
+          "class": 5
+        },
+        {
+          "path": "skills/linkedin-post-formatter/SKILL.md",
+          "size": 6089,
+          "class": 5
+        },
+        {
+          "path": "skills/logicapps-custom-code-net10-migration/SKILL.md",
+          "size": 5274,
+          "class": 5
+        },
+        {
+          "path": "skills/lsp-setup/SKILL.md",
+          "size": 4342,
+          "class": 5
+        },
+        {
+          "path": "skills/macos-golden-gate-design/SKILL.md",
+          "size": 8505,
+          "class": 5
+        },
+        {
+          "path": "skills/make-repo-contribution/SKILL.md",
+          "size": 6405,
+          "class": 5
+        },
+        {
+          "path": "skills/markdown-to-word-mermaid/SKILL.md",
+          "size": 8302,
+          "class": 5
+        },
+        {
+          "path": "skills/markstream-install/SKILL.md",
+          "size": 5826,
+          "class": 5
+        },
+        {
+          "path": "skills/mcp-cli/SKILL.md",
+          "size": 2539,
+          "class": 5
+        },
+        {
+          "path": "skills/mcp-copilot-studio-server-generator/SKILL.md",
+          "size": 4258,
+          "class": 5
+        },
+        {
+          "path": "skills/mcp-create-declarative-agent/SKILL.md",
+          "size": 8144,
+          "class": 5
+        },
+        {
+          "path": "skills/mcp-deploy-manage-agents/SKILL.md",
+          "size": 9883,
+          "class": 5
+        },
+        {
+          "path": "skills/mcp-release-qa/SKILL.md",
+          "size": 7186,
+          "class": 5
+        },
+        {
+          "path": "skills/md-to-docx/SKILL.md",
+          "size": 2771,
+          "class": 5
+        },
+        {
+          "path": "skills/meeting-minutes/SKILL.md",
+          "size": 7894,
+          "class": 5
+        },
+        {
+          "path": "skills/memory-merger/SKILL.md",
+          "size": 3889,
+          "class": 5
+        },
+        {
+          "path": "skills/microsoft-agent-framework/SKILL.md",
+          "size": 4162,
+          "class": 5
+        },
+        {
+          "path": "skills/microsoft-code-reference/SKILL.md",
+          "size": 4203,
+          "class": 5
+        },
+        {
+          "path": "skills/microsoft-docs/SKILL.md",
+          "size": 5710,
+          "class": 5
+        },
+        {
+          "path": "skills/microsoft-skill-creator/SKILL.md",
+          "size": 8531,
+          "class": 5
+        },
+        {
+          "path": "skills/migrating-oracle-to-postgres-data-access-code/SKILL.md",
+          "size": 8089,
+          "class": 5
+        },
+        {
+          "path": "skills/migrating-oracle-to-postgres-stored-procedures/SKILL.md",
+          "size": 3151,
+          "class": 5
+        },
+        {
+          "path": "skills/mini-context-graph/SKILL.md",
+          "size": 8168,
+          "class": 5
+        },
+        {
+          "path": "skills/mkdocs-translations/SKILL.md",
+          "size": 4301,
+          "class": 5
+        },
+        {
+          "path": "skills/msgraph-sdk/SKILL.md",
+          "size": 8250,
+          "class": 5
+        },
+        {
+          "path": "skills/multi-stage-dockerfile/SKILL.md",
+          "size": 2314,
+          "class": 5
+        },
+        {
+          "path": "skills/mvvm-toolkit-di/SKILL.md",
+          "size": 9367,
+          "class": 5
+        },
+        {
+          "path": "skills/mvvm-toolkit-messenger/SKILL.md",
+          "size": 8867,
+          "class": 5
+        },
+        {
+          "path": "skills/mvvm-toolkit/SKILL.md",
+          "size": 10793,
+          "class": 5
+        },
+        {
+          "path": "skills/namecheap/SKILL.md",
+          "size": 6921,
+          "class": 5
+        },
+        {
+          "path": "skills/nano-banana-pro-openrouter/SKILL.md",
+          "size": 2658,
+          "class": 5
+        },
+        {
+          "path": "skills/napkin/SKILL.md",
+          "size": 7394,
+          "class": 5
+        },
+        {
+          "path": "skills/next-intl-add-language/SKILL.md",
+          "size": 750,
+          "class": 5
+        },
+        {
+          "path": "skills/noob-mode/SKILL.md",
+          "size": 11221,
+          "class": 5
+        },
+        {
+          "path": "skills/npm-trusted-publishing/SKILL.md",
+          "size": 5220,
+          "class": 5
+        },
+        {
+          "path": "skills/nuget-manager/SKILL.md",
+          "size": 3418,
+          "class": 5
+        },
+        {
+          "path": "skills/on-device-delegate/SKILL.md",
+          "size": 3989,
+          "class": 5
+        },
+        {
+          "path": "skills/oo-component-documentation/SKILL.md",
+          "size": 5384,
+          "class": 5
+        },
+        {
+          "path": "skills/openapi-to-application-code/SKILL.md",
+          "size": 4744,
+          "class": 5
+        },
+        {
+          "path": "skills/openapi-to-application-java-spring-boot/SKILL.md",
+          "size": 11167,
+          "class": 5
+        },
+        {
+          "path": "skills/optimize-simplicite-logs/SKILL.md",
+          "size": 3743,
+          "class": 5
+        },
+        {
+          "path": "skills/pdftk-server/SKILL.md",
+          "size": 4743,
+          "class": 5
+        },
+        {
+          "path": "skills/performance-review-writer/SKILL.md",
+          "size": 8850,
+          "class": 5
+        },
+        {
+          "path": "skills/pester-migration/SKILL.md",
+          "size": 8319,
+          "class": 5
+        },
+        {
+          "path": "skills/pester-should-migration/SKILL.md",
+          "size": 7927,
+          "class": 5
+        },
+        {
+          "path": "skills/phoenix-evals/SKILL.md",
+          "size": 4611,
+          "class": 5
+        },
+        {
+          "path": "skills/phoenix-tracing/SKILL.md",
+          "size": 6439,
+          "class": 5
+        },
+        {
+          "path": "skills/php-mcp-server-generator/SKILL.md",
+          "size": 10897,
+          "class": 5
+        },
+        {
+          "path": "skills/pinecone-rag/SKILL.md",
+          "size": 9669,
+          "class": 5
+        },
+        {
+          "path": "skills/planning-oracle-to-postgres-migration-integration-testing/SKILL.md",
+          "size": 2685,
+          "class": 5
+        },
+        {
+          "path": "skills/plantuml-ascii/SKILL.md",
+          "size": 6096,
+          "class": 5
+        },
+        {
+          "path": "skills/playwright-automation-fill-in-form/SKILL.md",
+          "size": 650,
+          "class": 5
+        },
+        {
+          "path": "skills/playwright-explore-website/SKILL.md",
+          "size": 681,
+          "class": 5
+        },
+        {
+          "path": "skills/playwright-generate-test/SKILL.md",
+          "size": 877,
+          "class": 5
+        },
+        {
+          "path": "skills/poka-yoke/SKILL.md",
+          "size": 11185,
+          "class": 5
+        },
+        {
+          "path": "skills/postgresql-code-review/SKILL.md",
+          "size": 7439,
+          "class": 5
+        },
+        {
+          "path": "skills/postgresql-optimization/SKILL.md",
+          "size": 11368,
+          "class": 5
+        },
+        {
+          "path": "skills/power-apps-code-app-scaffold/SKILL.md",
+          "size": 7190,
+          "class": 5
+        },
+        {
+          "path": "skills/power-bi-dax-optimization/SKILL.md",
+          "size": 5558,
+          "class": 5
+        },
+        {
+          "path": "skills/power-bi-model-design-review/SKILL.md",
+          "size": 11348,
+          "class": 5
+        },
+        {
+          "path": "skills/power-bi-performance-troubleshooting/SKILL.md",
+          "size": 10504,
+          "class": 5
+        },
+        {
+          "path": "skills/power-bi-report-design-consultation/SKILL.md",
+          "size": 11727,
+          "class": 5
+        },
+        {
+          "path": "skills/power-platform-mcp-connector-suite/SKILL.md",
+          "size": 6383,
+          "class": 5
+        },
+        {
+          "path": "skills/powerbi-modeling/SKILL.md",
+          "size": 5979,
+          "class": 5
+        },
+        {
+          "path": "skills/pr-address-feedback/SKILL.md",
+          "size": 10671,
+          "class": 5
+        },
+        {
+          "path": "skills/pr-artifact-explorer/SKILL.md",
+          "size": 6973,
+          "class": 5
+        },
+        {
+          "path": "skills/pr-dashboard/SKILL.md",
+          "size": 2105,
+          "class": 5
+        },
+        {
+          "path": "skills/pr-screenshots/SKILL.md",
+          "size": 4924,
+          "class": 5
+        },
+        {
+          "path": "skills/prd/SKILL.md",
+          "size": 4307,
+          "class": 5
+        },
+        {
+          "path": "skills/premium-frontend-ui/SKILL.md",
+          "size": 7188,
+          "class": 5
+        },
+        {
+          "path": "skills/project-workflow-analysis-blueprint-generator/SKILL.md",
+          "size": 10879,
+          "class": 5
+        },
+        {
+          "path": "skills/protobuf-grpc-api-review/SKILL.md",
+          "size": 6877,
+          "class": 5
+        },
+        {
+          "path": "skills/publish-to-pages/SKILL.md",
+          "size": 4540,
+          "class": 5
+        },
+        {
+          "path": "skills/pytest-coverage/SKILL.md",
+          "size": 1126,
+          "class": 5
+        },
+        {
+          "path": "skills/python-azure-iot-edge-modules/SKILL.md",
+          "size": 4277,
+          "class": 5
+        },
+        {
+          "path": "skills/python-mcp-server-generator/SKILL.md",
+          "size": 6910,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-clients-sdk/SKILL.md",
+          "size": 3015,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-deployment-options/SKILL.md",
+          "size": 3097,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-model-migration/SKILL.md",
+          "size": 5514,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-monitoring/debugging/SKILL.md",
+          "size": 3503,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-monitoring/setup/SKILL.md",
+          "size": 3418,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-monitoring/SKILL.md",
+          "size": 1103,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-performance-optimization/indexing-performance-optimization/SKILL.md",
+          "size": 4863,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-performance-optimization/memory-usage-optimization/SKILL.md",
+          "size": 4859,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-performance-optimization/search-speed-optimization/SKILL.md",
+          "size": 4730,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-performance-optimization/SKILL.md",
+          "size": 1842,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/minimize-latency/SKILL.md",
+          "size": 2574,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/scaling-data-volume/horizontal-scaling/SKILL.md",
+          "size": 2995,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/scaling-data-volume/SKILL.md",
+          "size": 1941,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/scaling-data-volume/sliding-time-window/SKILL.md",
+          "size": 4476,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/scaling-data-volume/tenant-scaling/SKILL.md",
+          "size": 2745,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/scaling-data-volume/vertical-scaling/SKILL.md",
+          "size": 4377,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/scaling-qps/SKILL.md",
+          "size": 3608,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/scaling-query-volume/SKILL.md",
+          "size": 1406,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-scaling/SKILL.md",
+          "size": 1866,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-search-quality/diagnosis/SKILL.md",
+          "size": 3710,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-search-quality/search-strategies/SKILL.md",
+          "size": 6963,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-search-quality/SKILL.md",
+          "size": 1342,
+          "class": 5
+        },
+        {
+          "path": "skills/qdrant-version-upgrade/SKILL.md",
+          "size": 1937,
+          "class": 5
+        },
+        {
+          "path": "skills/quarkus-application-development/SKILL.md",
+          "size": 4632,
+          "class": 5
+        },
+        {
+          "path": "skills/quarkus-dev-services-and-testing/SKILL.md",
+          "size": 5086,
+          "class": 5
+        },
+        {
+          "path": "skills/quarkus-native-and-container/SKILL.md",
+          "size": 9374,
+          "class": 5
+        },
+        {
+          "path": "skills/react-audit-grep-patterns/SKILL.md",
+          "size": 1845,
+          "class": 5
+        },
+        {
+          "path": "skills/react-container-presentation-component/SKILL.md",
+          "size": 4135,
+          "class": 5
+        },
+        {
+          "path": "skills/react18-batching-patterns/SKILL.md",
+          "size": 2489,
+          "class": 5
+        },
+        {
+          "path": "skills/react18-dep-compatibility/SKILL.md",
+          "size": 4519,
+          "class": 5
+        },
+        {
+          "path": "skills/react18-enzyme-to-rtl/SKILL.md",
+          "size": 3672,
+          "class": 5
+        },
+        {
+          "path": "skills/react18-legacy-context/SKILL.md",
+          "size": 2484,
+          "class": 5
+        },
+        {
+          "path": "skills/react18-lifecycle-patterns/SKILL.md",
+          "size": 3653,
+          "class": 5
+        },
+        {
+          "path": "skills/react18-string-refs/SKILL.md",
+          "size": 2120,
+          "class": 5
+        },
+        {
+          "path": "skills/react19-concurrent-patterns/SKILL.md",
+          "size": 2890,
+          "class": 5
+        },
+        {
+          "path": "skills/react19-source-patterns/SKILL.md",
+          "size": 1977,
+          "class": 5
+        },
+        {
+          "path": "skills/react19-test-patterns/SKILL.md",
+          "size": 3167,
+          "class": 5
+        },
+        {
+          "path": "skills/readme-blueprint-generator/SKILL.md",
+          "size": 2914,
+          "class": 5
+        },
+        {
+          "path": "skills/rebase-current-branch/SKILL.md",
+          "size": 3714,
+          "class": 5
+        },
+        {
+          "path": "skills/refactor-method-complexity-reduce/SKILL.md",
+          "size": 4430,
+          "class": 5
+        },
+        {
+          "path": "skills/refactor-plan/SKILL.md",
+          "size": 2289,
+          "class": 5
+        },
+        {
+          "path": "skills/remember-interactive-programming/SKILL.md",
+          "size": 882,
+          "class": 5
+        },
+        {
+          "path": "skills/remember/SKILL.md",
+          "size": 6530,
+          "class": 5
+        },
+        {
+          "path": "skills/repo-story-time/SKILL.md",
+          "size": 6676,
+          "class": 5
+        },
+        {
+          "path": "skills/resx-source-generator-migration/SKILL.md",
+          "size": 8881,
+          "class": 5
+        },
+        {
+          "path": "skills/review-and-refactor/SKILL.md",
+          "size": 770,
+          "class": 5
+        },
+        {
+          "path": "skills/reviewing-oracle-to-postgres-migration/SKILL.md",
+          "size": 3194,
+          "class": 5
+        },
+        {
+          "path": "skills/rhino3d-scripts/SKILL.md",
+          "size": 11972,
+          "class": 5
+        },
+        {
+          "path": "skills/roundup/SKILL.md",
+          "size": 10361,
+          "class": 5
+        },
+        {
+          "path": "skills/ruff-recursive-fix/SKILL.md",
+          "size": 6193,
+          "class": 5
+        },
+        {
+          "path": "skills/salesforce-apex-quality/SKILL.md",
+          "size": 7338,
+          "class": 5
+        },
+        {
+          "path": "skills/salesforce-component-standards/SKILL.md",
+          "size": 9866,
+          "class": 5
+        },
+        {
+          "path": "skills/salesforce-flow-design/SKILL.md",
+          "size": 7055,
+          "class": 5
+        },
+        {
+          "path": "skills/sandbox-npm-install/SKILL.md",
+          "size": 3812,
+          "class": 5
+        },
+        {
+          "path": "skills/sap-cloud-integration/SKILL.md",
+          "size": 5952,
+          "class": 5
+        },
+        {
+          "path": "skills/scaffolding-oracle-to-postgres-migration-test-project/SKILL.md",
+          "size": 2762,
+          "class": 5
+        },
+        {
+          "path": "skills/scout-issue/SKILL.md",
+          "size": 10412,
+          "class": 5
+        },
+        {
+          "path": "skills/screen-recording/SKILL.md",
+          "size": 8067,
+          "class": 5
+        },
+        {
+          "path": "skills/secret-scanning/SKILL.md",
+          "size": 9626,
+          "class": 5
+        },
+        {
+          "path": "skills/security-review/SKILL.md",
+          "size": 9094,
+          "class": 5
+        },
+        {
+          "path": "skills/semantic-kernel/SKILL.md",
+          "size": 3024,
+          "class": 5
+        },
+        {
+          "path": "skills/server-side-conversion-tracking/SKILL.md",
+          "size": 8170,
+          "class": 5
+        },
+        {
+          "path": "skills/shuffle-json-data/SKILL.md",
+          "size": 4490,
+          "class": 5
+        },
+        {
+          "path": "skills/signal-write/SKILL.md",
+          "size": 5346,
+          "class": 5
+        },
+        {
+          "path": "skills/skill-distribution-audit/SKILL.md",
+          "size": 5925,
+          "class": 5
+        },
+        {
+          "path": "skills/slang-shader-engineer/SKILL.md",
+          "size": 7276,
+          "class": 5
+        },
+        {
+          "path": "skills/snowflake-semanticview/SKILL.md",
+          "size": 4411,
+          "class": 5
+        },
+        {
+          "path": "skills/speak-summary/SKILL.md",
+          "size": 6410,
+          "class": 5
+        },
+        {
+          "path": "skills/spring-boot-4-migration/SKILL.md",
+          "size": 8638,
+          "class": 5
+        },
+        {
+          "path": "skills/spring-boot-testing/SKILL.md",
+          "size": 8503,
+          "class": 5
+        },
+        {
+          "path": "skills/spring-observability/SKILL.md",
+          "size": 3743,
+          "class": 5
+        },
+        {
+          "path": "skills/spring-security/SKILL.md",
+          "size": 5304,
+          "class": 5
+        },
+        {
+          "path": "skills/sql-code-review/SKILL.md",
+          "size": 8927,
+          "class": 5
+        },
+        {
+          "path": "skills/sql-object-impact-analysis/SKILL.md",
+          "size": 5723,
+          "class": 5
+        },
+        {
+          "path": "skills/sql-optimization/SKILL.md",
+          "size": 9255,
+          "class": 5
+        },
+        {
+          "path": "skills/sql-server-table-reconciliation/SKILL.md",
+          "size": 5811,
+          "class": 5
+        },
+        {
+          "path": "skills/ssma-console/SKILL.md",
+          "size": 7176,
+          "class": 5
+        },
+        {
+          "path": "skills/steno-mode/SKILL.md",
+          "size": 4216,
+          "class": 5
+        },
+        {
+          "path": "skills/structured-autonomy-generate/SKILL.md",
+          "size": 4129,
+          "class": 5
+        },
+        {
+          "path": "skills/structured-autonomy-implement/SKILL.md",
+          "size": 1086,
+          "class": 5
+        },
+        {
+          "path": "skills/structured-autonomy-plan/SKILL.md",
+          "size": 3034,
+          "class": 5
+        },
+        {
+          "path": "skills/suggest-awesome-github-copilot-agents/SKILL.md",
+          "size": 7940,
+          "class": 5
+        },
+        {
+          "path": "skills/suggest-awesome-github-copilot-instructions/SKILL.md",
+          "size": 7639,
+          "class": 5
+        },
+        {
+          "path": "skills/suggest-awesome-github-copilot-skills/SKILL.md",
+          "size": 8096,
+          "class": 5
+        },
+        {
+          "path": "skills/system-commandline-cli/SKILL.md",
+          "size": 10638,
+          "class": 5
+        },
+        {
+          "path": "skills/technical-job-search/SKILL.md",
+          "size": 4823,
+          "class": 5
+        },
+        {
+          "path": "skills/technology-stack-blueprint-generator/SKILL.md",
+          "size": 9844,
+          "class": 5
+        },
+        {
+          "path": "skills/terraform-azurerm-set-diff-analyzer/SKILL.md",
+          "size": 2187,
+          "class": 5
+        },
+        {
+          "path": "skills/threat-model-analyst/SKILL.md",
+          "size": 5870,
+          "class": 5
+        },
+        {
+          "path": "skills/tiny-stepping/SKILL.md",
+          "size": 1233,
+          "class": 5
+        },
+        {
+          "path": "skills/transloadit-media-processing/SKILL.md",
+          "size": 5122,
+          "class": 5
+        },
+        {
+          "path": "skills/typescript-mcp-server-generator/SKILL.md",
+          "size": 11059,
+          "class": 5
+        },
+        {
+          "path": "skills/typespec-api-operations/SKILL.md",
+          "size": 9157,
+          "class": 5
+        },
+        {
+          "path": "skills/typespec-create-agent/SKILL.md",
+          "size": 2946,
+          "class": 5
+        },
+        {
+          "path": "skills/typespec-create-api-plugin/SKILL.md",
+          "size": 4050,
+          "class": 5
+        },
+        {
+          "path": "skills/ui-screenshots/SKILL.md",
+          "size": 7485,
+          "class": 5
+        },
+        {
+          "path": "skills/unit-test-vue-pinia/SKILL.md",
+          "size": 7108,
+          "class": 5
+        },
+        {
+          "path": "skills/update-avm-modules-in-bicep/SKILL.md",
+          "size": 2279,
+          "class": 5
+        },
+        {
+          "path": "skills/update-implementation-plan/SKILL.md",
+          "size": 6382,
+          "class": 5
+        },
+        {
+          "path": "skills/update-llms/SKILL.md",
+          "size": 8420,
+          "class": 5
+        },
+        {
+          "path": "skills/update-markdown-file-index/SKILL.md",
+          "size": 2679,
+          "class": 5
+        },
+        {
+          "path": "skills/update-specification/SKILL.md",
+          "size": 5605,
+          "class": 5
+        },
+        {
+          "path": "skills/upstash-redis/SKILL.md",
+          "size": 6936,
+          "class": 5
+        },
+        {
+          "path": "skills/v-development/SKILL.md",
+          "size": 5568,
+          "class": 5
+        },
+        {
+          "path": "skills/vardoger-analyze/SKILL.md",
+          "size": 5630,
+          "class": 5
+        },
+        {
+          "path": "skills/vcpkg/SKILL.md",
+          "size": 10323,
+          "class": 5
+        },
+        {
+          "path": "skills/verify-agent-action/SKILL.md",
+          "size": 8218,
+          "class": 5
+        },
+        {
+          "path": "skills/vscode-ext-commands/SKILL.md",
+          "size": 1545,
+          "class": 5
+        },
+        {
+          "path": "skills/vscode-ext-localization/SKILL.md",
+          "size": 1473,
+          "class": 5
+        },
+        {
+          "path": "skills/web-design-reviewer/SKILL.md",
+          "size": 10657,
+          "class": 5
+        },
+        {
+          "path": "skills/webapp-testing/SKILL.md",
+          "size": 3814,
+          "class": 5
+        },
+        {
+          "path": "skills/what-context-needed/SKILL.md",
+          "size": 881,
+          "class": 5
+        },
+        {
+          "path": "skills/winmd-api-search/SKILL.md",
+          "size": 8747,
+          "class": 5
+        },
+        {
+          "path": "skills/winui3-migration-guide/SKILL.md",
+          "size": 8961,
+          "class": 5
+        },
+        {
+          "path": "skills/workiq-copilot/SKILL.md",
+          "size": 5539,
+          "class": 5
+        },
+        {
+          "path": "skills/workshop-create/SKILL.md",
+          "size": 4945,
+          "class": 5
+        },
+        {
+          "path": "skills/x-twitter-scraper/SKILL.md",
+          "size": 8736,
+          "class": 5
+        }
+      ],
+      "license_paths": [
+        ".github/scripts/lib/license.mjs",
+        "LICENSE",
+        "extensions/agent-radar/LICENSE",
+        "extensions/ai-credits-breakdown/LICENSE",
+        "extensions/apng-studio/LICENSE",
+        "extensions/chronicle-stats/LICENSE",
+        "extensions/modernization-workflow/LICENSE",
+        "extensions/sentry-triage/LICENSE",
+        "skills/agent-architecture/LICENSE.txt",
+        "skills/anti-ui-slop/LICENSE",
+        "skills/appinsights-instrumentation/LICENSE.txt",
+        "skills/azure-resource-visualizer/LICENSE.txt",
+        "skills/azure-role-selector/LICENSE.txt",
+        "skills/lightweight-charts-react-components/LICENSE",
+        "skills/logicapps-custom-code-net10-migration/LICENSE",
+        "skills/quality-playbook/LICENSE.txt",
+        "skills/resemble-detect/LICENSE",
+        "skills/scout-issue/LICENSE",
+        "skills/winmd-api-search/LICENSE.txt",
+        "website/src/content/docs/learning-hub/copilot-workshops/first-steps/LICENSE"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "microsoft/semantic-kernel",
+      "default_branch": "main",
+      "commit": "e370432d6881409c6bd6ec05653bc88913562b4c",
+      "repository_license_spdx": "MIT",
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "dotnet/samples/Concepts/Resources/Plugins/MoviePlugins/MoviePluginPrompt/TopMovies/skprompt.txt",
+          "size": 40,
+          "class": 1
+        },
+        {
+          "path": "dotnet/samples/LearnResources/Plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+          "size": 186,
+          "class": 1
+        },
+        {
+          "path": "dotnet/samples/LearnResources/Plugins/Prompts/chat/skprompt.txt",
+          "size": 91,
+          "class": 1
+        },
+        {
+          "path": "dotnet/samples/LearnResources/Plugins/WriterPlugin/ShortPoem/skprompt.txt",
+          "size": 143,
+          "class": 1
+        },
+        {
+          "path": "dotnet/src/IntegrationTests/skills/FunSkill/Joke/skprompt.txt",
+          "size": 275,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/CalendarPlugin/AssistantShowCalendarEvents/skprompt.txt",
+          "size": 578,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ChatPlugin/Chat/skprompt.txt",
+          "size": 250,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ChatPlugin/ChatFilter/skprompt.txt",
+          "size": 4151,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ChatPlugin/ChatGPT/skprompt.txt",
+          "size": 571,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ChatPlugin/ChatUser/skprompt.txt",
+          "size": 150,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ChatPlugin/ChatV2/skprompt.txt",
+          "size": 1000,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ChildrensBookPlugin/BookIdeas/skprompt.txt",
+          "size": 252,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ChildrensBookPlugin/CreateBook/skprompt.txt",
+          "size": 238,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ClassificationPlugin/Importance/skprompt.txt",
+          "size": 956,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/ClassificationPlugin/Question/skprompt.txt",
+          "size": 587,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/CodingPlugin/Code/skprompt.txt",
+          "size": 173,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/CodingPlugin/CodePython/skprompt.txt",
+          "size": 313,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/CodingPlugin/CommandLinePython/skprompt.txt",
+          "size": 464,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/CodingPlugin/DOSScript/skprompt.txt",
+          "size": 363,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/CodingPlugin/EmailSearch/skprompt.txt",
+          "size": 1147,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/CodingPlugin/Entity/skprompt.txt",
+          "size": 183,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/FunPlugin/Excuses/skprompt.txt",
+          "size": 212,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/FunPlugin/Joke/skprompt.txt",
+          "size": 275,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/FunPlugin/Limerick/skprompt.txt",
+          "size": 691,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/GroundingPlugin/ExciseEntities/skprompt.txt",
+          "size": 2685,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/GroundingPlugin/ExtractEntities/skprompt.txt",
+          "size": 2014,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/GroundingPlugin/ReferenceCheckEntities/skprompt.txt",
+          "size": 2031,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/IntentDetectionPlugin/AssistantIntent/skprompt.txt",
+          "size": 681,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/MiscPlugin/ElementAtIndex/skprompt.txt",
+          "size": 165,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/QAPlugin/AssistantResults/skprompt.txt",
+          "size": 185,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/QAPlugin/ContextQuery/skprompt.txt",
+          "size": 2080,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/QAPlugin/Form/skprompt.txt",
+          "size": 675,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/QAPlugin/GitHubMemoryQuery/skprompt.txt",
+          "size": 177,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/QAPlugin/QNA/skprompt.txt",
+          "size": 886,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/QAPlugin/Question/skprompt.txt",
+          "size": 987,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/SummarizePlugin/MakeAbstractReadable/skprompt.txt",
+          "size": 121,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/SummarizePlugin/Notegen/skprompt.txt",
+          "size": 753,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/SummarizePlugin/Summarize/skprompt.txt",
+          "size": 332,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/SummarizePlugin/Topics/skprompt.txt",
+          "size": 791,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/Acronym/skprompt.txt",
+          "size": 1098,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/AcronymGenerator/skprompt.txt",
+          "size": 3397,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/AcronymReverse/skprompt.txt",
+          "size": 849,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/Brainstorm/skprompt.txt",
+          "size": 200,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/EmailGen/skprompt.txt",
+          "size": 540,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/EmailTo/skprompt.txt",
+          "size": 638,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/EnglishImprover/skprompt.txt",
+          "size": 571,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/NovelChapter/skprompt.txt",
+          "size": 248,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/NovelChapterWithNotes/skprompt.txt",
+          "size": 356,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/NovelOutline/skprompt.txt",
+          "size": 423,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/Rewrite/skprompt.txt",
+          "size": 152,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/ShortPoem/skprompt.txt",
+          "size": 142,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/StoryGen/skprompt.txt",
+          "size": 210,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/TellMeMore/skprompt.txt",
+          "size": 332,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/Translate/skprompt.txt",
+          "size": 110,
+          "class": 1
+        },
+        {
+          "path": "prompt_template_samples/WriterPlugin/TwoSentenceSummary/skprompt.txt",
+          "size": 91,
+          "class": 1
+        },
+        {
+          "path": "python/samples/concepts/resources/function_choice_json/ChatBot/skprompt.txt",
+          "size": 32,
+          "class": 1
+        },
+        {
+          "path": "python/samples/learn_resources/plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+          "size": 186,
+          "class": 1
+        },
+        {
+          "path": "python/samples/learn_resources/plugins/prompts/chat/skprompt.txt",
+          "size": 91,
+          "class": 1
+        },
+        {
+          "path": "python/samples/learn_resources/plugins/WriterPlugin/ShortPoem/skprompt.txt",
+          "size": 142,
+          "class": 1
+        }
+      ],
+      "license_paths": [
+        "LICENSE",
+        "python/LICENSE"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "microsoft/promptflow",
+      "default_branch": "main",
+      "commit": "33a68c9d3cf349d7fdfad1f41969af27543c0406",
+      "repository_license_spdx": "MIT",
+      "tree_truncated": false,
+      "candidate_files": [],
+      "license_paths": [
+        "LICENSE"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "vercel/ai",
+      "default_branch": "main",
+      "commit": "0ebc3a9c35d6c5855c9fe271a59263a23997ff47",
+      "repository_license_spdx": "NOASSERTION",
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "apps/docs/AGENTS.md",
+          "size": 3584,
+          "class": 3
+        },
+        {
+          "path": "packages/ai/AGENTS.md",
+          "size": 1083,
+          "class": 3
+        },
+        {
+          "path": "examples/ai-e2e-next/data/island-rescue/SKILL.md",
+          "size": 219,
+          "class": 5
+        },
+        {
+          "path": "examples/ai-functions/data/island-rescue/SKILL.md",
+          "size": 219,
+          "class": 5
+        },
+        {
+          "path": "skills/add-function-examples/SKILL.md",
+          "size": 2019,
+          "class": 5
+        },
+        {
+          "path": "skills/add-guideline/SKILL.md",
+          "size": 1310,
+          "class": 5
+        },
+        {
+          "path": "skills/adr-skill/SKILL.md",
+          "size": 5481,
+          "class": 5
+        },
+        {
+          "path": "skills/ai-sdk/SKILL.md",
+          "size": 5839,
+          "class": 5
+        },
+        {
+          "path": "skills/capture-api-response-test-fixture/SKILL.md",
+          "size": 2164,
+          "class": 5
+        },
+        {
+          "path": "skills/develop-ai-functions-example/SKILL.md",
+          "size": 9209,
+          "class": 5
+        },
+        {
+          "path": "skills/list-npm-package-content/SKILL.md",
+          "size": 1054,
+          "class": 5
+        },
+        {
+          "path": "skills/major-version-mode/SKILL.md",
+          "size": 3209,
+          "class": 5
+        },
+        {
+          "path": "skills/migrate-ai-sdk-v6-to-v7/SKILL.md",
+          "size": 8357,
+          "class": 5
+        },
+        {
+          "path": "skills/update-harness-dependencies/SKILL.md",
+          "size": 6814,
+          "class": 5
+        },
+        {
+          "path": "skills/update-provider-models/SKILL.md",
+          "size": 9586,
+          "class": 5
+        }
+      ],
+      "license_paths": [
+        "LICENSE",
+        "packages/provider-utils/src/to-json-schema/zod3-to-json-schema/LICENSE",
+        "packages/tui/LICENSE"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "microsoft/vscode",
+      "default_branch": "main",
+      "commit": "723015baec0b0f0a31f9ceb8e76dbf06b61e5e18",
+      "repository_license_spdx": "MIT",
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+          "size": 1392,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/chronicle-cost-tips.prompt.md",
+          "size": 537,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/chronicle-improve.prompt.md",
+          "size": 626,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/chronicle-reindex.prompt.md",
+          "size": 278,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/chronicle-search.prompt.md",
+          "size": 830,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/chronicle-standup.prompt.md",
+          "size": 478,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/chronicle-tips.prompt.md",
+          "size": 508,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/plan.prompt.md",
+          "size": 154,
+          "class": 0
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/agent-customization/references/agent-instructions.md",
+          "size": 1948,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/agent-customization/references/agents.md",
+          "size": 5143,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/agent-customization/references/hooks.md",
+          "size": 2279,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/agent-customization/references/instructions.md",
+          "size": 2646,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/agent-customization/references/prompts.md",
+          "size": 2526,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/agent-customization/references/skills.md",
+          "size": 3027,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/agent-customization/SKILL.md",
+          "size": 5753,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/create-agent/SKILL.md",
+          "size": 1263,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/create-canvas/SKILL.md",
+          "size": 10640,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/create-hook/SKILL.md",
+          "size": 2194,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/create-instructions/SKILL.md",
+          "size": 1444,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/create-prompt/SKILL.md",
+          "size": 1242,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/create-skill/SKILL.md",
+          "size": 1240,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/init/SKILL.md",
+          "size": 3981,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/migrate-customizations/references/migration-techniques.md",
+          "size": 10378,
+          "class": 2
+        },
+        {
+          "path": "extensions/copilot/assets/prompts/skills/record-video/SKILL.md",
+          "size": 3333,
+          "class": 2
+        },
+        {
+          "path": ".eslint-plugin-local/AGENTS.md",
+          "size": 3636,
+          "class": 3
+        },
+        {
+          "path": "AGENTS.md",
+          "size": 485,
+          "class": 3
+        },
+        {
+          "path": "extensions/copilot/src/platform/authentication/common/AGENTS.md",
+          "size": 7431,
+          "class": 3
+        },
+        {
+          "path": "src/vs/platform/agentHost/common/state/AGENTS.md",
+          "size": 6189,
+          "class": 3
+        },
+        {
+          "path": "src/vs/workbench/contrib/imageCarousel/AGENTS.md",
+          "size": 4946,
+          "class": 3
+        },
+        {
+          "path": ".github/skills/agent-host-e2e-tests/SKILL.md",
+          "size": 11367,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/agent-host-logs/SKILL.md",
+          "size": 8191,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/author-contributions/SKILL.md",
+          "size": 6728,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/azure-pipelines/SKILL.md",
+          "size": 11700,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/build-champ-triage/SKILL.md",
+          "size": 2836,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/ci-artifact-testing/SKILL.md",
+          "size": 8095,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/code-oss-logs/SKILL.md",
+          "size": 8548,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/code-review/SKILL.md",
+          "size": 3088,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/codenotify/SKILL.md",
+          "size": 3509,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/component/SKILL.md",
+          "size": 2485,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/context-menus/SKILL.md",
+          "size": 4815,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/customizations-in-the-agent-host/SKILL.md",
+          "size": 10624,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/design-system/SKILL.md",
+          "size": 3670,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/doc-comments/SKILL.md",
+          "size": 1512,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/endgame-status/SKILL.md",
+          "size": 7268,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/experiments/SKILL.md",
+          "size": 9409,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/feature-tryouts/SKILL.md",
+          "size": 11484,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/feedback-learning/SKILL.md",
+          "size": 4037,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/fix-ci-failures/SKILL.md",
+          "size": 11093,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/fixissueno/SKILL.md",
+          "size": 311,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/heap-snapshot-analysis/SKILL.md",
+          "size": 11801,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/hover/SKILL.md",
+          "size": 10061,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/integration-tests/SKILL.md",
+          "size": 9312,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/issue-grouping/SKILL.md",
+          "size": 1378,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/memory-leak-audit/SKILL.md",
+          "size": 5738,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/migrate-issues/SKILL.md",
+          "size": 4675,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/otel/SKILL.md",
+          "size": 11047,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/policy-and-managed-settings/SKILL.md",
+          "size": 3878,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/sessions/SKILL.md",
+          "size": 6421,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/setting-names/SKILL.md",
+          "size": 3009,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/setup-environment/SKILL.md",
+          "size": 4505,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/sweeper-plan/SKILL.md",
+          "size": 10600,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/symbolicate-crash-dump/SKILL.md",
+          "size": 10980,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/unit-tests/SKILL.md",
+          "size": 6812,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/update-instructions/SKILL.md",
+          "size": 1023,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/update-screenshots/SKILL.md",
+          "size": 5106,
+          "class": 5
+        },
+        {
+          "path": ".github/skills/vscode-dev-workbench/SKILL.md",
+          "size": 8375,
+          "class": 5
+        },
+        {
+          "path": "extensions/copilot/.agents/skills/github-copilot-upgrader/SKILL.md",
+          "size": 3387,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/act-on-feedback/SKILL.md",
+          "size": 1066,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/automate/SKILL.md",
+          "size": 7959,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/code-review/SKILL.md",
+          "size": 1540,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/commit/SKILL.md",
+          "size": 3152,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/create-draft-pr/SKILL.md",
+          "size": 802,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/create-pr/SKILL.md",
+          "size": 846,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/dev-container-handoff/SKILL.md",
+          "size": 3196,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/fix-ci/SKILL.md",
+          "size": 1199,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/generate-chat-background/SKILL.md",
+          "size": 2687,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/generate-run-commands/SKILL.md",
+          "size": 2381,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/html-preview/SKILL.md",
+          "size": 5959,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/merge/SKILL.md",
+          "size": 2291,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/sync-upstream/SKILL.md",
+          "size": 1382,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/sync/SKILL.md",
+          "size": 3146,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/update-pr/SKILL.md",
+          "size": 1003,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/update-skills/SKILL.md",
+          "size": 4432,
+          "class": 5
+        },
+        {
+          "path": "src/vs/sessions/skills/vscode-ui/SKILL.md",
+          "size": 4406,
+          "class": 5
+        }
+      ],
+      "license_paths": [
+        "LICENSE.txt",
+        "build/monaco/LICENSE",
+        "extensions/copilot/LICENSE.txt",
+        "extensions/copilot/chat-lib/LICENSE.txt",
+        "extensions/copilot/test/simulation/fixtures/notebook/LICENSE",
+        "extensions/theme-modern-icons/fileicons/images/license.svg"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "langchain-ai/langchain",
+      "default_branch": "master",
+      "commit": "fbe26955936c0af7c0c5616ca62ebbbf0f0de216",
+      "repository_license_spdx": "MIT",
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/are_all_true_prompt.txt",
+          "size": 654,
+          "class": 2
+        },
+        {
+          "path": "libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/check_facts.txt",
+          "size": 377,
+          "class": 2
+        },
+        {
+          "path": "libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/create_facts.txt",
+          "size": 128,
+          "class": 2
+        },
+        {
+          "path": "libs/langchain/langchain_classic/chains/llm_summarization_checker/prompts/revise_summary.txt",
+          "size": 416,
+          "class": 2
+        }
+      ],
+      "license_paths": [
+        "LICENSE",
+        "libs/core/LICENSE",
+        "libs/langchain/LICENSE",
+        "libs/langchain_v1/LICENSE",
+        "libs/model-profiles/LICENSE",
+        "libs/partners/anthropic/LICENSE",
+        "libs/partners/chroma/LICENSE",
+        "libs/partners/deepseek/LICENSE",
+        "libs/partners/exa/LICENSE",
+        "libs/partners/fireworks/LICENSE",
+        "libs/partners/groq/LICENSE",
+        "libs/partners/huggingface/LICENSE",
+        "libs/partners/mistralai/LICENSE",
+        "libs/partners/nomic/LICENSE",
+        "libs/partners/ollama/LICENSE",
+        "libs/partners/openai/LICENSE",
+        "libs/partners/openrouter/LICENSE",
+        "libs/partners/perplexity/LICENSE",
+        "libs/partners/qdrant/LICENSE",
+        "libs/partners/typesafe/LICENSE",
+        "libs/partners/xai/LICENSE",
+        "libs/standard-tests/LICENSE",
+        "libs/text-splitters/LICENSE"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "langchain-ai/langgraph",
+      "default_branch": "main",
+      "commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+      "repository_license_spdx": "MIT",
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "AGENTS.md",
+          "size": 4234,
+          "class": 3
+        }
+      ],
+      "license_paths": [
+        "LICENSE",
+        "libs/checkpoint-postgres/LICENSE",
+        "libs/checkpoint-sqlite/LICENSE",
+        "libs/checkpoint/LICENSE",
+        "libs/cli/LICENSE",
+        "libs/cli/js-examples/LICENSE",
+        "libs/langgraph/LICENSE",
+        "libs/prebuilt/LICENSE",
+        "libs/sdk-py/LICENSE"
+      ],
+      "status": "discovered"
+    },
+    {
+      "repository": "promptfoo/promptfoo",
+      "default_branch": "main",
+      "commit": "2509c605ed09a4211494f83d3709662f3152f419",
+      "repository_license_spdx": "MIT",
+      "tree_truncated": false,
+      "candidate_files": [
+        {
+          "path": "examples/compare-llama-vs-gpt/prompts/llama_prompt.txt",
+          "size": 207,
+          "class": 2
+        },
+        {
+          "path": "examples/ollama/prompts/llama_prompt.txt",
+          "size": 29,
+          "class": 2
+        },
+        {
+          "path": "examples/openai-eval-factuality/prompts/name_capitals_concise.txt",
+          "size": 35,
+          "class": 2
+        },
+        {
+          "path": "examples/openai-eval-factuality/prompts/name_capitals_verbose.txt",
+          "size": 42,
+          "class": 2
+        },
+        {
+          "path": "src/prompts/AGENTS.md",
+          "size": 1763,
+          "class": 2
+        },
+        {
+          "path": ".agents/AGENTS.md",
+          "size": 1254,
+          "class": 3
+        },
+        {
+          "path": ".github/AGENTS.md",
+          "size": 5665,
+          "class": 3
+        },
+        {
+          "path": "code-scan-action/AGENTS.md",
+          "size": 967,
+          "class": 3
+        },
+        {
+          "path": "docs/agents/AGENTS.md",
+          "size": 1025,
+          "class": 3
+        },
+        {
+          "path": "drizzle/AGENTS.md",
+          "size": 2254,
+          "class": 3
+        },
+        {
+          "path": "examples/AGENTS.md",
+          "size": 2896,
+          "class": 3
+        },
+        {
+          "path": "plugins/AGENTS.md",
+          "size": 3131,
+          "class": 3
+        },
+        {
+          "path": "site/AGENTS.md",
+          "size": 2081,
+          "class": 3
+        },
+        {
+          "path": "src/app/AGENTS.md",
+          "size": 4669,
+          "class": 3
+        },
+        {
+          "path": "src/assertions/AGENTS.md",
+          "size": 1931,
+          "class": 3
+        },
+        {
+          "path": "src/codeScan/AGENTS.md",
+          "size": 2477,
+          "class": 3
+        },
+        {
+          "path": "src/commands/AGENTS.md",
+          "size": 1371,
+          "class": 3
+        },
+        {
+          "path": "src/contracts/AGENTS.md",
+          "size": 1539,
+          "class": 3
+        },
+        {
+          "path": "src/database/AGENTS.md",
+          "size": 2176,
+          "class": 3
+        },
+        {
+          "path": "src/matchers/AGENTS.md",
+          "size": 1573,
+          "class": 3
+        },
+        {
+          "path": "src/models/AGENTS.md",
+          "size": 1774,
+          "class": 3
+        },
+        {
+          "path": "src/providers/AGENTS.md",
+          "size": 8538,
+          "class": 3
+        },
+        {
+          "path": "src/scheduler/AGENTS.md",
+          "size": 1499,
+          "class": 3
+        },
+        {
+          "path": "src/server/AGENTS.md",
+          "size": 3844,
+          "class": 3
+        },
+        {
+          "path": "src/tracing/AGENTS.md",
+          "size": 1593,
+          "class": 3
+        },
+        {
+          "path": "src/types/AGENTS.md",
+          "size": 1703,
+          "class": 3
+        },
+        {
+          "path": "src/util/AGENTS.md",
+          "size": 1847,
+          "class": 3
+        },
+        {
+          "path": "src/validators/AGENTS.md",
+          "size": 1297,
+          "class": 3
+        },
+        {
+          "path": ".agents/skills/search-params/SKILL.md",
+          "size": 4499,
+          "class": 5
+        },
+        {
+          "path": ".claude/skills/promptfoo-evals/SKILL.md",
+          "size": 7589,
+          "class": 5
+        },
+        {
+          "path": ".claude/skills/search-params/SKILL.md",
+          "size": 4499,
+          "class": 5
+        },
+        {
+          "path": "examples/claude-agent-sdk/plugins/sample-plugin/skills/standards-check/SKILL.md",
+          "size": 233,
+          "class": 5
+        },
+        {
+          "path": "examples/claude-agent-sdk/skills/sample-project/.claude/skills/code-review/SKILL.md",
+          "size": 452,
+          "class": 5
+        },
+        {
+          "path": "examples/openai-agents/skills/discount-review/SKILL.md",
+          "size": 660,
+          "class": 5
+        },
+        {
+          "path": "examples/openai-codex-sdk/skills/sample-project/.agents/skills/token-skill/SKILL.md",
+          "size": 258,
+          "class": 5
+        },
+        {
+          "path": "plugins/promptfoo/skills/promptfoo-evals/SKILL.md",
+          "size": 4339,
+          "class": 5
+        },
+        {
+          "path": "plugins/promptfoo/skills/promptfoo-provider-setup/SKILL.md",
+          "size": 5303,
+          "class": 5
+        }
+      ],
+      "license_paths": [
+        "LICENSE",
+        "plugins/promptfoo/skills/promptfoo-provider-setup/scripts/vendor/LICENSE",
+        "src/redteam/providers/crescendo/LICENSE"
+      ],
+      "status": "discovered"
+    }
+  ],
+  "exclusions": [
+    {
+      "repository": "anthropics/skills",
+      "path": "skills/academy-guide/SKILL.md",
+      "reason": "147 physical lines exceeds frozen maximum of 100.",
+      "sha256": "f27992510c051355dfe68c92394d509af730da5298094ec86834ee40bbd31376"
+    },
+    {
+      "repository": "microsoft/semantic-kernel",
+      "path": "dotnet/samples/Concepts/Resources/Plugins/MoviePlugins/MoviePluginPrompt/TopMovies/skprompt.txt",
+      "reason": "Outside 5?100-line limit in initial eligibility pass; exact count was not retained after the interrupted batch."
+    },
+    {
+      "repository": "microsoft/promptflow",
+      "reason": "No file matched the frozen eligible path classes and size range in the complete default-branch tree; first fixed reserve used."
+    }
+  ],
+  "status": "curation verified; frozen selection ready for isolated semantic review",
+  "behavioral_evaluation": "not measured",
+  "embeddings": {
+    "enabled": false
+  },
+  "semantic_review_status": "not started",
+  "retrieval_notes": [
+    "Initial concurrent raw fetch hit HTTP 429 on a licence request after saving nine candidate prompts; files were inspected before recovery. Missing licence and first-ranked VS Code prompt were recovered through the public GitHub Contents API. No semantic review had started and no case was changed on a score or outcome.",
+    "Repository trees and commits were read without authentication; public source files were not executed.",
+    "Discovery retains path candidates for selection audit. Nearest-ancestor licence notices and hashes are retained separately from prompt bytes."
+  ],
+  "selected_count": 10
+}

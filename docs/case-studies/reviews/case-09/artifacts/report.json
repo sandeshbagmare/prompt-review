@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "findings": {
+    "schema_version": "1.0",
+    "review_id": "case-09-host-semantic-2026-11-30",
+    "prompt_sha256": "737eeae15cf345d8170463d0b57a80d9dca116458ae53dc41abd65392cd5de97",
+    "intent": "Provide a reusable conversation template for the compare-llama-vs-gpt example: a helpful-assistant system message, a caller-supplied {{message}} user turn, and an assistant continuation, expressed using literal model-specific control tokens. The task to answer is delegated to {{message}}; actual token interpretation depends on the surrounding renderer and target deployment, which were not supplied or tested.",
+    "score": 8.3,
+    "dimensions": [
+      {
+        "id": "intent_specificity",
+        "score": 2,
+        "reason": "The generic wrapper clearly assigns a helpful-assistant default and a single message placeholder. A specialized task specification belongs to the caller-supplied message, not this reusable template.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "consistency_priority",
+        "score": 2,
+        "reason": "The source presents system, user and assistant segments in a coherent order, with no incompatible textual obligations identified. This static judgment does not establish that a deployment recognizes those segments.",
+        "source_ids": [
+          "E002",
+          "E006"
+        ]
+      },
+      {
+        "id": "context_boundaries",
+        "score": 1,
+        "reason": "Literal header and end-of-turn markers show intended role boundaries, but this standalone file does not specify the substitution/serialization contract for {{message}} or token-like input. Boundary sufficiency is unresolved until the surrounding renderer and target are tested; this is not evidence of an upstream bug.",
+        "source_ids": [
+          "E002",
+          "E004",
+          "E007"
+        ]
+      },
+      {
+        "id": "output_contract",
+        "score": null,
+        "reason": "No fixed response schema or task-specific output format is required by this generic assistant-turn wrapper; output constraints can come from {{message}}. Requiring JSON, length limits or a special format here would change its purpose.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "examples_edges",
+        "score": null,
+        "reason": "This file is the reusable conversation wrapper rather than a discrete task with answer examples. Task demonstrations are not universally necessary; renderer edge-case tests remain a separate unmeasured requirement.",
+        "source_ids": [
+          "E002",
+          "E004",
+          "E005"
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "line_number": 1,
+        "original": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>",
+        "verdict": "needs_test",
+        "reason": "Retain these literal model control tokens. Confirm with a declared target whether this raw template is accepted as intended and whether any API/provider chat formatting is added. No target was tested, so neither token recognition nor a formatting defect is established.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E004",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 2,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Preserve the blank separator in the literal template. There is no demonstrated benefit to changing its formatting or removing it.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 3,
+        "original": "You are a helpful assistant<|eot_id|><|start_header_id|>user<|end_header_id|>",
+        "verdict": "keep",
+        "reason": "The helpful-assistant default suits a general message wrapper and introduces no conflicting requirement. Preserve its end-of-turn and user-header tokens with the surrounding template; their runtime handling is the test question in lines 1 and 5.",
+        "dimension_ids": [
+          "intent_specificity",
+          "consistency_priority"
+        ],
+        "source_ids": [
+          "E001",
+          "E002",
+          "E006"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 4,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Preserve the blank separator before the message placeholder; no task requirement or measured formatting result justifies an edit.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 5,
+        "original": "{{message}}<|eot_id|><|start_header_id|>assistant<|end_header_id|>",
+        "verdict": "needs_test",
+        "reason": "The message slot and assistant continuation are explicit. Retain all tokens and test actual substitution/serialization with normal, multiline, empty and control-token-like input before proposing changes. This file does not reveal renderer escaping, missing-variable handling or deployment interpretation, so no injection exploit or malformed generation is asserted.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E004",
+          "E007"
+        ],
+        "replacement": null
+      }
+    ],
+    "conflicts": [],
+    "rewritten_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nYou are a helpful assistant<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n{{message}}<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n",
+    "limitations": [
+      "This is a host semantic review of the frozen single-file snapshot, not a behavioral generation experiment or a mock review. The precise runtime provider/model/deployment identity is unknown.",
+      "The 8.3/10 static index is an uncalibrated project-rubric hypothesis: 5*(2+2+1)/3, rounded half-up to one decimal. It is not accuracy, correctness probability, determinism, causal attribution or rewrite efficacy.",
+      "The two needs_test verdicts retain the source unchanged. Literal model control tokens are reviewed as data; no target deployment is assumed to interpret them, and the surrounding renderer, provider configuration, stop settings and actual {{message}} values were not inspected or executed.",
+      "The context-boundary score describes incomplete evidence in this isolated snapshot, not proof that the upstream application lacks escaping or validation. No incompatible textual obligations were identified; no conflict-detection benchmark was run.",
+      "The candidate is byte-identical to the original, including all control tokens, five LF line breaks and the final newline. No beneficial rewrite is established.",
+      "Embeddings are off. No Azure/provider/embedding request or upstream script/config/test command was executed; behavior outcomes, pass rates, uncertainty intervals and judge agreement are not measured.",
+      "Promptfoo is also a project dependency. Its inclusion is a disclosed convenience-sample overlap and provides no independent tool-efficacy evidence; this case is not independent-model validation or a representative benchmark.",
+      "Pinned community skill files and the local E001-E009 ledger were read as reference material only. Their examples were not executed, and their general patterns do not validate this numeric rubric or transfer to an unspecified target."
+    ]
+  },
+  "metadata": {
+    "embeddings": {
+      "enabled": false
+    },
+    "provider_calls": 0,
+    "safety": {
+      "likely_secrets": false,
+      "warnings": [],
+      "interpretation": "heuristic tripwires only; absence of a warning does not establish safety"
+    },
+    "original_prompt_sha256": "737eeae15cf345d8170463d0b57a80d9dca116458ae53dc41abd65392cd5de97",
+    "transmitted_prompt_sha256": null,
+    "mode": "supplied",
+    "reviewer_identity": "not verified by this CLI",
+    "latency_seconds": 0.02484779999940656
+  }
+}

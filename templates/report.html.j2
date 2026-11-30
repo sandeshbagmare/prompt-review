@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Prompt review — {{ findings.review_id }}</title>
+  <style>{{ report_css | safe }}</style>
+</head>
+<body>
+  <header class="report-header">
+    <div class="header-inner">
+      <p class="product-name">Prompt Review</p>
+      <h1>Review report</h1>
+      <p>Inspect each finding, open its evidence, and record the changes you want to apply.</p>
+      {% if run.mock %}
+        <div id="mock-banner" class="mock-banner" role="note">
+          <strong>Mock review</strong>
+          <p>Fixture output does not establish model quality. This report exercises the review workflow without a live model review.</p>
+        </div>
+      {% endif %}
+      {% if run.derivative %}
+        <div id="derivative-banner" class="mock-banner" role="note">
+          <strong>Redacted derivative</strong>
+          <p>This report covers the redacted prompt derivative. Review and decisions are bound to that derivative.</p>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <nav class="report-nav" aria-label="Report sections">
+    <a href="#summary">Summary</a>
+    <a href="#behavior">Behavior checks</a>
+    <a href="#line-review">Line review</a>
+    <a href="#sources">Source evidence</a>
+    <a href="#rewrite">Candidate rewrite</a>
+  </nav>
+
+  <main id="main-content" class="report-main">
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Review summary</h2>
+      <div class="summary-layout">
+        <div class="score-panel">
+          <h3>Static review index</h3>
+          {% if findings.score is none %}
+            <p class="score-value">Unscored</p>
+          {% else %}
+            <p class="score-value"><span>{{ "%.1f"|format(findings.score) }}</span><span class="score-total">/ 10</span></p>
+          {% endif %}
+          <p>This rubric score is separate from measured model behavior.</p>
+        </div>
+        <div class="intent-panel">
+          <h3>Prompt intent</h3>
+          <p>{{ findings.intent }}</p>
+        </div>
+      </div>
+
+      <div class="review-meta">
+        <dl>
+          <div><dt>Review ID</dt><dd>{{ findings.review_id }}</dd></div>
+          <div><dt>Prompt SHA-256</dt><dd class="digest">{{ findings.prompt_sha256 }}</dd></div>
+          <div><dt>Lines reviewed</dt><dd>{{ findings.lines|length }}</dd></div>
+        </dl>
+      </div>
+
+      <h3>Review provenance</h3>
+      {% if run.mode == "supplied" %}<p><strong>Supplied findings.</strong> Reviewer identity: {{ run.reviewer_identity or "not verified" }}.</p>{% endif %}
+      <dl class="run-details">
+        <div><dt>Review mode</dt><dd>{{ run.mode|title }}</dd></div>
+        <div><dt>Model identity</dt><dd>{{ run.model }}</dd></div>
+        <div><dt>Requested review deployment</dt><dd>{{ run.deployment }}</dd></div>
+        <div><dt>Recorded review latency</dt><dd>{% if run.latency_seconds is not none %}{{ "%g"|format(run.latency_seconds) }} seconds{% else %}Unknown{% endif %}</dd></div>
+        <div><dt>Actual review cost</dt><dd>{% if run.actual_cost is not none %}${{ "%g"|format(run.actual_cost) }} USD{% else %}Actual cost unknown{% endif %}</dd></div>
+        {% if run.estimated_cost is not none %}<div><dt>Cost estimate</dt><dd>Estimated cost: ${{ "%g"|format(run.estimated_cost) }} USD</dd></div>{% endif %}
+        {% if run.previous_review_id %}<div><dt>Previous review</dt><dd>{{ run.previous_review_id }}</dd></div>{% endif %}
+        {% if run.derivative %}
+          <div><dt>Original prompt SHA-256</dt><dd class="digest">{{ run.original_prompt_sha256 or "Unknown" }}</dd></div>
+          <div><dt>Transmitted prompt SHA-256</dt><dd class="digest">{{ run.transmitted_prompt_sha256 or "Not recorded" }}</dd></div>
+        {% endif %}
+      </dl>
+
+      {% if run.comparison is not none %}
+        {% set original_score = run.comparison.original_score %}
+        {% set candidate_score = run.comparison.candidate_score %}
+        <div class="rubric-comparison">
+          <h3>Static rubric comparison</h3>
+          <dl class="run-details">
+            <div><dt>Original index</dt><dd>{% if original_score is not none %}{{ "%.1f"|format(original_score) }} / 10{% else %}Unscored{% endif %}</dd></div>
+            <div><dt>Updated index</dt><dd>{% if candidate_score is not none %}{{ "%.1f"|format(candidate_score) }} / 10{% else %}Unscored{% endif %}</dd></div>
+            <div><dt>Index change</dt><dd>{% if original_score is not none and candidate_score is not none %}{{ "%+.1f"|format(candidate_score - original_score) }}{% else %}Not available{% endif %}</dd></div>
+          </dl>
+          <p>A rubric change is not a measured behavior improvement.</p>
+        </div>
+      {% endif %}
+
+      <h3>Dimension scores</h3>
+      {% if findings.dimensions %}
+        <dl class="dimension-list">
+          {% for dimension in findings.dimensions %}
+            <div class="dimension-row">
+              <dt>{{ dimension_labels.get(dimension.id, dimension.id) }}</dt>
+              <dd>{% if dimension.score is none %}N/A{% else %}{{ dimension.score }} / 2{% endif %}</dd>
+              <dd class="dimension-reason">{{ dimension.reason }}</dd>
+              {% if dimension.source_ids %}
+                <dd class="inline-evidence">
+                  {% for source_id in dimension.source_ids %}
+                    <a href="#source-{{ source_id }}">{{ source_id }}</a>{% if not loop.last %}, {% endif %}
+                  {% endfor %}
+                </dd>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </dl>
+      {% else %}
+        <p>No dimension scores were provided.</p>
+      {% endif %}
+    </section>
+
+    <section id="behavior" aria-labelledby="behavior-heading">
+      <h2 id="behavior-heading">Behavior checks</h2>
+      {% if not run.harness_run %}
+        <p><strong>Harness not run.</strong> No measured behavior is available.</p>
+      {% else %}
+        {% if run.harness_mock %}
+          <p class="fixture-note"><strong>Mock fixture checks.</strong> Fixed recorded outputs exercise the harness only. They are not independent model generations and do not establish model quality.</p>
+        {% endif %}
+        <p>Results describe only the recorded cases and configured checks; they do not establish general model quality.</p>
+        {% if run.scope %}<p><strong>Declared scope:</strong> {{ run.scope }}</p>{% endif %}
+        <dl class="run-details harness-details">
+          <div><dt>Harness deployment</dt><dd>{{ run.harness_deployment }}</dd></div>
+          <div><dt>Recorded cases</dt><dd>{{ run.case_count if run.case_count is not none else "Unknown" }}</dd></div>
+          <div><dt>Attempted generations</dt><dd>{{ run.generation_count if run.generation_count is not none else "Unknown" }}</dd></div>
+          <div><dt>Completed generations</dt><dd>{{ run.completed_generation_count if run.completed_generation_count is not none else "Unknown" }}</dd></div>
+          <div><dt>Provider errors</dt><dd>{{ run.provider_error_count if run.provider_error_count is not none else "Unknown" }}</dd></div>
+          <div><dt>Incomplete generations</dt><dd>{{ run.incomplete_generation_count if run.incomplete_generation_count is not none else "Unknown" }}</dd></div>
+          <div><dt>Descriptive pass rate</dt><dd>{% if run.pass_rate is not none %}{{ "%.1f"|format(run.pass_rate * 100) }}%{% elif run.completed_generation_count == 0 %}No completed generations{% else %}Not available{% endif %}</dd></div>
+        </dl>
+        <p class="section-intro">Completed generations only; errors and incomplete generations are excluded from the descriptive pass rate. Repeats remain nested within cases.</p>
+        {% if run.interpretation %}<p><strong>Interpretation:</strong> {{ run.interpretation }}</p>{% endif %}
+      {% endif %}
+      {% if run.embeddings_enabled %}
+        <p><strong>Embeddings enabled.</strong>{% if run.embedding_deployment %} Deployment: {{ run.embedding_deployment }}.{% endif %} Distance measurements do not establish contradiction or correctness.</p>
+      {% else %}
+        <p><strong>Embeddings disabled.</strong> No embedding measurements are shown.</p>
+      {% endif %}
+    </section>
+
+    <section id="line-review" aria-labelledby="line-review-heading">
+      <h2 id="line-review-heading">Line review</h2>
+      <p class="section-intro">Original prompt lines stay intact. Suggested choices are recorded for export; they do not edit this report or the source prompt.</p>
+
+      {% if findings.lines %}
+        <ol class="finding-list">
+          {% for line in findings.lines %}
+            <li id="line-{{ line.line_number }}" class="finding">
+              <article aria-labelledby="line-heading-{{ line.line_number }}">
+                <header class="finding-header">
+                  <h3 id="line-heading-{{ line.line_number }}">Line {{ line.line_number }}</h3>
+                  <span class="verdict">{{ line.verdict|replace("_", " ")|title }}</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>{{ line.original }}</pre>
+                </div>
+
+                {% if line.replacement is not none %}
+                  <div class="line-copy replacement-copy">
+                    <h4>Proposed replacement</h4>
+                    <pre>{{ line.replacement }}</pre>
+                  </div>
+                {% elif line.verdict == "remove" %}
+                  <p class="removal-note">Proposed action: remove this line.</p>
+                {% endif %}
+
+                <p class="finding-reason"><strong>Reason:</strong> {{ line.reason }}</p>
+
+                {% if line.dimension_ids %}
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                    {% for dimension_id in line.dimension_ids %}
+                      {{ dimension_labels.get(dimension_id, dimension_id) }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                  </p>
+                {% endif %}
+
+                {% if line.source_ids %}
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                    {% for source_id in line.source_ids %}
+                      <a href="#source-{{ source_id }}">{{ source_id }}</a>{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                  </p>
+                {% endif %}
+
+                {% if line.verdict == "change" or line.verdict == "remove" %}
+                  <fieldset class="decision-group" data-suggestion-id="line-{{ line.line_number }}">
+                    <legend>Decision for the proposed change to line {{ line.line_number }}</legend>
+                    <div class="decision-options">
+                      <label><input type="radio" name="decision-{{ line.line_number }}" value="undecided" checked> Undecided</label>
+                      <label><input type="radio" name="decision-{{ line.line_number }}" value="apply"> Apply</label>
+                      <label><input type="radio" name="decision-{{ line.line_number }}" value="reject"> Reject</label>
+                    </div>
+                  </fieldset>
+                {% endif %}
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p>No line findings were provided.</p>
+      {% endif %}
+    </section>
+
+    {% if findings.conflicts %}
+      <section id="conflicts" aria-labelledby="conflicts-heading">
+        <h2 id="conflicts-heading">Potential conflicts</h2>
+        <ul class="conflict-list">
+          {% for conflict in findings.conflicts %}
+            <li>
+              <p><strong>Lines {{ conflict.line_numbers|join(", ") }}:</strong> {{ conflict.explanation }}</p>
+              {% if conflict.source_ids %}<p class="finding-evidence"><strong>Evidence:</strong>
+                {% for source_id in conflict.source_ids %}
+                  <a href="#source-{{ source_id }}">{{ source_id }}</a>{% if not loop.last %}, {% endif %}
+                {% endfor %}
+              </p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Source evidence</h2>
+      {% set used_sources = namespace(ids=[]) %}
+      {% for dimension in findings.dimensions %}
+        {% for source_id in dimension.source_ids %}
+          {% if source_id not in used_sources.ids %}{% set _ = used_sources.ids.append(source_id) %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+      {% for line in findings.lines %}
+        {% for source_id in line.source_ids %}
+          {% if source_id not in used_sources.ids %}{% set _ = used_sources.ids.append(source_id) %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+      {% for conflict in findings.conflicts %}
+        {% for source_id in conflict.source_ids %}
+          {% if source_id not in used_sources.ids %}{% set _ = used_sources.ids.append(source_id) %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+
+      {% if used_sources.ids %}
+        <ul class="source-list">
+          {% for source_id in used_sources.ids %}
+            <li id="source-{{ source_id }}">
+              <strong>{{ source_id }}</strong>
+              {% if sources.get(source_id) %}
+                <span class="source-links">
+                  {% for link in sources.get(source_id) %}
+                    <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}
+                  {% endfor %}
+                </span>
+              {% else %}
+                <span class="source-unavailable">No public link is listed in the evidence ledger.</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No evidence sources were attached to this review.</p>
+      {% endif %}
+    </section>
+
+    <section id="rewrite" aria-labelledby="rewrite-heading">
+      <h2 id="rewrite-heading">Candidate rewrite</h2>
+      <details>
+        <summary>Show rewritten prompt</summary>
+        <pre class="rewrite-text">{{ findings.rewritten_prompt }}</pre>
+      </details>
+    </section>
+
+    {% if findings.limitations %}
+      <section id="limitations" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <ul>
+          {% for limitation in findings.limitations %}<li>{{ limitation }}</li>{% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <section id="decision-export" aria-labelledby="decision-export-heading" class="export-section">
+      <h2 id="decision-export-heading">Record decisions</h2>
+      <p>The download records your choices. The CLI applies accepted changes to a separate copy, then reruns review and tests.</p>
+      <p id="decision-status" role="status" aria-live="polite">All suggested changes are undecided.</p>
+      <button id="download-decisions" type="button">Download decisions JSON</button>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <p>This report is a static review artifact. It does not contact a model or change the source prompt.</p>
+  </footer>
+
+  <script id="review-data" type="application/json">{{ findings|tojson }}</script>
+  <script id="review-binding" type="application/json">{{ {"findings_sha256": review_digest}|tojson }}</script>
+  <script>{{ report_js|safe }}</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Authored fixtures
+
+These examples teach the workflow. `bad-prompt.txt` deliberately mixes incompatible output requirements and trusts instructions inside the input. `good-prompt.txt` is an authored candidate for the same narrow labeling task. Neither filename records a model-quality result. The choices draw on clarity, explicit constraints, conflict witnesses, and trust boundaries in [E001–E007](../docs/evidence.md).
+
+`cases.json` declares three inputs and a structural JSON check. Its recorded `mock_output` values are reused in mock mode. The check tests the label's format and allowed values, not whether a particular classification is correct. Repeated fixture outputs are not independent model generations; see [E004 and E017](../docs/evidence.md).
+
+Use `python -m prompt_review review examples/bad-prompt.txt --mock --output reports/sample` after setup. The generic mock proposes no semantic edits. `authored-findings.json` supplies two explicitly author-defined, unscored tutorial suggestions so the browser can demonstrate Apply/Reject controls; it is neither model-generated evidence nor a measured improvement. Render it with `review examples/bad-prompt.txt --findings examples/authored-findings.json --output reports/tutorial`. [E004, E006–E007](../docs/evidence.md)
+
+Run `python -m prompt_review harness examples/bad-prompt.txt --cases examples/cases.json --repeat 3 --mock --output reports/harness` to inspect fixture behavior artifacts. See the [Quickstart source](../docs/site/content.json) and the built `quickstart.html` for the complete decisions/apply/retest sequence. [E004, E014, E020](../docs/evidence.md)
+
+`azure-config.example.json` has no credential. It illustrates separate review, harness, and embedding envelopes for three cases × three repeats, two bounded review attempts, and one embedding batch. Replace every resource placeholder and resize token/call envelopes for your actual run. All prices are deliberately unknown; a hard estimate cap rejects this example until a dated pricing source and calculated amount are supplied. Explicit consent remains required without a cap; no billing guarantee is implied. [Project cost contract; E010, E012, E015, E017](../docs/evidence.md)

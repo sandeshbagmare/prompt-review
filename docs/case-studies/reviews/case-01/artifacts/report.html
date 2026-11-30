@@ -1,0 +1,2585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Prompt review — case-01-host-semantic-2026-11-30</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #172438;
+  --muted: #43546b;
+  --line: #c5d0df;
+  --soft-line: #d9e1eb;
+  --page: #f3f6fa;
+  --surface: #ffffff;
+  --panel: #eaf0f8;
+  --accent: #174f88;
+  --accent-deep: #102b4d;
+  --focus: #102b4d;
+  --focus-halo: #f2b63f;
+  --positive: #07594f;
+  --warning: #784700;
+  --radius: 0.625rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--accent-deep);
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--focus-halo);
+}
+
+::selection {
+  background: #c7ddf6;
+  color: #102b4d;
+}
+
+.report-header {
+  background: var(--accent-deep);
+  color: #ffffff;
+}
+
+.header-inner,
+.report-main,
+.report-footer {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+}
+
+.header-inner {
+  padding-block: 2.4rem 2.1rem;
+}
+
+.product-name {
+  margin: 0 0 0.45rem;
+  color: #d4e5fa;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.45rem;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.header-inner > p:not(.product-name) {
+  max-width: 66ch;
+  margin-bottom: 0;
+  color: #edf4fc;
+}
+
+.mock-banner {
+  max-width: 70ch;
+  margin-top: 1.3rem;
+  padding: 0.9rem 1rem;
+  background: #fff0ce;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.mock-banner > strong {
+  font-size: 1.1rem;
+}
+
+.mock-banner p {
+  margin: 0.25rem 0 0;
+}
+
+.report-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  padding: 0.8rem max(1rem, calc((100% - 76rem) / 2));
+  background: #e3eaf3;
+  border-bottom: 1px solid var(--line);
+}
+
+.report-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
+}
+
+.report-main {
+  padding-block: 2rem 3rem;
+}
+
+.report-main > section {
+  margin-bottom: 2.8rem;
+  scroll-margin-top: 1rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+h4 {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.summary-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.8fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.score-panel,
+.intent-panel {
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.score-panel {
+  background: #e5edf7;
+}
+
+.score-panel > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+.score-value {
+  margin: 0 0 0.3rem;
+  color: var(--accent-deep);
+  font-size: 2.4rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.score-total {
+  margin-left: 0.25rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.intent-panel p {
+  max-width: 70ch;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-meta {
+  margin-block: 1.2rem 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.review-meta dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem 1.2rem;
+  margin: 0;
+}
+
+.review-meta dt,
+.dimension-row dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.review-meta dd {
+  margin: 0.2rem 0 0;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+
+.digest {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.run-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 2rem;
+  margin: 0 0 1.7rem;
+}
+
+.run-details dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.run-details dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.rubric-comparison {
+  margin-bottom: 1.8rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.rubric-comparison .run-details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 0.75rem;
+}
+
+.rubric-comparison p {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.fixture-note {
+  padding: 0.85rem 1rem;
+  background: #fff0ce;
+  border: 1px solid #bb9b62;
+  border-radius: var(--radius);
+  color: #4d2d00;
+}
+
+.dimension-list {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dimension-row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 5rem minmax(12rem, 2.5fr) minmax(4rem, 0.7fr);
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dimension-row dd {
+  margin: 0;
+}
+
+.dimension-row dd:nth-of-type(1) {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.dimension-reason,
+.inline-evidence {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.section-intro {
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+.finding-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.finding {
+  padding-block: 1.4rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 1rem;
+}
+
+.finding-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.finding-header h3 {
+  margin: 0;
+}
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding-inline: 0.65rem;
+  background: #e5edf7;
+  border: 1px solid #9aacc1;
+  border-radius: 999px;
+  color: #243954;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.line-copy {
+  margin-block: 0.75rem;
+}
+
+.line-copy pre,
+.rewrite-text {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  font: 0.95rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.replacement-copy pre {
+  background: #edf5f2;
+  border-color: #a8cbbf;
+}
+
+.finding-reason,
+.finding-dimensions,
+.finding-evidence {
+  margin-block: 0.8rem;
+  max-width: 75ch;
+}
+
+.removal-note {
+  color: var(--warning);
+  font-weight: 650;
+}
+
+.decision-group {
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.decision-group legend {
+  padding-inline: 0.35rem;
+  font-weight: 650;
+}
+
+.decision-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.decision-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 8rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  background: #f5f7fa;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.decision-options label:has(input:checked) {
+  background: #e7f0fb;
+  border-color: #315f91;
+}
+
+.decision-options input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.conflict-list,
+.source-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.conflict-list li,
+.source-list li {
+  margin-block: 0.7rem;
+  padding-left: 0.25rem;
+}
+
+.source-list li {
+  scroll-margin-top: 1rem;
+}
+
+.source-links {
+  display: inline;
+  margin-left: 0.45rem;
+}
+
+.source-unavailable {
+  margin-left: 0.45rem;
+  color: var(--muted);
+}
+
+details {
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+summary {
+  min-height: 1.5rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.rewrite-text {
+  margin-top: 0.9rem;
+}
+
+.export-section {
+  padding: 1.25rem;
+  background: #e5edf7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.export-section p {
+  max-width: 70ch;
+}
+
+#decision-status {
+  color: var(--positive);
+  font-weight: 650;
+}
+
+button {
+  min-height: 2.9rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent-deep);
+  border: 1px solid var(--accent-deep);
+  border-radius: 0.4rem;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 680;
+}
+
+button:hover {
+  background: #1a4675;
+}
+
+.report-footer {
+  padding-block: 1rem 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.report-footer p {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 48rem) {
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .review-meta dl {
+    grid-template-columns: 1fr;
+  }
+
+  .run-details,
+  .rubric-comparison .run-details {
+    grid-template-columns: 1fr;
+  }
+
+  .dimension-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dimension-reason,
+  .inline-evidence {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 22rem) {
+  .header-inner,
+  .report-main,
+  .report-footer {
+    width: min(100% - 1.25rem, 76rem);
+  }
+
+  .report-nav {
+    padding-inline: 0.625rem;
+    gap: 0.15rem 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .decision-options {
+    flex-direction: column;
+  }
+
+  .decision-options label {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="report-header">
+    <div class="header-inner">
+      <p class="product-name">Prompt Review</p>
+      <h1>Review report</h1>
+      <p>Inspect each finding, open its evidence, and record the changes you want to apply.</p>
+    </div>
+  </header>
+
+  <nav class="report-nav" aria-label="Report sections">
+    <a href="#summary">Summary</a>
+    <a href="#behavior">Behavior checks</a>
+    <a href="#line-review">Line review</a>
+    <a href="#sources">Source evidence</a>
+    <a href="#rewrite">Candidate rewrite</a>
+  </nav>
+
+  <main id="main-content" class="report-main">
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Review summary</h2>
+      <div class="summary-layout">
+        <div class="score-panel">
+          <h3>Static review index</h3>
+            <p class="score-value"><span>8.0</span><span class="score-total">/ 10</span></p>
+          <p>This rubric score is separate from measured model behavior.</p>
+        </div>
+        <div class="intent-panel">
+          <h3>Prompt intent</h3>
+          <p>Apply Anthropic&#39;s palette and typography to user-requested visual artifacts, using exact brand colors, Poppins/Lora with named fallbacks, preserved text hierarchy, and ordered accent colors. Treat this as reusable styling guidance whose artifact and delivery format come from the invoking task, not as a general chatbot prompt.</p>
+        </div>
+      </div>
+
+      <div class="review-meta">
+        <dl>
+          <div><dt>Review ID</dt><dd>case-01-host-semantic-2026-11-30</dd></div>
+          <div><dt>Prompt SHA-256</dt><dd class="digest">1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe</dd></div>
+          <div><dt>Lines reviewed</dt><dd>73</dd></div>
+        </dl>
+      </div>
+
+      <h3>Review provenance</h3>
+<p><strong>Supplied findings.</strong> Reviewer identity: not verified by this CLI.</p>      <dl class="run-details">
+        <div><dt>Review mode</dt><dd>Supplied</dd></div>
+        <div><dt>Model identity</dt><dd>Unknown</dd></div>
+        <div><dt>Requested review deployment</dt><dd>Unknown</dd></div>
+        <div><dt>Recorded review latency</dt><dd>0.0503442 seconds</dd></div>
+        <div><dt>Actual review cost</dt><dd>Actual cost unknown</dd></div>
+      </dl>
+
+
+      <h3>Dimension scores</h3>
+        <dl class="dimension-list">
+            <div class="dimension-row">
+              <dt>Intent and specificity</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The metadata, title, palette, fonts, and styling rules identify a concrete brand-styling task. A role prompt or universal response template is unnecessary.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Consistency and priority</dt>
+              <dd>1 / 2</dd>
+              <dd class="dimension-reason">The font and color rules mostly agree, but semantic headings at line 34 and the 24pt qualification at lines 42/49 leave smaller-heading treatment ambiguous. No incompatible obligation is established.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E006">E006</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Context boundaries</dt>
+              <dd>1 / 2</dd>
+              <dd class="dimension-reason">Sections separate palette, typography, and technical guidance, but the any-artifact scope at line 3 is not qualified when line 72 prescribes python-pptx.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E003">E003</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Output contract</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">Exact color values, text-role fonts, accent ordering, and hierarchy preservation supply a suitable styling contract. The invoking task can choose the artifact format; a JSON schema is not needed. Rendering claims remain untested.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E001">E001</a>,                     <a href="#source-E002">E002</a>,                     <a href="#source-E004">E004</a>                </dd>
+            </div>
+            <div class="dimension-row">
+              <dt>Examples and edge cases</dt>
+              <dd>2 / 2</dd>
+              <dd class="dimension-reason">The relevant unavailable-font edge case has explicit preferred/fallback names and availability guidance. Examples are not necessary to understand these direct assignments; automatic substitution still needs runtime verification.</dd>
+                <dd class="inline-evidence">
+                    <a href="#source-E002">E002</a>,                     <a href="#source-E004">E004</a>                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="behavior" aria-labelledby="behavior-heading">
+      <h2 id="behavior-heading">Behavior checks</h2>
+        <p><strong>Harness not run.</strong> No measured behavior is available.</p>
+        <p><strong>Embeddings disabled.</strong> No embedding measurements are shown.</p>
+    </section>
+
+    <section id="line-review" aria-labelledby="line-review-heading">
+      <h2 id="line-review-heading">Line review</h2>
+      <p class="section-intro">Original prompt lines stay intact. Suggested choices are recorded for export; they do not edit this report or the source prompt.</p>
+
+        <ol class="finding-list">
+            <li id="line-1" class="finding">
+              <article aria-labelledby="line-heading-1">
+                <header class="finding-header">
+                  <h3 id="line-heading-1">Line 1</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>---</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Opens a recognizable front-matter block for skill metadata.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-2" class="finding">
+              <article aria-labelledby="line-heading-2">
+                <header class="finding-header">
+                  <h3 id="line-heading-2">Line 2</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>name: brand-guidelines</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the skill for the brand-styling task.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-3" class="finding">
+              <article aria-labelledby="line-heading-3">
+                <header class="finding-header">
+                  <h3 id="line-heading-3">Line 3</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>description: Applies Anthropic&#39;s official brand colors and typography to any sort of artifact that may benefit from having Anthropic&#39;s look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> States the brand, styling purpose, and broad artifact trigger; no extra role prompt is needed.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-4" class="finding">
+              <article aria-labelledby="line-heading-4">
+                <header class="finding-header">
+                  <h3 id="line-heading-4">Line 4</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>license: Complete terms in LICENSE.txt</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Retains the reference to the accompanying license rather than mixing terms into styling rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E007">E007</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-5" class="finding">
+              <article aria-labelledby="line-heading-5">
+                <header class="finding-header">
+                  <h3 id="line-heading-5">Line 5</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>---</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Closes the metadata block before the operative guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-6" class="finding">
+              <article aria-labelledby="line-heading-6">
+                <header class="finding-header">
+                  <h3 id="line-heading-6">Line 6</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates metadata from the skill title.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-7" class="finding">
+              <article aria-labelledby="line-heading-7">
+                <header class="finding-header">
+                  <h3 id="line-heading-7">Line 7</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre># Anthropic Brand Styling</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies the brand and styling subject explicitly.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-8" class="finding">
+              <article aria-labelledby="line-heading-8">
+                <header class="finding-header">
+                  <h3 id="line-heading-8">Line 8</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the title from the overview.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-9" class="finding">
+              <article aria-labelledby="line-heading-9">
+                <header class="finding-header">
+                  <h3 id="line-heading-9">Line 9</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>## Overview</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the introductory section.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-10" class="finding">
+              <article aria-labelledby="line-heading-10">
+                <header class="finding-header">
+                  <h3 id="line-heading-10">Line 10</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the overview heading from its content.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-11" class="finding">
+              <article aria-labelledby="line-heading-11">
+                <header class="finding-header">
+                  <h3 id="line-heading-11">Line 11</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>To access Anthropic&#39;s official brand identity and style resources, use this skill.</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Reinforces that this skill supplies the named brand identity guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-12" class="finding">
+              <article aria-labelledby="line-heading-12">
+                <header class="finding-header">
+                  <h3 id="line-heading-12">Line 12</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the introduction from discovery keywords.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-13" class="finding">
+              <article aria-labelledby="line-heading-13">
+                <header class="finding-header">
+                  <h3 id="line-heading-13">Line 13</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Lists styling and brand-related activation terms; no observed conflict warrants deletion.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-14" class="finding">
+              <article aria-labelledby="line-heading-14">
+                <header class="finding-header">
+                  <h3 id="line-heading-14">Line 14</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates discovery metadata from the actual brand rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-15" class="finding">
+              <article aria-labelledby="line-heading-15">
+                <header class="finding-header">
+                  <h3 id="line-heading-15">Line 15</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>## Brand Guidelines</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Groups the palette and typography rules under a clear heading.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-16" class="finding">
+              <article aria-labelledby="line-heading-16">
+                <header class="finding-header">
+                  <h3 id="line-heading-16">Line 16</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the brand-rules heading from the palette section.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-17" class="finding">
+              <article aria-labelledby="line-heading-17">
+                <header class="finding-header">
+                  <h3 id="line-heading-17">Line 17</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Colors</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the palette section.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-18" class="finding">
+              <article aria-labelledby="line-heading-18">
+                <header class="finding-header">
+                  <h3 id="line-heading-18">Line 18</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the palette heading from the main-color group.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-19" class="finding">
+              <article aria-labelledby="line-heading-19">
+                <header class="finding-header">
+                  <h3 id="line-heading-19">Line 19</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>**Main Colors:**</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Distinguishes the main palette from accent colors.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-20" class="finding">
+              <article aria-labelledby="line-heading-20">
+                <header class="finding-header">
+                  <h3 id="line-heading-20">Line 20</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the main-color label from its values.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-21" class="finding">
+              <article aria-labelledby="line-heading-21">
+                <header class="finding-header">
+                  <h3 id="line-heading-21">Line 21</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Dark: `#141413` - Primary text and dark backgrounds</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives an exact dark color and its text/background roles.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-22" class="finding">
+              <article aria-labelledby="line-heading-22">
+                <header class="finding-header">
+                  <h3 id="line-heading-22">Line 22</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Light: `#faf9f5` - Light backgrounds and text on dark</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives an exact light color and a contrasting text-on-dark use.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-23" class="finding">
+              <article aria-labelledby="line-heading-23">
+                <header class="finding-header">
+                  <h3 id="line-heading-23">Line 23</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Mid Gray: `#b0aea5` - Secondary elements</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives an exact gray value and secondary-element role.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-24" class="finding">
+              <article aria-labelledby="line-heading-24">
+                <header class="finding-header">
+                  <h3 id="line-heading-24">Line 24</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Light Gray: `#e8e6dc` - Subtle backgrounds</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Gives an exact light-gray value and subtle-background role.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-25" class="finding">
+              <article aria-labelledby="line-heading-25">
+                <header class="finding-header">
+                  <h3 id="line-heading-25">Line 25</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the main palette from the accent group.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-26" class="finding">
+              <article aria-labelledby="line-heading-26">
+                <header class="finding-header">
+                  <h3 id="line-heading-26">Line 26</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>**Accent Colors:**</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the accent-color group.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-27" class="finding">
+              <article aria-labelledby="line-heading-27">
+                <header class="finding-header">
+                  <h3 id="line-heading-27">Line 27</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the accent label from its values.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-28" class="finding">
+              <article aria-labelledby="line-heading-28">
+                <header class="finding-header">
+                  <h3 id="line-heading-28">Line 28</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Orange: `#d97757` - Primary accent</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the orange hex value and primary-accent priority.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-29" class="finding">
+              <article aria-labelledby="line-heading-29">
+                <header class="finding-header">
+                  <h3 id="line-heading-29">Line 29</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Blue: `#6a9bcc` - Secondary accent</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the blue hex value and secondary-accent priority.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-30" class="finding">
+              <article aria-labelledby="line-heading-30">
+                <header class="finding-header">
+                  <h3 id="line-heading-30">Line 30</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Green: `#788c5d` - Tertiary accent</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the green hex value and tertiary-accent priority.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-31" class="finding">
+              <article aria-labelledby="line-heading-31">
+                <header class="finding-header">
+                  <h3 id="line-heading-31">Line 31</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates palette values from typography guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-32" class="finding">
+              <article aria-labelledby="line-heading-32">
+                <header class="finding-header">
+                  <h3 id="line-heading-32">Line 32</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Typography</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the font-selection section.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-33" class="finding">
+              <article aria-labelledby="line-heading-33">
+                <header class="finding-header">
+                  <h3 id="line-heading-33">Line 33</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the typography heading from font rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-34" class="finding">
+              <article aria-labelledby="line-heading-34">
+                <header class="finding-header">
+                  <h3 id="line-heading-34">Line 34</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **Headings**: Poppins (with Arial fallback)</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the heading font and a specific fallback; retain this general role rule.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-35" class="finding">
+              <article aria-labelledby="line-heading-35">
+                <header class="finding-header">
+                  <h3 id="line-heading-35">Line 35</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **Body Text**: Lora (with Georgia fallback)</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names the body font and a specific fallback.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-36" class="finding">
+              <article aria-labelledby="line-heading-36">
+                <header class="finding-header">
+                  <h3 id="line-heading-36">Line 36</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- **Note**: Fonts should be pre-installed in your environment for best results</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Explains the font-availability precondition without requiring installation.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-37" class="finding">
+              <article aria-labelledby="line-heading-37">
+                <header class="finding-header">
+                  <h3 id="line-heading-37">Line 37</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the font summary from application details.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-38" class="finding">
+              <article aria-labelledby="line-heading-38">
+                <header class="finding-header">
+                  <h3 id="line-heading-38">Line 38</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>## Features</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Groups the subsequent application guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-39" class="finding">
+              <article aria-labelledby="line-heading-39">
+                <header class="finding-header">
+                  <h3 id="line-heading-39">Line 39</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the feature group heading from font application.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-40" class="finding">
+              <article aria-labelledby="line-heading-40">
+                <header class="finding-header">
+                  <h3 id="line-heading-40">Line 40</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Smart Font Application</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels font application details.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-41" class="finding">
+              <article aria-labelledby="line-heading-41">
+                <header class="finding-header">
+                  <h3 id="line-heading-41">Line 41</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the font-application heading from its rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-42" class="finding">
+              <article aria-labelledby="line-heading-42">
+                <header class="finding-header">
+                  <h3 id="line-heading-42">Line 42</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Applies Poppins font to headings (24pt and larger)</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Adds a 24pt heading threshold while line 34 uses semantic heading roles; check intended handling of smaller headings before changing either rule.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-43" class="finding">
+              <article aria-labelledby="line-heading-43">
+                <header class="finding-header">
+                  <h3 id="line-heading-43">Line 43</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Applies Lora font to body text</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Repeats the same Lora body-text rule in the application section without a conflict.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-44" class="finding">
+              <article aria-labelledby="line-heading-44">
+                <header class="finding-header">
+                  <h3 id="line-heading-44">Line 44</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Automatically falls back to Arial/Georgia if custom fonts unavailable</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Names fallback fonts, but automatic font detection/substitution depends on the artifact tool and environment; no implementation is exercised here.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-45" class="finding">
+              <article aria-labelledby="line-heading-45">
+                <header class="finding-header">
+                  <h3 id="line-heading-45">Line 45</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Preserves readability across all systems</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Readability across all systems is a rendering outcome; verify representative outputs rather than infer that guarantee from the text.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E004">E004</a>,                       <a href="#source-E009">E009</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-46" class="finding">
+              <article aria-labelledby="line-heading-46">
+                <header class="finding-header">
+                  <h3 id="line-heading-46">Line 46</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates font-application details from text styling.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-47" class="finding">
+              <article aria-labelledby="line-heading-47">
+                <header class="finding-header">
+                  <h3 id="line-heading-47">Line 47</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Text Styling</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the text-styling rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-48" class="finding">
+              <article aria-labelledby="line-heading-48">
+                <header class="finding-header">
+                  <h3 id="line-heading-48">Line 48</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the text-styling heading from its rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-49" class="finding">
+              <article aria-labelledby="line-heading-49">
+                <header class="finding-header">
+                  <h3 id="line-heading-49">Line 49</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Headings (24pt+): Poppins font</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Repeats the 24pt heading cutoff; test the same smaller-heading case noted at line 42 rather than silently changing the cutoff.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Consistency and priority                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-50" class="finding">
+              <article aria-labelledby="line-heading-50">
+                <header class="finding-header">
+                  <h3 id="line-heading-50">Line 50</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Body text: Lora font</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Keeps the body-font instruction consistent with lines 35 and 43.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-51" class="finding">
+              <article aria-labelledby="line-heading-51">
+                <header class="finding-header">
+                  <h3 id="line-heading-51">Line 51</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Smart color selection based on background</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Calls for background-aware text colors; main-color roles in lines 21-22 supply useful context.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-52" class="finding">
+              <article aria-labelledby="line-heading-52">
+                <header class="finding-header">
+                  <h3 id="line-heading-52">Line 52</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Preserves text hierarchy and formatting</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Preserves existing text hierarchy and formatting while styling it.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-53" class="finding">
+              <article aria-labelledby="line-heading-53">
+                <header class="finding-header">
+                  <h3 id="line-heading-53">Line 53</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates text styling from shape/accent styling.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-54" class="finding">
+              <article aria-labelledby="line-heading-54">
+                <header class="finding-header">
+                  <h3 id="line-heading-54">Line 54</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Shape and Accent Colors</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels shape and accent rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-55" class="finding">
+              <article aria-labelledby="line-heading-55">
+                <header class="finding-header">
+                  <h3 id="line-heading-55">Line 55</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the shape/accent heading from its rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-56" class="finding">
+              <article aria-labelledby="line-heading-56">
+                <header class="finding-header">
+                  <h3 id="line-heading-56">Line 56</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Non-text shapes use accent colors</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Identifies non-text shapes as a target for the defined accent palette.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-57" class="finding">
+              <article aria-labelledby="line-heading-57">
+                <header class="finding-header">
+                  <h3 id="line-heading-57">Line 57</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Cycles through orange, blue, and green accents</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Specifies the accent sequence using colors already defined above.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-58" class="finding">
+              <article aria-labelledby="line-heading-58">
+                <header class="finding-header">
+                  <h3 id="line-heading-58">Line 58</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Maintains visual interest while staying on-brand</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> States the aesthetic aim of the accent rules; no stronger measurable guarantee is inferred.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Intent and specificity                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E001">E001</a>,                       <a href="#source-E009">E009</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-59" class="finding">
+              <article aria-labelledby="line-heading-59">
+                <header class="finding-header">
+                  <h3 id="line-heading-59">Line 59</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates styling rules from environment and implementation details.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-60" class="finding">
+              <article aria-labelledby="line-heading-60">
+                <header class="finding-header">
+                  <h3 id="line-heading-60">Line 60</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>## Technical Details</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels the technical-detail section.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-61" class="finding">
+              <article aria-labelledby="line-heading-61">
+                <header class="finding-header">
+                  <h3 id="line-heading-61">Line 61</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the technical heading from font-management details.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-62" class="finding">
+              <article aria-labelledby="line-heading-62">
+                <header class="finding-header">
+                  <h3 id="line-heading-62">Line 62</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Font Management</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels environment-dependent font-management guidance.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-63" class="finding">
+              <article aria-labelledby="line-heading-63">
+                <header class="finding-header">
+                  <h3 id="line-heading-63">Line 63</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the font-management heading from its rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-64" class="finding">
+              <article aria-labelledby="line-heading-64">
+                <header class="finding-header">
+                  <h3 id="line-heading-64">Line 64</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Uses system-installed Poppins and Lora fonts when available</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Makes preferred-font usage conditional on system availability.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-65" class="finding">
+              <article aria-labelledby="line-heading-65">
+                <header class="finding-header">
+                  <h3 id="line-heading-65">Line 65</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Provides automatic fallback to Arial (headings) and Georgia (body)</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Maps each fallback to its text role clearly, but repeats an automatic behavior claim that needs tool-specific verification.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-66" class="finding">
+              <article aria-labelledby="line-heading-66">
+                <header class="finding-header">
+                  <h3 id="line-heading-66">Line 66</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- No font installation required - works with existing system fonts</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Existing-font operation is compatible with named fallbacks, but their availability and rendering are not demonstrated in this single-file review.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>,                       <a href="#source-E004">E004</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-67" class="finding">
+              <article aria-labelledby="line-heading-67">
+                <header class="finding-header">
+                  <h3 id="line-heading-67">Line 67</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- For best results, pre-install Poppins and Lora fonts in your environment</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Treats preferred-font installation as a best-results option, consistent with the fallback policy.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Examples and edge cases                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-68" class="finding">
+              <article aria-labelledby="line-heading-68">
+                <header class="finding-header">
+                  <h3 id="line-heading-68">Line 68</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates font management from color implementation.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-69" class="finding">
+              <article aria-labelledby="line-heading-69">
+                <header class="finding-header">
+                  <h3 id="line-heading-69">Line 69</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>### Color Application</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Labels color-application details.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-70" class="finding">
+              <article aria-labelledby="line-heading-70">
+                <header class="finding-header">
+                  <h3 id="line-heading-70">Line 70</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre></pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Separates the color-application heading from its rules.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E003">E003</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-71" class="finding">
+              <article aria-labelledby="line-heading-71">
+                <header class="finding-header">
+                  <h3 id="line-heading-71">Line 71</h3>
+                  <span class="verdict">Keep</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Uses RGB color values for precise brand matching</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Calls for explicit RGB values, consistent with the exact hex palette.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>                  </p>
+
+              </article>
+            </li>
+            <li id="line-72" class="finding">
+              <article aria-labelledby="line-heading-72">
+                <header class="finding-header">
+                  <h3 id="line-heading-72">Line 72</h3>
+                  <span class="verdict">Change</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Applied via python-pptx&#39;s RGBColor class</pre>
+                </div>
+
+                  <div class="line-copy replacement-copy">
+                    <h4>Proposed replacement</h4>
+                    <pre>- For PowerPoint artifacts created with python-pptx, apply colors via its RGBColor class</pre>
+                  </div>
+
+                <p class="finding-reason"><strong>Reason:</strong> The skill covers any artifact at line 3, but this unqualified implementation rule names a PowerPoint library; scope it to the artifact type it addresses.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Context boundaries                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E002">E002</a>,                       <a href="#source-E003">E003</a>                  </p>
+
+                  <fieldset class="decision-group" data-suggestion-id="line-72">
+                    <legend>Decision for the proposed change to line 72</legend>
+                    <div class="decision-options">
+                      <label><input type="radio" name="decision-72" value="undecided" checked> Undecided</label>
+                      <label><input type="radio" name="decision-72" value="apply"> Apply</label>
+                      <label><input type="radio" name="decision-72" value="reject"> Reject</label>
+                    </div>
+                  </fieldset>
+              </article>
+            </li>
+            <li id="line-73" class="finding">
+              <article aria-labelledby="line-heading-73">
+                <header class="finding-header">
+                  <h3 id="line-heading-73">Line 73</h3>
+                  <span class="verdict">Needs Test</span>
+                </header>
+
+                <div class="line-copy">
+                  <h4>Original</h4>
+                  <pre>- Maintains color fidelity across different systems</pre>
+                </div>
+
+
+                <p class="finding-reason"><strong>Reason:</strong> Cross-system color fidelity is an output/rendering claim; this static review has no rendered artifacts to substantiate it.</p>
+
+                  <p class="finding-dimensions"><strong>Dimensions:</strong>
+                      Output contract                  </p>
+
+                  <p class="finding-evidence"><strong>Evidence:</strong>
+                      <a href="#source-E004">E004</a>,                       <a href="#source-E009">E009</a>                  </p>
+
+              </article>
+            </li>
+        </ol>
+    </section>
+
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Source evidence</h2>
+
+        <ul class="source-list">
+            <li id="source-E001">
+              <strong>E001</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">prompt engineering overview</a>                </span>
+            </li>
+            <li id="source-E002">
+              <strong>E002</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener noreferrer">prompting best practices</a>                </span>
+            </li>
+            <li id="source-E006">
+              <strong>E006</strong>
+                <span class="source-links">
+                    <a href="https://arxiv.org/html/2511.14342v2" target="_blank" rel="noopener noreferrer">preprint</a>                </span>
+            </li>
+            <li id="source-E003">
+              <strong>E003</strong>
+                <span class="source-links">
+                    <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">effective context engineering</a>                </span>
+            </li>
+            <li id="source-E004">
+              <strong>E004</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">success criteria and evaluations</a>                </span>
+            </li>
+            <li id="source-E007">
+              <strong>E007</strong>
+                <span class="source-links">
+                    <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" target="_blank" rel="noopener noreferrer">mitigate prompt injections</a>                </span>
+            </li>
+            <li id="source-E009">
+              <strong>E009</strong>
+                <span class="source-links">
+                    <a href="https://platform.openai.com/docs/api-reference/chat/create#chat-create-logprobs" target="_blank" rel="noopener noreferrer">Chat Completions API logprobs</a>                </span>
+            </li>
+        </ul>
+    </section>
+
+    <section id="rewrite" aria-labelledby="rewrite-heading">
+      <h2 id="rewrite-heading">Candidate rewrite</h2>
+      <details>
+        <summary>Show rewritten prompt</summary>
+        <pre class="rewrite-text">---
+name: brand-guidelines
+description: Applies Anthropic&#39;s official brand colors and typography to any sort of artifact that may benefit from having Anthropic&#39;s look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.
+license: Complete terms in LICENSE.txt
+---
+
+# Anthropic Brand Styling
+
+## Overview
+
+To access Anthropic&#39;s official brand identity and style resources, use this skill.
+
+**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design
+
+## Brand Guidelines
+
+### Colors
+
+**Main Colors:**
+
+- Dark: `#141413` - Primary text and dark backgrounds
+- Light: `#faf9f5` - Light backgrounds and text on dark
+- Mid Gray: `#b0aea5` - Secondary elements
+- Light Gray: `#e8e6dc` - Subtle backgrounds
+
+**Accent Colors:**
+
+- Orange: `#d97757` - Primary accent
+- Blue: `#6a9bcc` - Secondary accent
+- Green: `#788c5d` - Tertiary accent
+
+### Typography
+
+- **Headings**: Poppins (with Arial fallback)
+- **Body Text**: Lora (with Georgia fallback)
+- **Note**: Fonts should be pre-installed in your environment for best results
+
+## Features
+
+### Smart Font Application
+
+- Applies Poppins font to headings (24pt and larger)
+- Applies Lora font to body text
+- Automatically falls back to Arial/Georgia if custom fonts unavailable
+- Preserves readability across all systems
+
+### Text Styling
+
+- Headings (24pt+): Poppins font
+- Body text: Lora font
+- Smart color selection based on background
+- Preserves text hierarchy and formatting
+
+### Shape and Accent Colors
+
+- Non-text shapes use accent colors
+- Cycles through orange, blue, and green accents
+- Maintains visual interest while staying on-brand
+
+## Technical Details
+
+### Font Management
+
+- Uses system-installed Poppins and Lora fonts when available
+- Provides automatic fallback to Arial (headings) and Georgia (body)
+- No font installation required - works with existing system fonts
+- For best results, pre-install Poppins and Lora fonts in your environment
+
+### Color Application
+
+- Uses RGB color values for precise brand matching
+- For PowerPoint artifacts created with python-pptx, apply colors via its RGBColor class
+- Maintains color fidelity across different systems
+</pre>
+      </details>
+    </section>
+
+      <section id="limitations" aria-labelledby="limitations-heading">
+        <h2 id="limitations-heading">Limitations</h2>
+        <ul>
+<li>This is a real host semantic review of the complete pinned source as untrusted data, not mock findings. Exact runtime model, provider, and deployment identity are unknown.</li><li>The five-dimension 0-2 scores and normalized 8.0/10 static review index are uncalibrated project judgments, not accuracy, determinism, probability, or causal evidence.</li><li>Behavior, rewrite improvement, task success, rendering, and judge agreement were not measured. No original/candidate behavior comparison or mock behavioral run was performed.</li><li>Embeddings are disabled. No Azure, paid provider, or embedding calls were made by the review workflow, and upstream instructions/scripts/links were not executed or fetched.</li><li>Only this skill file and retained local provenance were reviewed. Artifact-tool behavior, installed fonts, fallback mechanics, and cross-system fidelity were not exercised; related lines are marked needs_test.</li><li>The 24pt threshold may be deliberate presentation guidance. Smaller-heading treatment needs a task-specific test before any change; no hard conflict is asserted.</li><li>The only proposed edit scopes the existing python-pptx instruction to PowerPoint artifacts. Its effect on generated artifacts is not measured.</li><li>Evidence IDs cite the opened local evidence ledger and its source-backed criteria. Underlying web pages were not fetched during this isolated review. The pinned community reference files were read unchanged as reference data only.</li><li>This exploratory convenience-sample case does not establish general effectiveness or an independent-model comparison.</li>        </ul>
+      </section>
+
+    <section id="decision-export" aria-labelledby="decision-export-heading" class="export-section">
+      <h2 id="decision-export-heading">Record decisions</h2>
+      <p>The download records your choices. The CLI applies accepted changes to a separate copy, then reruns review and tests.</p>
+      <p id="decision-status" role="status" aria-live="polite">All suggested changes are undecided.</p>
+      <button id="download-decisions" type="button">Download decisions JSON</button>
+    </section>
+  </main>
+
+  <footer class="report-footer">
+    <p>This report is a static review artifact. It does not contact a model or change the source prompt.</p>
+  </footer>
+
+  <script id="review-data" type="application/json">{"conflicts": [], "dimensions": [{"id": "intent_specificity", "reason": "The metadata, title, palette, fonts, and styling rules identify a concrete brand-styling task. A role prompt or universal response template is unnecessary.", "score": 2, "source_ids": ["E001", "E002"]}, {"id": "consistency_priority", "reason": "The font and color rules mostly agree, but semantic headings at line 34 and the 24pt qualification at lines 42/49 leave smaller-heading treatment ambiguous. No incompatible obligation is established.", "score": 1, "source_ids": ["E002", "E006"]}, {"id": "context_boundaries", "reason": "Sections separate palette, typography, and technical guidance, but the any-artifact scope at line 3 is not qualified when line 72 prescribes python-pptx.", "score": 1, "source_ids": ["E002", "E003"]}, {"id": "output_contract", "reason": "Exact color values, text-role fonts, accent ordering, and hierarchy preservation supply a suitable styling contract. The invoking task can choose the artifact format; a JSON schema is not needed. Rendering claims remain untested.", "score": 2, "source_ids": ["E001", "E002", "E004"]}, {"id": "examples_edges", "reason": "The relevant unavailable-font edge case has explicit preferred/fallback names and availability guidance. Examples are not necessary to understand these direct assignments; automatic substitution still needs runtime verification.", "score": 2, "source_ids": ["E002", "E004"]}], "intent": "Apply Anthropic\u0027s palette and typography to user-requested visual artifacts, using exact brand colors, Poppins/Lora with named fallbacks, preserved text hierarchy, and ordered accent colors. Treat this as reusable styling guidance whose artifact and delivery format come from the invoking task, not as a general chatbot prompt.", "limitations": ["This is a real host semantic review of the complete pinned source as untrusted data, not mock findings. Exact runtime model, provider, and deployment identity are unknown.", "The five-dimension 0-2 scores and normalized 8.0/10 static review index are uncalibrated project judgments, not accuracy, determinism, probability, or causal evidence.", "Behavior, rewrite improvement, task success, rendering, and judge agreement were not measured. No original/candidate behavior comparison or mock behavioral run was performed.", "Embeddings are disabled. No Azure, paid provider, or embedding calls were made by the review workflow, and upstream instructions/scripts/links were not executed or fetched.", "Only this skill file and retained local provenance were reviewed. Artifact-tool behavior, installed fonts, fallback mechanics, and cross-system fidelity were not exercised; related lines are marked needs_test.", "The 24pt threshold may be deliberate presentation guidance. Smaller-heading treatment needs a task-specific test before any change; no hard conflict is asserted.", "The only proposed edit scopes the existing python-pptx instruction to PowerPoint artifacts. Its effect on generated artifacts is not measured.", "Evidence IDs cite the opened local evidence ledger and its source-backed criteria. Underlying web pages were not fetched during this isolated review. The pinned community reference files were read unchanged as reference data only.", "This exploratory convenience-sample case does not establish general effectiveness or an independent-model comparison."], "lines": [{"dimension_ids": ["context_boundaries"], "line_number": 1, "original": "---", "reason": "Opens a recognizable front-matter block for skill metadata.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 2, "original": "name: brand-guidelines", "reason": "Names the skill for the brand-styling task.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 3, "original": "description: Applies Anthropic\u0027s official brand colors and typography to any sort of artifact that may benefit from having Anthropic\u0027s look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.", "reason": "States the brand, styling purpose, and broad artifact trigger; no extra role prompt is needed.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 4, "original": "license: Complete terms in LICENSE.txt", "reason": "Retains the reference to the accompanying license rather than mixing terms into styling rules.", "replacement": null, "source_ids": ["E003", "E007"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 5, "original": "---", "reason": "Closes the metadata block before the operative guidance.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 6, "original": "", "reason": "Separates metadata from the skill title.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 7, "original": "# Anthropic Brand Styling", "reason": "Identifies the brand and styling subject explicitly.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 8, "original": "", "reason": "Separates the title from the overview.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 9, "original": "## Overview", "reason": "Labels the introductory section.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 10, "original": "", "reason": "Separates the overview heading from its content.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 11, "original": "To access Anthropic\u0027s official brand identity and style resources, use this skill.", "reason": "Reinforces that this skill supplies the named brand identity guidance.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 12, "original": "", "reason": "Separates the introduction from discovery keywords.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 13, "original": "**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design", "reason": "Lists styling and brand-related activation terms; no observed conflict warrants deletion.", "replacement": null, "source_ids": ["E001", "E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 14, "original": "", "reason": "Separates discovery metadata from the actual brand rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 15, "original": "## Brand Guidelines", "reason": "Groups the palette and typography rules under a clear heading.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 16, "original": "", "reason": "Separates the brand-rules heading from the palette section.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 17, "original": "### Colors", "reason": "Labels the palette section.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 18, "original": "", "reason": "Separates the palette heading from the main-color group.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 19, "original": "**Main Colors:**", "reason": "Distinguishes the main palette from accent colors.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 20, "original": "", "reason": "Separates the main-color label from its values.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 21, "original": "- Dark: `#141413` - Primary text and dark backgrounds", "reason": "Gives an exact dark color and its text/background roles.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 22, "original": "- Light: `#faf9f5` - Light backgrounds and text on dark", "reason": "Gives an exact light color and a contrasting text-on-dark use.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 23, "original": "- Mid Gray: `#b0aea5` - Secondary elements", "reason": "Gives an exact gray value and secondary-element role.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 24, "original": "- Light Gray: `#e8e6dc` - Subtle backgrounds", "reason": "Gives an exact light-gray value and subtle-background role.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 25, "original": "", "reason": "Separates the main palette from the accent group.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 26, "original": "**Accent Colors:**", "reason": "Labels the accent-color group.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 27, "original": "", "reason": "Separates the accent label from its values.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 28, "original": "- Orange: `#d97757` - Primary accent", "reason": "Specifies the orange hex value and primary-accent priority.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 29, "original": "- Blue: `#6a9bcc` - Secondary accent", "reason": "Specifies the blue hex value and secondary-accent priority.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 30, "original": "- Green: `#788c5d` - Tertiary accent", "reason": "Specifies the green hex value and tertiary-accent priority.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 31, "original": "", "reason": "Separates palette values from typography guidance.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 32, "original": "### Typography", "reason": "Labels the font-selection section.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 33, "original": "", "reason": "Separates the typography heading from font rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 34, "original": "- **Headings**: Poppins (with Arial fallback)", "reason": "Names the heading font and a specific fallback; retain this general role rule.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 35, "original": "- **Body Text**: Lora (with Georgia fallback)", "reason": "Names the body font and a specific fallback.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 36, "original": "- **Note**: Fonts should be pre-installed in your environment for best results", "reason": "Explains the font-availability precondition without requiring installation.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 37, "original": "", "reason": "Separates the font summary from application details.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 38, "original": "## Features", "reason": "Groups the subsequent application guidance.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 39, "original": "", "reason": "Separates the feature group heading from font application.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 40, "original": "### Smart Font Application", "reason": "Labels font application details.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 41, "original": "", "reason": "Separates the font-application heading from its rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority"], "line_number": 42, "original": "- Applies Poppins font to headings (24pt and larger)", "reason": "Adds a 24pt heading threshold while line 34 uses semantic heading roles; check intended handling of smaller headings before changing either rule.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["output_contract"], "line_number": 43, "original": "- Applies Lora font to body text", "reason": "Repeats the same Lora body-text rule in the application section without a conflict.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 44, "original": "- Automatically falls back to Arial/Georgia if custom fonts unavailable", "reason": "Names fallback fonts, but automatic font detection/substitution depends on the artifact tool and environment; no implementation is exercised here.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["output_contract"], "line_number": 45, "original": "- Preserves readability across all systems", "reason": "Readability across all systems is a rendering outcome; verify representative outputs rather than infer that guarantee from the text.", "replacement": null, "source_ids": ["E004", "E009"], "verdict": "needs_test"}, {"dimension_ids": ["context_boundaries"], "line_number": 46, "original": "", "reason": "Separates font-application details from text styling.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 47, "original": "### Text Styling", "reason": "Labels the text-styling rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 48, "original": "", "reason": "Separates the text-styling heading from its rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["consistency_priority"], "line_number": 49, "original": "- Headings (24pt+): Poppins font", "reason": "Repeats the 24pt heading cutoff; test the same smaller-heading case noted at line 42 rather than silently changing the cutoff.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["output_contract"], "line_number": 50, "original": "- Body text: Lora font", "reason": "Keeps the body-font instruction consistent with lines 35 and 43.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 51, "original": "- Smart color selection based on background", "reason": "Calls for background-aware text colors; main-color roles in lines 21-22 supply useful context.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 52, "original": "- Preserves text hierarchy and formatting", "reason": "Preserves existing text hierarchy and formatting while styling it.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 53, "original": "", "reason": "Separates text styling from shape/accent styling.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 54, "original": "### Shape and Accent Colors", "reason": "Labels shape and accent rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 55, "original": "", "reason": "Separates the shape/accent heading from its rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 56, "original": "- Non-text shapes use accent colors", "reason": "Identifies non-text shapes as a target for the defined accent palette.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 57, "original": "- Cycles through orange, blue, and green accents", "reason": "Specifies the accent sequence using colors already defined above.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["intent_specificity"], "line_number": 58, "original": "- Maintains visual interest while staying on-brand", "reason": "States the aesthetic aim of the accent rules; no stronger measurable guarantee is inferred.", "replacement": null, "source_ids": ["E001", "E009"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 59, "original": "", "reason": "Separates styling rules from environment and implementation details.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 60, "original": "## Technical Details", "reason": "Labels the technical-detail section.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 61, "original": "", "reason": "Separates the technical heading from font-management details.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 62, "original": "### Font Management", "reason": "Labels environment-dependent font-management guidance.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 63, "original": "", "reason": "Separates the font-management heading from its rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 64, "original": "- Uses system-installed Poppins and Lora fonts when available", "reason": "Makes preferred-font usage conditional on system availability.", "replacement": null, "source_ids": ["E002", "E003"], "verdict": "keep"}, {"dimension_ids": ["examples_edges"], "line_number": 65, "original": "- Provides automatic fallback to Arial (headings) and Georgia (body)", "reason": "Maps each fallback to its text role clearly, but repeats an automatic behavior claim that needs tool-specific verification.", "replacement": null, "source_ids": ["E002", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["examples_edges"], "line_number": 66, "original": "- No font installation required - works with existing system fonts", "reason": "Existing-font operation is compatible with named fallbacks, but their availability and rendering are not demonstrated in this single-file review.", "replacement": null, "source_ids": ["E003", "E004"], "verdict": "needs_test"}, {"dimension_ids": ["examples_edges"], "line_number": 67, "original": "- For best results, pre-install Poppins and Lora fonts in your environment", "reason": "Treats preferred-font installation as a best-results option, consistent with the fallback policy.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 68, "original": "", "reason": "Separates font management from color implementation.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 69, "original": "### Color Application", "reason": "Labels color-application details.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 70, "original": "", "reason": "Separates the color-application heading from its rules.", "replacement": null, "source_ids": ["E003"], "verdict": "keep"}, {"dimension_ids": ["output_contract"], "line_number": 71, "original": "- Uses RGB color values for precise brand matching", "reason": "Calls for explicit RGB values, consistent with the exact hex palette.", "replacement": null, "source_ids": ["E002"], "verdict": "keep"}, {"dimension_ids": ["context_boundaries"], "line_number": 72, "original": "- Applied via python-pptx\u0027s RGBColor class", "reason": "The skill covers any artifact at line 3, but this unqualified implementation rule names a PowerPoint library; scope it to the artifact type it addresses.", "replacement": "- For PowerPoint artifacts created with python-pptx, apply colors via its RGBColor class", "source_ids": ["E002", "E003"], "verdict": "change"}, {"dimension_ids": ["output_contract"], "line_number": 73, "original": "- Maintains color fidelity across different systems", "reason": "Cross-system color fidelity is an output/rendering claim; this static review has no rendered artifacts to substantiate it.", "replacement": null, "source_ids": ["E004", "E009"], "verdict": "needs_test"}], "prompt_sha256": "1120b3769e2985cefb3d25be981b1f914abeba57ae079b83c20c666c164fa9fe", "review_id": "case-01-host-semantic-2026-11-30", "rewritten_prompt": "---\nname: brand-guidelines\ndescription: Applies Anthropic\u0027s official brand colors and typography to any sort of artifact that may benefit from having Anthropic\u0027s look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.\nlicense: Complete terms in LICENSE.txt\n---\n\n# Anthropic Brand Styling\n\n## Overview\n\nTo access Anthropic\u0027s official brand identity and style resources, use this skill.\n\n**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design\n\n## Brand Guidelines\n\n### Colors\n\n**Main Colors:**\n\n- Dark: `#141413` - Primary text and dark backgrounds\n- Light: `#faf9f5` - Light backgrounds and text on dark\n- Mid Gray: `#b0aea5` - Secondary elements\n- Light Gray: `#e8e6dc` - Subtle backgrounds\n\n**Accent Colors:**\n\n- Orange: `#d97757` - Primary accent\n- Blue: `#6a9bcc` - Secondary accent\n- Green: `#788c5d` - Tertiary accent\n\n### Typography\n\n- **Headings**: Poppins (with Arial fallback)\n- **Body Text**: Lora (with Georgia fallback)\n- **Note**: Fonts should be pre-installed in your environment for best results\n\n## Features\n\n### Smart Font Application\n\n- Applies Poppins font to headings (24pt and larger)\n- Applies Lora font to body text\n- Automatically falls back to Arial/Georgia if custom fonts unavailable\n- Preserves readability across all systems\n\n### Text Styling\n\n- Headings (24pt+): Poppins font\n- Body text: Lora font\n- Smart color selection based on background\n- Preserves text hierarchy and formatting\n\n### Shape and Accent Colors\n\n- Non-text shapes use accent colors\n- Cycles through orange, blue, and green accents\n- Maintains visual interest while staying on-brand\n\n## Technical Details\n\n### Font Management\n\n- Uses system-installed Poppins and Lora fonts when available\n- Provides automatic fallback to Arial (headings) and Georgia (body)\n- No font installation required - works with existing system fonts\n- For best results, pre-install Poppins and Lora fonts in your environment\n\n### Color Application\n\n- Uses RGB color values for precise brand matching\n- For PowerPoint artifacts created with python-pptx, apply colors via its RGBColor class\n- Maintains color fidelity across different systems\n", "schema_version": "1.0", "score": 8.0}</script>
+  <script id="review-binding" type="application/json">{"findings_sha256": "6f8eb97c63afb4caae364bb425c1d2bbe40de74f73b37b80a9fe2ac1f452ee37"}</script>
+  <script>(() => {
+  "use strict";
+
+  const reviewNode = document.getElementById("review-data");
+  const statusNode = document.getElementById("decision-status");
+  const downloadButton = document.getElementById("download-decisions");
+  const review = JSON.parse(reviewNode.textContent);
+  const binding = JSON.parse(document.getElementById("review-binding").textContent);
+  const groups = Array.from(document.querySelectorAll(".decision-group[data-suggestion-id]"));
+
+  function selectedDecisions() {
+    return groups.flatMap((group) => {
+      const choice = group.querySelector('input[type="radio"]:checked')?.value;
+      if (choice !== "apply" && choice !== "reject") return [];
+      return [{ suggestion_id: group.dataset.suggestionId, choice }];
+    });
+  }
+
+  function updateStatus() {
+    const decisions = selectedDecisions();
+    const applied = decisions.filter((decision) => decision.choice === "apply").length;
+    const rejected = decisions.filter((decision) => decision.choice === "reject").length;
+    const undecided = groups.length - decisions.length;
+
+    if (groups.length === 0) {
+      statusNode.textContent = "There are no suggested changes to decide.";
+      return;
+    }
+
+    statusNode.textContent = `${undecided} undecided; ${applied} marked Apply; ${rejected} marked Reject.`;
+  }
+
+  document.querySelectorAll(".decision-group input[type=radio]").forEach((radio) => {
+    radio.addEventListener("change", updateStatus);
+  });
+
+  downloadButton.addEventListener("click", () => {
+    const decisionsFile = {
+      schema_version: "1.0",
+      review_id: review.review_id,
+      prompt_sha256: review.prompt_sha256,
+      findings_sha256: binding.findings_sha256,
+      decisions: selectedDecisions(),
+    };
+    const blob = new Blob([`${JSON.stringify(decisionsFile, null, 2)}\n`], {
+      type: "application/json;charset=utf-8",
+    });
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const safeReviewId = String(review.review_id).replace(/[^a-zA-Z0-9_-]/g, "_");
+    link.href = downloadUrl;
+    link.download = `decisions-${safeReviewId}.json`;
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+  });
+
+  updateStatus();
+})();
+</script>
+</body>
+</html>

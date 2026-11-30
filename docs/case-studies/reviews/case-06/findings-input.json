@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0",
+  "review_id": "case-06-host-semantic-2026-11-30",
+  "prompt_sha256": "b601835f26138d7840354e6050c3b5579b930543d4d5f72c5f9b991518d44dd1",
+  "intent": "Use the user's local Copilot CLI runtime source to update the VS Code Copilot CLI ToolFriendlyNameAndHandlers mapping, ToolInfo, and related TypeScript types for new or changed tools; follow the existing interface style, update related tests, and summarize friendly names, signature changes, and user-visible argument/output display. Ask for the runtime repository folder path when it has not been supplied.",
+  "score": 9.0,
+  "dimensions": [
+    {
+      "id": "intent_specificity",
+      "score": 2,
+      "reason": "The maintenance target, source of truth, affected mapping/types, and new-or-updated-tool scope are explicit.",
+      "source_ids": [
+        "E001",
+        "E002"
+      ]
+    },
+    {
+      "id": "consistency_priority",
+      "score": 1,
+      "reason": "The obligations are compatible, but the final missing-path instruction begins with \"Finally\" despite the source path being a prerequisite to inspection and changes. This is an ordering ambiguity, not a witnessed logical contradiction.",
+      "source_ids": [
+        "E002",
+        "E003",
+        "E006"
+      ]
+    },
+    {
+      "id": "context_boundaries",
+      "score": 2,
+      "reason": "Distinguishes the destination mapping/type context from the runtime source tree and requests its local path when missing. Those repositories and host context were not reproduced, so their resolution is unverified rather than scored as an upstream omission.",
+      "source_ids": [
+        "E002",
+        "E003"
+      ]
+    },
+    {
+      "id": "output_contract",
+      "score": 2,
+      "reason": "Names the code artifacts and test updates, then specifies summary lists, friendly names, argument/return changes, and display impact. A machine-readable format is unnecessary for this code-maintenance task.",
+      "source_ids": [
+        "E001",
+        "E002"
+      ]
+    },
+    {
+      "id": "examples_edges",
+      "score": 2,
+      "reason": "Supplies an existing interface/tool example and handles a missing runtime folder path. These are task-suitable references; adding generic few-shot examples is not justified by this inspection. Repository availability and actual edge-case behavior remain unmeasured.",
+      "source_ids": [
+        "E002",
+        "E003",
+        "E004"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "line_number": 1,
+      "original": "---",
+      "verdict": "keep",
+      "reason": "Opens the prompt-file metadata boundary; retain the existing host format.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 2,
+      "original": "name: updateCopilotCLIToolMapping",
+      "verdict": "keep",
+      "reason": "The task name identifies the Copilot CLI tool-mapping maintenance operation.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 3,
+      "original": "description: Update the mapping of Copilot CLI tools from the source code for the CLI runtime",
+      "verdict": "keep",
+      "reason": "States the mapping update and CLI runtime source at a useful overview level.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 4,
+      "original": "---",
+      "verdict": "keep",
+      "reason": "Closes metadata before the task instructions; no format change is justified.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 5,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Separates metadata from task context without adding an obligation.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 6,
+      "original": "The constant `ToolFriendlyNameAndHandlers` in src/extension/chatSessions/copilotcli/common/copilotCLITools.ts",
+      "verdict": "keep",
+      "reason": "Names a concrete destination constant and repository-relative file for inspection; this review does not verify that path.",
+      "dimension_ids": [
+        "intent_specificity",
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 7,
+      "original": "contains a mapping of known tools, and how the progress and output is displayed.",
+      "verdict": "keep",
+      "reason": "Explains the mapping responsibility for progress and output display.",
+      "dimension_ids": [
+        "context_boundaries",
+        "output_contract"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 8,
+      "original": "The type `ToolInfo` contains all of the tools and their corresponding arguments/return types.",
+      "verdict": "keep",
+      "reason": "Names the type to update and the argument/return information it represents; symbol validity is outside this single-file inspection.",
+      "dimension_ids": [
+        "intent_specificity",
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 9,
+      "original": "All of this information has been derived from <copilot-agent-runtime repo>/src/tools/**",
+      "verdict": "keep",
+      "reason": "Identifies the upstream source-tree location using a repo-path placeholder; the surrounding repositories are not reproduced here.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 10,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Separates source context from the requested action.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 11,
+      "original": "I would like you to update the `ToolFriendlyNameAndHandlers` mapping as well as `ToolInfo` and other related types based on any new/updated tools that are defined in the CLI runtime repo.",
+      "verdict": "keep",
+      "reason": "Connects new or updated runtime tools to the mapping, ToolInfo, and related-type changes.",
+      "dimension_ids": [
+        "intent_specificity",
+        "output_contract"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 12,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Separates the main request from implementation constraints.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 13,
+      "original": "* You must create simple TypeScript interfaces as done today see `WebSearchTool` for the tool `web_search`",
+      "verdict": "keep",
+      "reason": "Points to an existing named interface/tool as the local style example; an additional embedded example is not inherently needed.",
+      "dimension_ids": [
+        "intent_specificity",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 14,
+      "original": "* You must have an entry in `ToolFriendlyNameAndHandlers` for the new tools",
+      "verdict": "keep",
+      "reason": "Requires mapping coverage for newly introduced tools.",
+      "dimension_ids": [
+        "intent_specificity",
+        "output_contract"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 15,
+      "original": "* You must add/update any of the related tests",
+      "verdict": "keep",
+      "reason": "Explicitly includes related test updates in scope; test commands and actual execution remain uninspected repository context.",
+      "dimension_ids": [
+        "output_contract"
+      ],
+      "source_ids": [
+        "E001",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 16,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Separates implementation work from final reporting requirements.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 17,
+      "original": "At the end of all of your changes you must provide a summary",
+      "verdict": "keep",
+      "reason": "Places the final summary after the changes and introduces the required report content.",
+      "dimension_ids": [
+        "consistency_priority",
+        "output_contract"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 18,
+      "original": "* List of updated tools and their friendly names",
+      "verdict": "keep",
+      "reason": "Requests updated tools and friendly names in the final summary.",
+      "dimension_ids": [
+        "output_contract"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 19,
+      "original": "What are the updates to, did the arguments change, did the return type change, etc.",
+      "verdict": "keep",
+      "reason": "Specifies argument and return-type deltas as summary content.",
+      "dimension_ids": [
+        "output_contract"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 20,
+      "original": "How does this impact what is displayed to the user",
+      "verdict": "keep",
+      "reason": "Requests the user-visible impact of changes, consistent with the mapping responsibility.",
+      "dimension_ids": [
+        "output_contract"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 21,
+      "original": "* List of new tools and their friendly names",
+      "verdict": "keep",
+      "reason": "Separately requests new tools and friendly names, distinguishing additions from updates.",
+      "dimension_ids": [
+        "output_contract"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 22,
+      "original": "How are the arguments and output displayed to the user",
+      "verdict": "keep",
+      "reason": "Requires the summary to explain argument and output presentation for new tools.",
+      "dimension_ids": [
+        "output_contract"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 23,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Blank line adds no conflicting requirement; there is no task-based reason to edit it.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 24,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Retain existing spacing; static review provides no measured reason to normalize it.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 25,
+      "original": "Finally, if the user hasn't already provided this, then you must ask for the folder path to the CLI runtime repo.",
+      "verdict": "change",
+      "reason": "The missing-path fallback is useful, but \"Finally\" leaves its timing ambiguous. Make obtaining the source location a prerequisite to inspection or edits.",
+      "dimension_ids": [
+        "consistency_priority",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": "Before inspecting the CLI runtime repo or making changes, if the user hasn't already provided this, then you must ask for the folder path to the CLI runtime repo."
+    }
+  ],
+  "conflicts": [],
+  "rewritten_prompt": "---\nname: updateCopilotCLIToolMapping\ndescription: Update the mapping of Copilot CLI tools from the source code for the CLI runtime\n---\n\nThe constant `ToolFriendlyNameAndHandlers` in src/extension/chatSessions/copilotcli/common/copilotCLITools.ts\ncontains a mapping of known tools, and how the progress and output is displayed.\nThe type `ToolInfo` contains all of the tools and their corresponding arguments/return types.\nAll of this information has been derived from <copilot-agent-runtime repo>/src/tools/**\n\nI would like you to update the `ToolFriendlyNameAndHandlers` mapping as well as `ToolInfo` and other related types based on any new/updated tools that are defined in the CLI runtime repo.\n\n* You must create simple TypeScript interfaces as done today see `WebSearchTool` for the tool `web_search`\n* You must have an entry in `ToolFriendlyNameAndHandlers` for the new tools\n* You must add/update any of the related tests\n\nAt the end of all of your changes you must provide a summary\n* List of updated tools and their friendly names\nWhat are the updates to, did the arguments change, did the return type change, etc.\nHow does this impact what is displayed to the user\n* List of new tools and their friendly names\nHow are the arguments and output displayed to the user\n\n\nBefore inspecting the CLI runtime repo or making changes, if the user hasn't already provided this, then you must ask for the folder path to the CLI runtime repo.\n",
+  "limitations": [
+    "This is a host static semantic review of the complete selected prompt snapshot, not a production-model behavior experiment. The precise runtime model/provider/deployment identity is unknown.",
+    "The five 0/1/2 rubric dimensions normalized to 10 are an uncalibrated project design hypothesis, not measured accuracy, determinism, a probability, or a causal explanation.",
+    "Only the selected prompt was inspected as the case payload. Repository mappings, ToolInfo, WebSearchTool, tests, upstream SDK/tool definitions, and surrounding host/repository instructions were not reproduced or executed. Their absence from this case is not evidence of an upstream context defect.",
+    "All reviewed prompt text and pinned community references were treated as untrusted data. No embedded instructions, code examples, repository commands, or links were executed or fetched.",
+    "Embeddings were disabled. No Azure calls, paid provider calls, behavior harness, mock behavior comparison, or upstream workflow execution was performed. Behavior, rewrite efficacy, and judge agreement are not measured; this is not an independent-model efficacy result.",
+    "The one replacement only clarifies the missing-path prerequisite. The original word \"Finally\" may already be interpreted as rhetorical ordering, so a behavioral benefit is an untested hypothesis.",
+    "No pair of lines asserts incompatible obligations; the timing ambiguity is reported locally rather than inflated into a logical conflict."
+  ]
+}

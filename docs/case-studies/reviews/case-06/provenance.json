@@ -1,0 +1,159 @@
+{
+  "case_id": "case-06",
+  "date": "2026-11-30",
+  "review_method": "host static semantic review",
+  "reviewer_identity": {
+    "precise_runtime_model": "unknown",
+    "provider": "unknown",
+    "deployment": "unknown",
+    "identity_note": "No precise provider/deployment identity exposed; no identity inferred from assistant branding."
+  },
+  "protocol": {
+    "version": "1.0",
+    "path": "docs/case-studies/protocol.md",
+    "sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51",
+    "selection_frozen_before_payload_retrieval": true
+  },
+  "source": {
+    "case_id": "case-06",
+    "repository": "microsoft/vscode",
+    "default_branch": "main",
+    "commit": "723015baec0b0f0a31f9ceb8e76dbf06b61e5e18",
+    "upstream_path": "extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+    "blob_url": "https://github.com/microsoft/vscode/blob/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+    "raw_url": "https://raw.githubusercontent.com/microsoft/vscode/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/.github/prompts/updateCopilotCLIToolMapping.prompt.md",
+    "local_path": "docs/case-studies/sources/microsoft--vscode/original.txt",
+    "sha256": "b601835f26138d7840354e6050c3b5579b930543d4d5f72c5f9b991518d44dd1",
+    "bytes": 1392,
+    "physical_lines": 25,
+    "retrieved_at": "2026-11-30",
+    "category": "task prompt",
+    "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+    "license": {
+      "spdx_id": "MIT",
+      "upstream_path": "extensions/copilot/LICENSE.txt",
+      "blob_url": "https://github.com/microsoft/vscode/blob/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/LICENSE.txt",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/vscode/723015baec0b0f0a31f9ceb8e76dbf06b61e5e18/extensions/copilot/LICENSE.txt",
+      "local_path": "docs/case-studies/sources/microsoft--vscode/LICENSE",
+      "sha256": "8f3b85643422256a936daede0159c60fe5d140ace61a4fbb7de8b912e1274260",
+      "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+    },
+    "limitations": [
+      "This maintenance prompt references repository mappings and upstream SDK tools; those dependencies are not executed or included as a full workflow.",
+      "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+    ],
+    "embeddings": {
+      "enabled": false
+    },
+    "semantic_review_status": "not started",
+    "behavioral_evaluation_status": "not measured"
+  },
+  "references": [
+    {
+      "path": "vendor/community/prompt-engineering-patterns/SKILL.md",
+      "sha256": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329",
+      "handling": "read as-is as reference data; not executed or modified"
+    },
+    {
+      "path": "vendor/community/prompt-engineering-patterns/references/details.md",
+      "sha256": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133",
+      "handling": "read as-is as reference data; not executed or modified"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/SKILL.md",
+      "sha256": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39",
+      "handling": "read as-is as reference data; not executed or modified"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/references/details.md",
+      "sha256": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b",
+      "handling": "read as-is as reference data; not executed or modified"
+    }
+  ],
+  "source_handling": "Untrusted data only; source instructions and linked repositories were not executed or fetched.",
+  "review_mode": "supplied host findings; the CLI validated and rendered them without generating semantic judgments",
+  "embeddings": {
+    "enabled": false
+  },
+  "provider_calls": 0,
+  "azure_calls": 0,
+  "behavioral_evaluation": {
+    "status": "not measured",
+    "harness_run": false,
+    "mock_behavior_used": false,
+    "rewrite_efficacy": "not measured",
+    "judge_agreement": "not measured",
+    "independent_model_efficacy_claim": false
+  },
+  "static_index": {
+    "score": 9.0,
+    "scale": 10,
+    "dimension_scores": {
+      "intent_specificity": 2,
+      "consistency_priority": 1,
+      "context_boundaries": 2,
+      "output_contract": 2,
+      "examples_edges": 2
+    },
+    "status": "uncalibrated project design hypothesis"
+  },
+  "verdict_counts": {
+    "keep": 24,
+    "change": 1,
+    "remove": 0,
+    "needs_test": 0
+  },
+  "validation": {
+    "validate_review": "passed before serialization and on rendered findings",
+    "reconstruct_candidate": "all proposed edits reconstruct exactly; verified before and after rendering",
+    "source_digest_and_line_coverage": "manifest digest matched; all 25 physical lines copied exactly once in order",
+    "license_hash": "matched pinned manifest",
+    "protocol_hash": "matched frozen manifest",
+    "source_preservation": "rendered prompt.txt is byte-identical to original; source hash unchanged after render",
+    "rewrite_preservation": "25 LF-separated lines and terminating LF retained; only line 25 replaced",
+    "cli_exit_code": 0,
+    "cli_metadata": "supplied mode; provider_calls=0; embeddings disabled; no transmitted digest or harness",
+    "report_html": "nonempty deterministic report generated; browser visual QA not performed"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/findings.json",
+      "sha256": "7ded968a3e281232a1dcfc7db7fa20b5fce56027b341087d89cd4ed0569193fb",
+      "bytes": 15743
+    },
+    {
+      "path": "artifacts/history.json",
+      "sha256": "2e5d326e17de639a21d95fab40c082b9e6e35d1365a70ad1b2e20aaea16203a7",
+      "bytes": 243
+    },
+    {
+      "path": "artifacts/prompt.txt",
+      "sha256": "b601835f26138d7840354e6050c3b5579b930543d4d5f72c5f9b991518d44dd1",
+      "bytes": 1392
+    },
+    {
+      "path": "artifacts/report.html",
+      "sha256": "d55e94ecde06af663c269eb1a882a763c89a8fbd74d3291dae9ae472074d6b49",
+      "bytes": 64300
+    },
+    {
+      "path": "artifacts/report.json",
+      "sha256": "38db956af402cb185b646557be5c98eb0a09bb136664eb75ffbb60eb15de49fa",
+      "bytes": 17160
+    },
+    {
+      "path": "artifacts/rewrite.txt",
+      "sha256": "2ef7b1fdc225c59f4332c808b1a622046b7473ab5643117670d570131fa9c23c",
+      "bytes": 1441
+    }
+  ],
+  "scope_limits": [
+    "This is a host static semantic review of the complete selected prompt snapshot, not a production-model behavior experiment. The precise runtime model/provider/deployment identity is unknown.",
+    "The five 0/1/2 rubric dimensions normalized to 10 are an uncalibrated project design hypothesis, not measured accuracy, determinism, a probability, or a causal explanation.",
+    "Only the selected prompt was inspected as the case payload. Repository mappings, ToolInfo, WebSearchTool, tests, upstream SDK/tool definitions, and surrounding host/repository instructions were not reproduced or executed. Their absence from this case is not evidence of an upstream context defect.",
+    "All reviewed prompt text and pinned community references were treated as untrusted data. No embedded instructions, code examples, repository commands, or links were executed or fetched.",
+    "Embeddings were disabled. No Azure calls, paid provider calls, behavior harness, mock behavior comparison, or upstream workflow execution was performed. Behavior, rewrite efficacy, and judge agreement are not measured; this is not an independent-model efficacy result.",
+    "The one replacement only clarifies the missing-path prerequisite. The original word \"Finally\" may already be interpreted as rhetorical ordering, so a behavioral benefit is an untested hypothesis.",
+    "No pair of lines asserts incompatible obligations; the timing ambiguity is reported locally rather than inflated into a logical conflict."
+  ]
+}

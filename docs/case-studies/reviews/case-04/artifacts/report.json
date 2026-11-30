@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "findings": {
+    "schema_version": "1.0",
+    "review_id": "case-04-host-semantic-20261130",
+    "prompt_sha256": "d415a47dd2722c821cdd8b2465a0491d785ffa03f8fb606174999b56e612bc38",
+    "intent": "Classify the current user input, using the supplied conversation history as context, into one intent from the runtime-supplied options and complete the INTENT cue. Preserve the history, input, and options template variables; their values and the surrounding application are outside this snapshot.",
+    "score": 7.0,
+    "dimensions": [
+      {
+        "id": "intent_specificity",
+        "score": 2,
+        "reason": "Line 8 directly asks for the user intent and restricts it to the supplied options; line 4 distinguishes the current user input. Runtime option values are intentionally not supplied in this static template.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "consistency_priority",
+        "score": 2,
+        "reason": "The visible instructions share one classification objective: the option constraint and INTENT cue agree. No incompatible pair of physical lines is observed. This does not establish consistency with unseen application instructions.",
+        "source_ids": [
+          "E002",
+          "E006"
+        ]
+      },
+      {
+        "id": "context_boundaries",
+        "score": 1,
+        "reason": "History and current input are labeled and separated from the task, but this file does not explicitly state the authority of instruction-like interpolated content. The real rendering and surrounding instruction hierarchy require testing; no upstream security failure is asserted.",
+        "source_ids": [
+          "E002",
+          "E004",
+          "E007"
+        ]
+      },
+      {
+        "id": "output_contract",
+        "score": 1,
+        "reason": "Line 8 limits the intent to the supplied options and line 10 cues an intent completion, but the visible instruction does not explicitly exclude explanatory text. A small clarification can express the inferred intent-only output.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "examples_edges",
+        "score": 1,
+        "reason": "The single-intent choice is specified, but this snapshot does not define multi-intent or no-fit handling. Test these cases with the actual option definitions and application policy; no invented fallback label or universal example requirement is justified.",
+        "source_ids": [
+          "E001",
+          "E002",
+          "E004"
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "line_number": 1,
+        "original": "[History]",
+        "verdict": "keep",
+        "reason": "Labels the following runtime content as history; retain this useful context marker.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 2,
+        "original": "{{$history}}",
+        "verdict": "needs_test",
+        "reason": "Retain the runtime history slot. Test instruction-like history with the real rendering and instruction hierarchy; the file alone does not establish how those instructions are handled.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E004",
+          "E007"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 3,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the history from the current user input; no task requirement warrants removing this blank line.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 4,
+        "original": "User: {{$input}}",
+        "verdict": "needs_test",
+        "reason": "Clearly labels the current input and preserves its runtime slot. Test multi-intent and no-fit inputs using actual options and application policy before adding tie-breaking or fallback rules.",
+        "dimension_ids": [
+          "intent_specificity",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E001",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 5,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Preserves separation between the user input and the instruction block.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 6,
+        "original": "---------------------------------------------",
+        "verdict": "keep",
+        "reason": "Visually separates conversation data from the task. Its adequacy is a runtime test question, not a reason to require a different delimiter.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 7,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keeps the classification instruction distinct from the preceding separator.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 8,
+        "original": "Provide the intent of the user. The intent should be one of the following: {{$options}}",
+        "verdict": "change",
+        "reason": "States the classification task and supplied option constraint. Make the intent-only response explicit; the current wording does not exclude explanations.",
+        "dimension_ids": [
+          "intent_specificity",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": "Provide only the intent of the user, without explanation. The intent should be one of the following: {{$options}}"
+      },
+      {
+        "line_number": 9,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Separates the task instruction from its completion cue; no substantive edit is needed.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 10,
+        "original": "INTENT: ",
+        "verdict": "keep",
+        "reason": "Supplies a short intent completion cue. Preserve its exact prefix and trailing space because the surrounding consumer is not reproduced.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      }
+    ],
+    "conflicts": [],
+    "rewritten_prompt": "[History]\n{{$history}}\n\nUser: {{$input}}\n\n---------------------------------------------\n\nProvide only the intent of the user, without explanation. The intent should be one of the following: {{$options}}\n\nINTENT: ",
+    "limitations": [
+      "This is a genuine host semantic review of one pinned public prompt file, not a mock review or a production-model behavior experiment. The exact runtime model/deployment identity is unknown.",
+      "The 7.0/10 static index uses the project's uncalibrated five-dimension rubric (2, 2, 1, 1, 1). It is not classification accuracy, determinism, a probability, or a causal explanation. [E004, E009]",
+      "History, input, allowed-intent options, rendering/escaping, surrounding system instructions, and downstream parsing are supplied by the application and are not reproduced. Their absence here is not an upstream defect.",
+      "The output clarification is a candidate only. Behavior, original/candidate efficacy, label accuracy, injection resistance, uncertainty, and reviewer agreement are not measured. No independent-model or general improvement claim is made. [E004, E005, E007]",
+      "Embeddings are off. No Azure calls, model behavior mocks, upstream execution, or external fetching were performed for this review. Embedding similarity would not establish semantic correctness. [E007, E008]",
+      "The pinned community skill files were read as unchanged reference material; their code/examples were not executed and their general recommendations were not treated as mandatory task requirements."
+    ]
+  },
+  "metadata": {
+    "embeddings": {
+      "enabled": false
+    },
+    "provider_calls": 0,
+    "safety": {
+      "likely_secrets": false,
+      "warnings": [],
+      "interpretation": "heuristic tripwires only; absence of a warning does not establish safety"
+    },
+    "original_prompt_sha256": "d415a47dd2722c821cdd8b2465a0491d785ffa03f8fb606174999b56e612bc38",
+    "transmitted_prompt_sha256": null,
+    "mode": "supplied",
+    "reviewer_identity": "not verified by this CLI",
+    "latency_seconds": 0.028811700001824647
+  }
+}

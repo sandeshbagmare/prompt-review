@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "case-01",
+    "repository": "anthropics/skills",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "scope": "NOTICE, NOTICE.txt, NOTICE.md in source ancestors; complete pinned tree",
+    "notices": [],
+    "passed": true
+  },
+  {
+    "case_id": "case-02",
+    "repository": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "scope": "NOTICE, NOTICE.txt, NOTICE.md in source ancestors; complete pinned tree",
+    "notices": [],
+    "passed": true
+  },
+  {
+    "case_id": "case-05",
+    "repository": "vercel/ai",
+    "commit": "0ebc3a9c35d6c5855c9fe271a59263a23997ff47",
+    "scope": "NOTICE, NOTICE.txt, NOTICE.md in source ancestors; complete pinned tree",
+    "notices": [],
+    "passed": true
+  }
+]

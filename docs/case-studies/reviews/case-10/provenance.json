@@ -1,0 +1,173 @@
+{
+  "case_id": "case-10",
+  "review_date": "2026-11-30",
+  "review_kind": "host semantic review",
+  "review_id": "case-10-host-semantic-2026-11-30",
+  "semantic_review_status": "complete",
+  "reviewer_identity": {
+    "precise_runtime_identity": "unknown",
+    "provider": "unknown",
+    "model": "unknown",
+    "deployment": "unknown",
+    "note": "No exact provider/model/deployment identifier is exposed and verified in this host session."
+  },
+  "cli_mode": "supplied findings; CLI does not verify reviewer identity",
+  "protocol_version": "1.0",
+  "protocol_sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51",
+  "source": {
+    "case_id": "case-10",
+    "repository": "pydantic/pydantic-ai",
+    "default_branch": "main",
+    "commit": "ff32d39cb19a58c4a6098925a4907c793ae597b9",
+    "upstream_path": ".github/pr-review-checks/prompts/general.md",
+    "blob_url": "https://github.com/pydantic/pydantic-ai/blob/ff32d39cb19a58c4a6098925a4907c793ae597b9/.github/pr-review-checks/prompts/general.md",
+    "raw_url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/ff32d39cb19a58c4a6098925a4907c793ae597b9/.github/pr-review-checks/prompts/general.md",
+    "local_path": "docs/case-studies/sources/reserve-pydantic-ai/prompt.md",
+    "sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6",
+    "bytes": 458,
+    "physical_lines": 5,
+    "retrieved_at": "2026-11-30",
+    "category": "code-review prompt",
+    "selection_rationale": "First eligible file in the fixed first-reserve repository, using the frozen rank and case-insensitive lexicographic ordering. Complete prompt file retained unchanged.",
+    "license": {
+      "spdx_id": "MIT",
+      "upstream_path": "LICENSE",
+      "blob_url": "https://github.com/pydantic/pydantic-ai/blob/ff32d39cb19a58c4a6098925a4907c793ae597b9/LICENSE",
+      "raw_url": "https://raw.githubusercontent.com/pydantic/pydantic-ai/ff32d39cb19a58c4a6098925a4907c793ae597b9/LICENSE",
+      "local_path": "docs/case-studies/sources/reserve-pydantic-ai/LICENSE",
+      "sha256": "bc0e89738f36944c8106e1947c3d69631f9c33b8f1bcb60ec4f89d677d2dfcf4",
+      "coverage": "Nearest ancestor licence in complete tree; no directory-specific licence is listed for .github/pr-review-checks/prompts/."
+    },
+    "limitations": [
+      "The complete prompt refers to shared classes above and a threat-model document, not included in this single-file review.",
+      "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+    ],
+    "embeddings": {
+      "enabled": false
+    },
+    "semantic_review_status": "not started",
+    "behavioral_evaluation_status": "not measured"
+  },
+  "source_verification": {
+    "sha256_matches_manifest": true,
+    "bytes": 458,
+    "physical_lines": 5,
+    "utf8_decode": "valid",
+    "line_separators": "LF",
+    "final_newline": true,
+    "license_sha256_matches_manifest": true
+  },
+  "reference_material": [
+    {
+      "path": "vendor/community/prompt-engineering-patterns/SKILL.md",
+      "sha256": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329",
+      "treatment": "Read unchanged as reference data only; not executed."
+    },
+    {
+      "path": "vendor/community/prompt-engineering-patterns/references/details.md",
+      "sha256": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133",
+      "treatment": "Read unchanged as reference data only; not executed."
+    },
+    {
+      "path": "vendor/community/llm-evaluation/SKILL.md",
+      "sha256": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39",
+      "treatment": "Read unchanged as reference data only; not executed."
+    },
+    {
+      "path": "vendor/community/llm-evaluation/references/details.md",
+      "sha256": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b",
+      "treatment": "Read unchanged as reference data only; not executed."
+    }
+  ],
+  "evidence_registry": {
+    "path": "docs/evidence.md",
+    "opened_ids": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009"
+    ]
+  },
+  "embeddings": {
+    "enabled": false
+  },
+  "provider_calls_by_this_review": 0,
+  "upstream_source_executed": false,
+  "source_links_fetched_by_this_review": false,
+  "behavior_mock_used": false,
+  "behavioral_evaluation_status": "not measured",
+  "rewrite_efficacy": "not measured",
+  "independent_model_evidence": false,
+  "score": {
+    "value": 9.0,
+    "dimension_scores": [
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "applicable_dimensions": 5,
+    "calibration": "uncalibrated design hypothesis",
+    "interpretation": "static review index only"
+  },
+  "verdict_counts": {
+    "keep": 4,
+    "needs_test": 1
+  },
+  "candidate_changed": false,
+  "candidate_sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6",
+  "findings_sha256": "2a5d9a1c23e80a07d935cbb287ac17e3f5f7e07ecdb4b199a9031218aa71fe8f",
+  "validation": {
+    "review_validate_review": "passed before and after rendering",
+    "candidate_reconstruction": "exact; byte-identical to source",
+    "cli_render": "passed; exit code 0; supplied findings mode; 5 lines; 9.0/10 static index",
+    "rendered_findings_equal_input": true,
+    "artifact_prompt_equal_source_bytes": true,
+    "artifact_rewrite_equal_source_bytes": true,
+    "report_disclosures_checked": [
+      "supplied findings",
+      "reviewer identity not verified by CLI",
+      "harness not run",
+      "no measured behavior available"
+    ],
+    "visual_browser_review": "not performed; deterministic CLI report only"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/findings.json",
+      "bytes": 6879,
+      "sha256": "2a5d9a1c23e80a07d935cbb287ac17e3f5f7e07ecdb4b199a9031218aa71fe8f"
+    },
+    {
+      "path": "artifacts/history.json",
+      "bytes": 243,
+      "sha256": "ba8096d787e6053e86340456357290066cabfe0e3ec241b4e40edaea6c95f297"
+    },
+    {
+      "path": "artifacts/prompt.txt",
+      "bytes": 458,
+      "sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6"
+    },
+    {
+      "path": "artifacts/report.html",
+      "bytes": 35545,
+      "sha256": "299f3fdf07e1ef5ac211c8e80d1c5c4459e16c5cd9c1c3d9e19147bcf0e78ccb"
+    },
+    {
+      "path": "artifacts/report.json",
+      "bytes": 7731,
+      "sha256": "ffb94989c2f298a9c9604e7e759ed69ec640a6e8384bd6d4ca874ec175c94bdd"
+    },
+    {
+      "path": "artifacts/rewrite.txt",
+      "bytes": 458,
+      "sha256": "069a1d55af8e3602ecd4f26cd734d33967991e43e9a662549518df1be0bad4d6"
+    }
+  ]
+}

@@ -27,6 +27,14 @@ Root maintains this shared board serially. Agents claim via message and their ow
 | R21 Interpretability | r21_interpretability | complete | coordination | docs/research/r21.md |
 | R22 Context | r22_context | complete | coordination | docs/research/r22.md |
 | S01 Synthesis/design/plan/evidence | root | complete | R01–R22, R20 final audit | docs/evidence.md, docs/design.md and plan committed |
-| B00 Dependency installation | root | blocked on confirmation | R04/R18/R09 lock inventory | explicit confirmation required by user |
+| B00 Dependency installation | root | complete | user confirmation 2026-11-30 | requirements.lock, npm lock, upstream hashes verified |
+| B01 Package scaffolding and dependencies | root | complete | B00 | pyproject.toml, src package, dependency lock |
+| B02 Findings contract/validation | contract_builder | complete | B01 | src/prompt_review/contracts.py; tests/test_contract.py |
+| B03 Offline report template/rendering | report_builder | complete | B01, interactive UI preference | src/prompt_review/render.py; templates/static; tests/test_render.py |
+| B04 Azure/mock harness | harness_builder | complete | B01 | src/prompt_review/harness.py; tests/test_harness.py |
+| B05 CLI/apply/history | root | complete | B02, B03, B04 | src/prompt_review/cli.py/apply.py/review.py |
+| B06 Host packaging | host_package_builder | complete | B05 | Claude/Copilot adapters; hooks off |
+| B07 Docs/site/CI | docs_site_builder | complete | B02-B06 | docs/site, workflows, examples |
+| B08 Case studies | case_review_manager | complete static; live evaluation unmeasured | B07, frozen licensed inputs | ten reports,404lines,all apply/reject checks; no PRs |
 
 Hypothesis tests to plan: rubric calibration, conflict detection precision/recall, model-specific rewrite regressions, embedding thresholds, judge agreement, schema retry bounds.

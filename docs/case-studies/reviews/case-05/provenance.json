@@ -1,0 +1,125 @@
+{
+  "case_id": "case-05",
+  "date": "2026-11-30",
+  "review_id": "case-05-host-semantic-2026-11-30",
+  "review_kind": "real host static semantic review",
+  "semantic_review_performed": true,
+  "mock_findings": false,
+  "runtime_model_identity": "unknown",
+  "runtime_provider_identity": "unknown",
+  "runtime_deployment_identity": "unknown",
+  "identity_note": "No precise provider/deployment identity is exposed to this review agent; assistant branding is not used to infer it.",
+  "independent_model_review": false,
+  "source": {
+    "repository": "vercel/ai",
+    "commit": "0ebc3a9c35d6c5855c9fe271a59263a23997ff47",
+    "upstream_path": "apps/docs/AGENTS.md",
+    "local_path": "docs/case-studies/sources/vercel--ai/original.txt",
+    "sha256": "b0dc71b4ca41e92e92e366db2bbe8b13b28473bf7e16b7e2314a25a72ed9d0df",
+    "bytes": 3584,
+    "physical_lines": 57,
+    "source_treated_as_untrusted_data": true,
+    "newline": "LF",
+    "final_newline": true
+  },
+  "license": {
+    "spdx_id": "Apache-2.0",
+    "notice_sha256": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529",
+    "full_license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "protocol": {
+    "version": "1.0",
+    "sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51"
+  },
+  "reference_policy": "All four pinned community files were read AS-IS as reference data only; none of their code, commands, links, or instructions were executed.",
+  "opened_local_references": [
+    "TASKS.md",
+    "PROGRESS.md",
+    "CONTEXT.md",
+    "docs/case-studies/protocol.md",
+    "docs/case-studies/manifest.json",
+    "docs/design.md",
+    "docs/evidence.md",
+    "schemas/findings.schema.json",
+    "src/prompt_review/review.py",
+    "src/prompt_review/contracts.py",
+    "src/prompt_review/cli.py",
+    "vendor/community/prompt-engineering-patterns/SKILL.md",
+    "vendor/community/prompt-engineering-patterns/references/details.md",
+    "vendor/community/llm-evaluation/SKILL.md",
+    "vendor/community/llm-evaluation/references/details.md"
+  ],
+  "pinned_reference_sha256": {
+    "vendor/community/prompt-engineering-patterns/SKILL.md": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329",
+    "vendor/community/prompt-engineering-patterns/references/details.md": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133",
+    "vendor/community/llm-evaluation/SKILL.md": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39",
+    "vendor/community/llm-evaluation/references/details.md": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b"
+  },
+  "evidence_basis": "Opened local E001-E009 ledger entries; underlying source web pages were not fetched in this isolated review.",
+  "embeddings": {
+    "enabled": false
+  },
+  "provider_calls_by_review_workflow": 0,
+  "azure_calls": 0,
+  "paid_provider_calls": 0,
+  "behavioral_evaluation": {
+    "status": "not measured",
+    "mock_behavioral_run": false,
+    "performance_claim": false,
+    "rewrite_improvement_claim": false,
+    "judge_agreement": "not measured"
+  },
+  "static_review": {
+    "score": 10.0,
+    "maximum": 10,
+    "calibrated": false,
+    "interpretation": "Uncalibrated static rubric hypothesis about task-suitable stated instructions; not task accuracy or technical-runtime verification.",
+    "dimensions": {
+      "intent_specificity": 2,
+      "consistency_priority": 2,
+      "context_boundaries": 2,
+      "output_contract": 2,
+      "examples_edges": 2
+    },
+    "verdict_counts": {
+      "keep": 53,
+      "change": 0,
+      "remove": 0,
+      "needs_test": 4
+    },
+    "needs_test_lines": [
+      5,
+      7,
+      35,
+      47
+    ],
+    "conflict_count": 0
+  },
+  "candidate": {
+    "changed": false,
+    "byte_identical_to_original": true,
+    "sha256": "b0dc71b4ca41e92e92e366db2bbe8b13b28473bf7e16b7e2314a25a72ed9d0df"
+  },
+  "context_limit": "The complete source includes the generated Next.js block and authored app guidance. Installed Next.js/Geistdocs docs, surrounding app source, package dependencies, runtime, and historical performance evidence were not reproduced; no upstream omission is inferred from that scope limit.",
+  "validation": {
+    "validate_review": "passed after JSON reload",
+    "reconstruct_candidate": "exact match",
+    "cli_exit_code": 0,
+    "cli_mode": "supplied",
+    "cli_reviewer_identity": "not verified by this CLI",
+    "source_artifact_byte_match": true,
+    "candidate_artifact_byte_match": true,
+    "findings_report_equality": true,
+    "report_html": "generated and content-checked; no browser/layout or behavior test performed",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "scripts/prompt-review.py",
+      "review",
+      "docs/case-studies/sources/vercel--ai/original.txt",
+      "--findings",
+      "docs/case-studies/reviews/case-05/findings-input.json",
+      "--output",
+      "docs/case-studies/reviews/case-05/artifacts"
+    ]
+  }
+}

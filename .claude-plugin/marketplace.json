@@ -1,0 +1,6 @@
+{
+  "name": "prompt-review-tools",
+  "description": "Prompt Review's evidence-linked review and measured-check workflow.",
+  "owner": {"name": "Prompt Review maintainers"},
+  "plugins": [{"name": "prompt-review", "source": "./"}]
+}

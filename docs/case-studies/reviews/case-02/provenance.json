@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case-02",
+  "review_id": "case-02-host-semantic-2026-11-30",
+  "review_type": "host semantic review",
+  "review_date": "2026-11-30",
+  "runtime_identity": {
+    "model": "unknown",
+    "provider": "unknown",
+    "deployment": "unknown",
+    "identity_limit": "No precise runtime provider/deployment identity exposed; branding is not used to infer it."
+  },
+  "source_snapshot": {
+    "case_id": "case-02",
+    "repository": "openai/skills",
+    "default_branch": "main",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "upstream_path": "skills/.curated/aspnet-core/SKILL.md",
+    "blob_url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/SKILL.md",
+    "raw_url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/SKILL.md",
+    "local_path": "docs/case-studies/sources/openai--skills/original.txt",
+    "sha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f",
+    "bytes": 5544,
+    "physical_lines": 61,
+    "retrieved_at": "2026-11-30",
+    "category": "agent instruction file",
+    "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+    "license": {
+      "spdx_id": "Apache-2.0",
+      "upstream_path": "skills/.curated/aspnet-core/LICENSE.txt",
+      "blob_url": "https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/LICENSE.txt",
+      "raw_url": "https://raw.githubusercontent.com/openai/skills/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/aspnet-core/LICENSE.txt",
+      "local_path": "docs/case-studies/sources/openai--skills/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+    },
+    "limitations": [
+      "The complete entrypoint references many guidance files not included in this single-file case; their absence must not be scored as an upstream omission without qualification.",
+      "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+    ],
+    "embeddings": {
+      "enabled": false
+    },
+    "semantic_review_status": "not started",
+    "behavioral_evaluation_status": "not measured"
+  },
+  "protocol": {
+    "version": "1.0",
+    "path": "docs/case-studies/protocol.md",
+    "sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51"
+  },
+  "reference_inputs": [
+    {
+      "path": "docs/case-studies/protocol.md",
+      "sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51"
+    },
+    {
+      "path": "docs/design.md",
+      "sha256": "c85e8a82062ac38f2f9cc36a31628e8395398e2b83d69e07fccc62c9528c2fc9"
+    },
+    {
+      "path": "docs/evidence.md",
+      "sha256": "0d7aeebcd8a4f08cbe459274d9bc5cd8da819cb25a3b8e000a9c9c611730118a"
+    },
+    {
+      "path": "schemas/findings.schema.json",
+      "sha256": "679e9469aa333bd377308ed62d4f80e1581fd125e8bb748bbcc3c3bbd162acc6"
+    },
+    {
+      "path": "src/prompt_review/review.py",
+      "sha256": "197c67449ac41e7291a9b7e9466c5bd82accfc099363670089249522594712bd"
+    },
+    {
+      "path": "vendor/community/prompt-engineering-patterns/SKILL.md",
+      "sha256": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329"
+    },
+    {
+      "path": "vendor/community/prompt-engineering-patterns/references/details.md",
+      "sha256": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/SKILL.md",
+      "sha256": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/references/details.md",
+      "sha256": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b"
+    }
+  ],
+  "pinned_community_reference_commit": "c96b5f6552dba32e4492307493ee613581430715",
+  "reference_handling": "Read local bytes as-is as reference only. No vendor file was modified, no example code was executed, and no reference link was fetched. Local hashes recorded; no remote re-fetch in this review.",
+  "semantic_review": {
+    "score": 8.8,
+    "score_label": "uncalibrated static review index",
+    "dimension_scores": {
+      "intent_specificity": 2,
+      "consistency_priority": 1,
+      "context_boundaries": 2,
+      "output_contract": null,
+      "examples_edges": 2
+    },
+    "physical_lines": 61,
+    "verdict_counts": {
+      "keep": 59,
+      "change": 1,
+      "remove": 0,
+      "needs_test": 1
+    },
+    "changed_lines": [
+      19
+    ],
+    "needs_test_lines": [
+      35
+    ],
+    "conflict_witnesses": [
+      [
+        12,
+        19
+      ]
+    ],
+    "incomplete_execution_context": "Linked skill guides are outside this single-file case; their absence here is not evidence of an upstream omission."
+  },
+  "validation": {
+    "api": "prompt_review.review.validate_review",
+    "input_and_saved_findings_passed": true,
+    "candidate_api": "prompt_review.review.reconstruct_candidate",
+    "candidate_exact_match": true,
+    "all_physical_lines_exact_and_covered": true,
+    "original_snapshot_hash_match": true,
+    "license_hash_match": true,
+    "protocol_hash_match": true,
+    "cli_command": ".venv/Scripts/python.exe scripts/prompt-review.py review docs/case-studies/sources/openai--skills/original.txt --findings docs/case-studies/reviews/case-02/findings-input.json --output docs/case-studies/reviews/case-02/artifacts",
+    "cli_exit_code": 0,
+    "cli_mode": "supplied",
+    "cli_reviewer_identity": "not verified by this CLI",
+    "empty_output_precondition": true
+  },
+  "behavioral_evaluation": {
+    "status": "not measured",
+    "mock_behavioral_run": false,
+    "upstream_task_execution": false,
+    "external_links_fetched": false,
+    "provider_calls": 0,
+    "azure_calls": 0,
+    "paid_calls": 0,
+    "embeddings": {
+      "enabled": false,
+      "calls": 0
+    },
+    "independent_model_comparison": false,
+    "improvement_claim": false,
+    "regression_tested": false
+  },
+  "findings_input": {
+    "path": "docs/case-studies/reviews/case-02/findings-input.json",
+    "sha256": "894b0a2f1227c47d2764c2cb553a6dfc269b60c253b5a76a8aa6c5e409685608"
+  },
+  "generated_artifacts": [
+    {
+      "path": "docs/case-studies/reviews/case-02/artifacts/findings.json",
+      "sha256": "894b0a2f1227c47d2764c2cb553a6dfc269b60c253b5a76a8aa6c5e409685608",
+      "bytes": 36179
+    },
+    {
+      "path": "docs/case-studies/reviews/case-02/artifacts/history.json",
+      "sha256": "56b7b36d0a8ff486cb1ed34084f65d471936e5685e15438f34d3f6cc2faaa88e",
+      "bytes": 243
+    },
+    {
+      "path": "docs/case-studies/reviews/case-02/artifacts/prompt.txt",
+      "sha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f",
+      "bytes": 5544
+    },
+    {
+      "path": "docs/case-studies/reviews/case-02/artifacts/report.html",
+      "sha256": "62421584f495965ac5c01ee78635beb0ce554276b725f3cb74cc4d3b1f83dfdc",
+      "bytes": 124202
+    },
+    {
+      "path": "docs/case-studies/reviews/case-02/artifacts/report.json",
+      "sha256": "0625221e7178f0022b66fdbd39582419fb0a779b3f10bfa8f89ac9f4aefe0a6b",
+      "bytes": 38617
+    },
+    {
+      "path": "docs/case-studies/reviews/case-02/artifacts/rewrite.txt",
+      "sha256": "9c8bab85075e01c078c84b5f8db2fa1034ecc5faf342c2ebcb63d4197620cd3f",
+      "bytes": 5554
+    }
+  ],
+  "notes": {
+    "path": "docs/case-studies/reviews/case-02/notes.md",
+    "sha256": "9218cade1f1d54625c50e9dabec827b519991646326a1c310b62665d0d6b49c4"
+  }
+}

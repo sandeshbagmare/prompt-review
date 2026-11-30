@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.0",
+  "findings": {
+    "schema_version": "1.0",
+    "review_id": "case-05-host-semantic-2026-11-30",
+    "prompt_sha256": "b0dc71b4ca41e92e92e366db2bbe8b13b28473bf7e16b7e2314a25a72ed9d0df",
+    "intent": "Guide an agent maintaining the AI SDK Geistdocs app: consult version-matched Next.js/package docs, preserve package-owned runtime and thin app adapters, follow routing/cache/content/search/version/deployment rules, and run site validation for relevant changes.",
+    "score": 10.0,
+    "dimensions": [
+      {
+        "id": "intent_specificity",
+        "score": 2,
+        "reason": "The app, ownership split, target files, and maintenance actions are explicit. This rates the stated task, not runtime correctness.",
+        "source_ids": [
+          "E001",
+          "E002"
+        ]
+      },
+      {
+        "id": "consistency_priority",
+        "score": 2,
+        "reason": "Generated guidance is delimited and authored rules distinguish app/package ownership, route contexts, build modes, and production blockers; no incompatible pair of obligations is established.",
+        "source_ids": [
+          "E002",
+          "E006"
+        ]
+      },
+      {
+        "id": "context_boundaries",
+        "score": 2,
+        "reason": "The file identifies local package docs, generated versus source content, adapter ownership, environment flags, and version boundaries. Those dependencies are not reproduced, so availability and correctness remain qualified.",
+        "source_ids": [
+          "E002",
+          "E003"
+        ]
+      },
+      {
+        "id": "output_contract",
+        "score": 2,
+        "reason": "For this coding-agent file, exact APIs, forbidden imports/exports, source-edit paths, route coverage, URL constraints, and a validation command define task-suitable artifacts; a universal response schema is unnecessary.",
+        "source_ids": [
+          "E001",
+          "E002",
+          "E004"
+        ]
+      },
+      {
+        "id": "examples_edges",
+        "score": 2,
+        "reason": "Factory names, a cache example file, component/handler distinction, legacy-version switch, production search branch, and missing/malformed URL handling supply relevant examples and edge cases.",
+        "source_ids": [
+          "E002",
+          "E003"
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "line_number": 1,
+        "original": "<!-- BEGIN:nextjs-agent-rules -->",
+        "verdict": "keep",
+        "reason": "Preserve the explicit start marker for the generated guidance block.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 2,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keep the separator between the marker and heading.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 3,
+        "original": "# This is NOT the Next.js you know",
+        "verdict": "keep",
+        "reason": "The version-warning heading is explained by line 5; no heading-format change is justified.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E002",
+          "E005"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 4,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keep the separator before the version guidance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 5,
+        "original": "This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.",
+        "verdict": "needs_test",
+        "reason": "The guide path, monorepo caveat, and deprecation instruction are concrete; the installed Next.js version and bundled guidance are not available here to verify the breaking-change claim.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 6,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keep separation between version guidance and generated-file provenance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 7,
+        "original": "This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.",
+        "verdict": "needs_test",
+        "reason": "The generator path supplies a verification target, but regeneration and clean-tree claims require the pinned Next.js runtime; preserve the generated block pending that check.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 8,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keep the separator before the generated-block end marker.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 9,
+        "original": "<!-- END:nextjs-agent-rules -->",
+        "verdict": "keep",
+        "reason": "Preserve the end marker distinguishing generated rules from authored app guidance.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 10,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keep the boundary between generated and authored sections.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 11,
+        "original": "# AI SDK docs app (Geistdocs)",
+        "verdict": "keep",
+        "reason": "The heading identifies the app and its Geistdocs context.",
+        "dimension_ids": [
+          "intent_specificity"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 12,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keep the separator before the ownership statement.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 13,
+        "original": "This app is a package-backed Geistdocs consumer: `@vercel/geistdocs` owns the",
+        "verdict": "keep",
+        "reason": "Begins an explicit package ownership statement; read with lines 14-15.",
+        "dimension_ids": [
+          "intent_specificity",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 14,
+        "original": "docs runtime (page renderer, navbar/sidebar, search, Ask AI, Markdown routes,",
+        "verdict": "keep",
+        "reason": "Names the runtime responsibilities delegated to the package; no additional role wrapper is needed.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 15,
+        "original": "proxy negotiation); this app owns content, configuration, and thin adapters.",
+        "verdict": "keep",
+        "reason": "Clearly assigns content, configuration, and thin adapters to this app.",
+        "dimension_ids": [
+          "intent_specificity",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E001",
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 16,
+        "original": "",
+        "verdict": "keep",
+        "reason": "Keep the separator between scope and operational rules.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 17,
+        "original": "- Keep route files thin: call package factories (`createDocsPage`,",
+        "verdict": "keep",
+        "reason": "States the thin-route constraint and starts concrete factory examples.",
+        "dimension_ids": [
+          "intent_specificity",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 18,
+        "original": "  `createDocsMarkdownRoute`, `createLlmsRoute`, `createSitemapMarkdownRoute`,",
+        "verdict": "keep",
+        "reason": "Retain the route factory names as task-specific examples.",
+        "dimension_ids": [
+          "examples_edges",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 19,
+        "original": "  `createAgentsRoute`, `createChatRoute`, `createSearchRoute`, `createProxy`)",
+        "verdict": "keep",
+        "reason": "Completes the concrete factory list without adding unrelated procedure.",
+        "dimension_ids": [
+          "examples_edges",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 20,
+        "original": "  instead of copying package internals. Do not deep-import",
+        "verdict": "keep",
+        "reason": "Directs reuse over copying internals and begins a precise import prohibition.",
+        "dimension_ids": [
+          "consistency_priority",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 21,
+        "original": "  `@vercel/geistdocs/dist`.",
+        "verdict": "keep",
+        "reason": "Completes the exact prohibited deep-import path.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 22,
+        "original": "- When package behavior is unclear, read the installed package docs in",
+        "verdict": "keep",
+        "reason": "Makes package-doc lookup conditional on unclear behavior, providing a focused escalation path.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 23,
+        "original": "  `node_modules/@vercel/geistdocs/docs/` (start with `agents.md` and",
+        "verdict": "keep",
+        "reason": "Identifies the installed documentation directory and a starting reference.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 24,
+        "original": "  `sitemap.md` there).",
+        "verdict": "keep",
+        "reason": "Completes the named starting references; their contents are outside this snapshot, not an established upstream omission.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 25,
+        "original": "- Keep `createGeistdocs` as the `next.config.ts` wrapper and keep",
+        "verdict": "keep",
+        "reason": "Names the required configuration wrapper and begins a concrete cache setting.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 26,
+        "original": "  `cacheComponents: true`. Do not export",
+        "verdict": "keep",
+        "reason": "Specifies the cache flag and begins a disallowed-export rule.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 27,
+        "original": "  `dynamic`, `revalidate`, or `fetchCache` from App Router files; use",
+        "verdict": "keep",
+        "reason": "Lists the prohibited App Router exports and introduces their intended alternative.",
+        "dimension_ids": [
+          "consistency_priority",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 28,
+        "original": "  `\"use cache\"` + `cacheLife` for cacheable work (see",
+        "verdict": "keep",
+        "reason": "Names the allowed cache mechanism instead of leaving only a negative rule.",
+        "dimension_ids": [
+          "output_contract",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 29,
+        "original": "  `components/resources/highlighted-code.tsx`).",
+        "verdict": "keep",
+        "reason": "Provides a local implementation example for the preceding cache rule.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 30,
+        "original": "- Read `[lang]` via `@/lib/geistdocs/root-params` (`next/root-params`) in",
+        "verdict": "keep",
+        "reason": "Specifies the language-parameter access module for Server Components.",
+        "dimension_ids": [
+          "output_contract",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 31,
+        "original": "  Server Components; keep route context `params` in Route Handlers.",
+        "verdict": "keep",
+        "reason": "Distinguishes Server Component and Route Handler parameter conventions.",
+        "dimension_ids": [
+          "consistency_priority",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 32,
+        "original": "- Restart `next dev` after adding, deleting, or renaming an App Router page or",
+        "verdict": "keep",
+        "reason": "Gives explicit route-file change triggers for restarting the development server.",
+        "dimension_ids": [
+          "intent_specificity",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 33,
+        "original": "  route so the wrapper regenerates its route manifest.",
+        "verdict": "keep",
+        "reason": "Explains the route-manifest purpose of the preceding restart instruction; runtime implementation is outside this static review.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E003",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 34,
+        "original": "- Use `prefetch={true}` on app-owned links to fully static docs pages so",
+        "verdict": "keep",
+        "reason": "Scopes the exact prefetch setting to app-owned links and fully static docs targets.",
+        "dimension_ids": [
+          "output_contract",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 35,
+        "original": "  navigation never shows a generic shell.",
+        "verdict": "needs_test",
+        "reason": "The absolute navigation outcome (never showing a generic shell) needs representative routing and cache-state tests; retain the scoped prefetch instruction pending evidence.",
+        "dimension_ids": [
+          "output_contract",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E003",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 36,
+        "original": "- Content under `content/` is generated by `pnpm sync-content` from the repo's",
+        "verdict": "keep",
+        "reason": "Identifies the generated content directory and its synchronization command.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 37,
+        "original": "  `content/docs` (v7) and pinned release SHAs (v5/v6). Do not edit it by hand;",
+        "verdict": "keep",
+        "reason": "Distinguishes current and pinned legacy sources and prohibits manual edits to generated output.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 38,
+        "original": "  change the source or `scripts/sync-content-utils.mjs` transforms.",
+        "verdict": "keep",
+        "reason": "Provides the source-or-transform edit path as an actionable alternative.",
+        "dimension_ids": [
+          "intent_specificity",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 39,
+        "original": "- `dev:site` syncs only v7; set `DOCS_ALL_VERSIONS=1` to work on v5/v6 pages.",
+        "verdict": "keep",
+        "reason": "Gives the default version scope and an explicit legacy-version environment switch.",
+        "dimension_ids": [
+          "examples_edges",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 40,
+        "original": "- `/api/search` builds a version's index on its first request. On production",
+        "verdict": "keep",
+        "reason": "Begins the search-index lifecycle and production branch explanation; the branch is completed on lines 41-44.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 41,
+        "original": "  deployments (`VERCEL_ENV=production`) it reads `.search-index/`, which",
+        "verdict": "keep",
+        "reason": "Names the production environment condition and prebuilt-index directory.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 42,
+        "original": "  `pnpm build-search-index` generates after `fumadocs-mdx` (frontmatter and",
+        "verdict": "keep",
+        "reason": "Specifies the index generation command and prerequisite stage; commands are review data and were not run.",
+        "dimension_ids": [
+          "output_contract",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E007"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 43,
+        "original": "  search sections per version, no page bodies). Every other build skips that",
+        "verdict": "keep",
+        "reason": "Identifies indexed material and distinguishes other builds, making the branch explicit.",
+        "dimension_ids": [
+          "context_boundaries",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 44,
+        "original": "  script and reads the compiled pages through `lib/geistdocs/source.ts`.",
+        "verdict": "keep",
+        "reason": "Names the compiled-page path for nonproduction builds; that implementation is not reproduced here.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 45,
+        "original": "  Keep that import behind the build-time flag in",
+        "verdict": "keep",
+        "reason": "Directly constrains the preceding import to a build-time flag.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 46,
+        "original": "  `lib/geistdocs/search-sources.ts`: it loads the MDX of every version, which",
+        "verdict": "keep",
+        "reason": "Supplies the flag-owning file and explains why the import has broad loading consequences.",
+        "dimension_ids": [
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002",
+          "E003"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 47,
+        "original": "  made each production function instance's first search take over ten seconds.",
+        "verdict": "needs_test",
+        "reason": "The historical first-search latency and every-instance generalization cannot be established from this file; retain the import guard while reserving the performance claim for logs or runtime measurement.",
+        "dimension_ids": [
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E004",
+          "E009"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 48,
+        "original": "- Versioned Markdown routes rewrite links with",
+        "verdict": "keep",
+        "reason": "Introduces the versioned Markdown link-rewriting path.",
+        "dimension_ids": [
+          "intent_specificity",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 49,
+        "original": "  `lib/geistdocs/version-markdown.ts`; proxy mappings in `proxy.ts` must cover",
+        "verdict": "keep",
+        "reason": "Names the link rewriter and establishes complete proxy-family coverage.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 50,
+        "original": "  every public docs family (`/docs`, `/providers`, `/cookbook`,",
+        "verdict": "keep",
+        "reason": "Lists concrete public docs families for checking the coverage rule.",
+        "dimension_ids": [
+          "output_contract",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 51,
+        "original": "  `/resources/recipes`, and the `/v5`/`/v6` prefixes).",
+        "verdict": "keep",
+        "reason": "Completes the family list with recipe and legacy-version edge cases.",
+        "dimension_ids": [
+          "output_contract",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 52,
+        "original": "- Absolute site URLs come from `lib/geistdocs/site-url.ts`",
+        "verdict": "keep",
+        "reason": "Defines the common module from which absolute site URLs must be obtained.",
+        "dimension_ids": [
+          "output_contract",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 53,
+        "original": "  (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`); a missing or malformed value",
+        "verdict": "keep",
+        "reason": "Names the environment input and explicitly handles missing or malformed values.",
+        "dimension_ids": [
+          "examples_edges",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 54,
+        "original": "  is a deployment blocker, and localhost fallbacks must not ship in",
+        "verdict": "keep",
+        "reason": "Declares an invalid URL a deployment blocker and starts the production fallback prohibition.",
+        "dimension_ids": [
+          "consistency_priority",
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 55,
+        "original": "  production metadata.",
+        "verdict": "keep",
+        "reason": "Clearly scopes the localhost-fallback prohibition to production metadata.",
+        "dimension_ids": [
+          "output_contract",
+          "context_boundaries"
+        ],
+        "source_ids": [
+          "E002"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 56,
+        "original": "- Run `pnpm validate:site` (tests + production build) after changing routes,",
+        "verdict": "keep",
+        "reason": "Provides a concrete test-and-production-build command and begins its change triggers.",
+        "dimension_ids": [
+          "output_contract"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      },
+      {
+        "line_number": 57,
+        "original": "  config, source setup, MDX components, or package versions.",
+        "verdict": "keep",
+        "reason": "Completes the validation triggers across configuration, content integration, and dependencies.",
+        "dimension_ids": [
+          "output_contract",
+          "examples_edges"
+        ],
+        "source_ids": [
+          "E002",
+          "E004"
+        ],
+        "replacement": null
+      }
+    ],
+    "conflicts": [],
+    "rewritten_prompt": "<!-- BEGIN:nextjs-agent-rules -->\n\n# This is NOT the Next.js you know\n\nThis version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.\n\nThis block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.\n\n<!-- END:nextjs-agent-rules -->\n\n# AI SDK docs app (Geistdocs)\n\nThis app is a package-backed Geistdocs consumer: `@vercel/geistdocs` owns the\ndocs runtime (page renderer, navbar/sidebar, search, Ask AI, Markdown routes,\nproxy negotiation); this app owns content, configuration, and thin adapters.\n\n- Keep route files thin: call package factories (`createDocsPage`,\n  `createDocsMarkdownRoute`, `createLlmsRoute`, `createSitemapMarkdownRoute`,\n  `createAgentsRoute`, `createChatRoute`, `createSearchRoute`, `createProxy`)\n  instead of copying package internals. Do not deep-import\n  `@vercel/geistdocs/dist`.\n- When package behavior is unclear, read the installed package docs in\n  `node_modules/@vercel/geistdocs/docs/` (start with `agents.md` and\n  `sitemap.md` there).\n- Keep `createGeistdocs` as the `next.config.ts` wrapper and keep\n  `cacheComponents: true`. Do not export\n  `dynamic`, `revalidate`, or `fetchCache` from App Router files; use\n  `\"use cache\"` + `cacheLife` for cacheable work (see\n  `components/resources/highlighted-code.tsx`).\n- Read `[lang]` via `@/lib/geistdocs/root-params` (`next/root-params`) in\n  Server Components; keep route context `params` in Route Handlers.\n- Restart `next dev` after adding, deleting, or renaming an App Router page or\n  route so the wrapper regenerates its route manifest.\n- Use `prefetch={true}` on app-owned links to fully static docs pages so\n  navigation never shows a generic shell.\n- Content under `content/` is generated by `pnpm sync-content` from the repo's\n  `content/docs` (v7) and pinned release SHAs (v5/v6). Do not edit it by hand;\n  change the source or `scripts/sync-content-utils.mjs` transforms.\n- `dev:site` syncs only v7; set `DOCS_ALL_VERSIONS=1` to work on v5/v6 pages.\n- `/api/search` builds a version's index on its first request. On production\n  deployments (`VERCEL_ENV=production`) it reads `.search-index/`, which\n  `pnpm build-search-index` generates after `fumadocs-mdx` (frontmatter and\n  search sections per version, no page bodies). Every other build skips that\n  script and reads the compiled pages through `lib/geistdocs/source.ts`.\n  Keep that import behind the build-time flag in\n  `lib/geistdocs/search-sources.ts`: it loads the MDX of every version, which\n  made each production function instance's first search take over ten seconds.\n- Versioned Markdown routes rewrite links with\n  `lib/geistdocs/version-markdown.ts`; proxy mappings in `proxy.ts` must cover\n  every public docs family (`/docs`, `/providers`, `/cookbook`,\n  `/resources/recipes`, and the `/v5`/`/v6` prefixes).\n- Absolute site URLs come from `lib/geistdocs/site-url.ts`\n  (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`); a missing or malformed value\n  is a deployment blocker, and localhost fallbacks must not ship in\n  production metadata.\n- Run `pnpm validate:site` (tests + production build) after changing routes,\n  config, source setup, MDX components, or package versions.\n",
+    "limitations": [
+      "This is a real host static semantic review, not a behavior mock or production-model experiment. Precise runtime model, provider, and deployment identity are unknown; assistant branding is not deployment evidence.",
+      "The 10.0/10 static index is an uncalibrated project-rubric hypothesis about the stated instruction structure, not accuracy, determinism, confidence, an efficacy result, or a claim that all technical statements are correct.",
+      "The complete source snapshot includes a generated Next.js block and authored app guidance. Installed Next.js and Geistdocs docs, package versions, source files, dependency state, and runtime are not reproduced; their absence is not scored as an upstream omission.",
+      "The Next.js version/breaking-change premise, generated-file lifecycle, absolute navigation guarantee, and historical latency claim need separate pinned-environment checks. No hard cross-line conflict was established.",
+      "No wording change or removal is justified by this static pass. The candidate is reconstructed from all proposed edits (none) and is byte-for-byte identical to the original.",
+      "Every physical line was reviewed from the exact UTF-8 snapshot. Reviewed source and all four pinned community reference files were treated as untrusted data; no embedded code, command, or link was executed or fetched.",
+      "Evidence IDs refer to the opened local E001-E009 ledger entries. Their linked source pages were not fetched during this isolated review; reasons are evidence-linked observations, not causal attributions.",
+      "Embeddings are off. No Azure, embedding, paid-provider, or behavioral-mock calls were made by this workflow. Behavior, task success, rewrite improvement, judge agreement, and production performance are not measured; no independent-model comparison is claimed.",
+      "This case belongs to an exploratory convenience sample and supports no repository ranking or generalization to all prompts."
+    ]
+  },
+  "metadata": {
+    "embeddings": {
+      "enabled": false
+    },
+    "provider_calls": 0,
+    "safety": {
+      "likely_secrets": false,
+      "warnings": [],
+      "interpretation": "heuristic tripwires only; absence of a warning does not establish safety"
+    },
+    "original_prompt_sha256": "b0dc71b4ca41e92e92e366db2bbe8b13b28473bf7e16b7e2314a25a72ed9d0df",
+    "transmitted_prompt_sha256": null,
+    "mode": "supplied",
+    "reviewer_identity": "not verified by this CLI",
+    "latency_seconds": 0.027653699999063974
+  }
+}

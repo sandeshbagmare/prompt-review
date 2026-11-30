@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "review_id": {"type": "string"},
+    "prompt_sha256": {"type": "string"},
+    "findings_sha256": {"type": "string"},
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "suggestion_id": {"type": "string"},
+          "choice": {"type": "string", "enum": ["apply", "reject"]}
+        },
+        "required": ["suggestion_id", "choice"]
+      }
+    }
+  },
+  "required": ["schema_version", "review_id", "prompt_sha256", "findings_sha256", "decisions"]
+}

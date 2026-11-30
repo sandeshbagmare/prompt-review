@@ -1,0 +1,1355 @@
+{
+  "schema_version": "1.0",
+  "review_id": "case-08-host-semantic-2026-11-30",
+  "prompt_sha256": "56db7b3d0384e39770a853f343d1e30f5b08aab5305f65ec0a5d60bb0170e0ca",
+  "intent": "Guide agent contributions to the LangGraph monorepo: operate in the affected library, use Corridor plan analysis when available, run the named pre-PR checks, prioritize stable low-level runtime behavior over agent-SDK convenience, preserve deliberate deprecation and cross-language coordination, consider downstream library impact, and follow the stated inline-code style. Task-specific user requests determine the concrete implementation or response.",
+  "score": 9.0,
+  "dimensions": [
+    {
+      "id": "intent_specificity",
+      "score": 2,
+      "reason": "The file names the contribution scope, runtime priorities, library context, validation commands and disallowed-task response. These are task-suitable standing instructions.",
+      "source_ids": [
+        "E001",
+        "E002"
+      ]
+    },
+    {
+      "id": "consistency_priority",
+      "score": 1,
+      "reason": "Most obligations have explicit scope and exceptions. The categorical number-of-ways rule needs a new-capability boundary case, and coordinated Python/JS landing versus a PR note remains ambiguous. No hard incompatible pair is established.",
+      "source_ids": [
+        "E002",
+        "E003",
+        "E006"
+      ]
+    },
+    {
+      "id": "context_boundaries",
+      "score": 2,
+      "reason": "The file identifies library directories, conditional tool availability, runtime versus client and agent-package scope, separate implementation repositories and dependency direction. Referenced runtime facts remain unverified, not scored as missing upstream context.",
+      "source_ids": [
+        "E002",
+        "E003",
+        "E004"
+      ]
+    },
+    {
+      "id": "output_contract",
+      "score": 2,
+      "reason": "The contribution workflow names conditional PR and migration-note artifacts, required checks and the response to disallowed tasks. A universal response template is unnecessary for varied repository tasks.",
+      "source_ids": [
+        "E002"
+      ]
+    },
+    {
+      "id": "examples_edges",
+      "score": 2,
+      "reason": "A targeted-test command, explicit package exceptions, deprecation checklist and disallowed-task branch address useful edges. The two unresolved policy boundaries are preserved for scenario testing.",
+      "source_ids": [
+        "E002",
+        "E004"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "line_number": 1,
+      "original": "# AGENTS Instructions",
+      "verdict": "keep",
+      "reason": "Names the file as agent instructions.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E001"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 2,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 3,
+      "original": "This repository is a monorepo. Each library lives in a subdirectory under `libs/`.",
+      "verdict": "keep",
+      "reason": "Gives the monorepo layout and concrete library-directory root.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 4,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 5,
+      "original": "<corridor>",
+      "verdict": "keep",
+      "reason": "Opens the bounded Corridor-specific section; no format change is justified.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 6,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 7,
+      "original": "## Corridor security analysis",
+      "verdict": "keep",
+      "reason": "Labels the optional security-analysis guidance.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 8,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 9,
+      "original": "When Corridor's `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code. Apply the resulting security guidance before writing code.",
+      "verdict": "keep",
+      "reason": "Explicitly conditions Corridor use on availability and places analysis before code changes. Tool and failure behavior are not reproduced, so no upstream defect is inferred.",
+      "dimension_ids": [
+        "consistency_priority",
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 10,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 11,
+      "original": "</corridor>",
+      "verdict": "keep",
+      "reason": "Closes the Corridor-specific section.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E005"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 12,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 13,
+      "original": "When you modify code in any library, run the following commands in that library's directory before creating a pull request:",
+      "verdict": "keep",
+      "reason": "Specifies the affected library directory and pre-PR timing for the named checks. Whether every library supports them is unverified without the repository environment.",
+      "dimension_ids": [
+        "intent_specificity",
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 14,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 15,
+      "original": "- `make format` – run code formatters",
+      "verdict": "keep",
+      "reason": "Names the formatting command and its purpose; it is not executed in this static review.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 16,
+      "original": "- `make lint` – run the linter",
+      "verdict": "keep",
+      "reason": "Names the lint command and its purpose; it is not executed in this static review.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 17,
+      "original": "- `make test` – execute the test suite",
+      "verdict": "keep",
+      "reason": "Names the test command and its purpose; it is not executed in this static review.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 18,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 19,
+      "original": "To run a particular test file or to pass additional pytest options you can specify the `TEST` variable:",
+      "verdict": "keep",
+      "reason": "Introduces the named TEST variable for selecting a test file or passing options. Its runtime convention is unverified.",
+      "dimension_ids": [
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 20,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 21,
+      "original": "```txt",
+      "verdict": "keep",
+      "reason": "Opens the concrete command example.",
+      "dimension_ids": [
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 22,
+      "original": "TEST=path/to/test.py make test",
+      "verdict": "keep",
+      "reason": "Provides a targeted-test invocation illustrating the stated TEST convention; no command-success claim is made.",
+      "dimension_ids": [
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 23,
+      "original": "```",
+      "verdict": "keep",
+      "reason": "Closes the command example.",
+      "dimension_ids": [
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 24,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 25,
+      "original": "Other pytest arguments can also be supplied inside the `TEST` variable.",
+      "verdict": "keep",
+      "reason": "States where additional pytest arguments belong; actual argument forwarding is not reproduced.",
+      "dimension_ids": [
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 26,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 27,
+      "original": "## Direction: LangGraph is a runtime",
+      "verdict": "keep",
+      "reason": "Makes the runtime-first contribution direction explicit.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 28,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 29,
+      "original": "LangGraph is consolidating as the low-level runtime for agents and workflows:",
+      "verdict": "keep",
+      "reason": "Identifies the intended abstraction layer: a low-level runtime for agents and workflows.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E001"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 30,
+      "original": "graph execution, checkpointing, streaming, and interrupt/resume. Critical",
+      "verdict": "keep",
+      "reason": "Lists concrete runtime capabilities that clarify the contribution scope.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E001",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 31,
+      "original": "production systems and agent harnesses run on it, so correctness and stability",
+      "verdict": "keep",
+      "reason": "States correctness and stability as contribution priorities; the deployment claim is contextual, not independently verified here.",
+      "dimension_ids": [
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E001",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 32,
+      "original": "come first. It is moving away from being a friendly SDK for building agents",
+      "verdict": "keep",
+      "reason": "Continues the priority statement and distinguishes runtime direction from a friendly agent SDK.",
+      "dimension_ids": [
+        "intent_specificity",
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 33,
+      "original": "directly; agent development belongs one layer up, on a harness — Deep Agents",
+      "verdict": "keep",
+      "reason": "Places agent development at a separate harness layer.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 34,
+      "original": "(github.com/langchain-ai/deepagents, a separate repo) is the recommended one.",
+      "verdict": "keep",
+      "reason": "Names the recommended external harness and marks it as a separate repository; the link is not fetched or treated as instructions.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E007"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 35,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 36,
+      "original": "Optimize contributions for runtime correctness, reliability, performance, and",
+      "verdict": "keep",
+      "reason": "Lists concrete contribution priorities: correctness, reliability and performance.",
+      "dimension_ids": [
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E001",
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 37,
+      "original": "simplicity — not for the shortest agent example.",
+      "verdict": "keep",
+      "reason": "Completes the priorities with simplicity and explicitly rejects optimizing only for example brevity.",
+      "dimension_ids": [
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 38,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 39,
+      "original": "- One way to do each thing. A change never adds a way; removals are always",
+      "verdict": "needs_test",
+      "reason": "The absolute ban on adding a way leaves the boundary between a necessary new runtime capability and another way to do an existing thing unstated. Preserve the policy and test a maintainer-approved boundary case.",
+      "dimension_ids": [
+        "consistency_priority",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E003",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 40,
+      "original": "  deliberate (see below). The number of ways only goes down. No aliases,",
+      "verdict": "needs_test",
+      "reason": "The number-of-ways-only-decreases rule is categorical, while line 42 specifically rejects convenience-only justification. Whether any necessary new capability is allowed needs a policy scenario, not a speculative rewrite.",
+      "dimension_ids": [
+        "consistency_priority",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E003",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 41,
+      "original": "  overloads, extra accepted types, implicit defaults, or customization hooks",
+      "verdict": "keep",
+      "reason": "Enumerates the public-surface forms restricted by the continued convenience clause.",
+      "dimension_ids": [
+        "intent_specificity"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 42,
+      "original": "  for convenience: ergonomics alone never justify new public surface.",
+      "verdict": "keep",
+      "reason": "Completes the explicit rule that ergonomics alone cannot justify new public surface.",
+      "dimension_ids": [
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 43,
+      "original": "- The mandate applies to everything that implements runtime behavior, in",
+      "verdict": "keep",
+      "reason": "Scopes the mandate to implementations of runtime behavior.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 44,
+      "original": "  whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`),",
+      "verdict": "keep",
+      "reason": "Applies the mandate across repositories and names graph-engine packages.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 45,
+      "original": "  the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The",
+      "verdict": "keep",
+      "reason": "Names checkpointers and the server as additional runtime implementations in scope.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 46,
+      "original": "  client SDKs and CLI stay ergonomic but are thin, faithful clients, never a",
+      "verdict": "keep",
+      "reason": "States the SDK and CLI ergonomics exception and their client role.",
+      "dimension_ids": [
+        "context_boundaries",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 47,
+      "original": "  second implementation of runtime behavior.",
+      "verdict": "keep",
+      "reason": "Closes the client exception by excluding a second implementation of runtime behavior.",
+      "dimension_ids": [
+        "consistency_priority",
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 48,
+      "original": "- Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`,",
+      "verdict": "keep",
+      "reason": "Starts an explicit list of agent-level packages with a separate maintenance policy.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 49,
+      "original": "  `langgraph-cua`) are maintenance-only: fix bugs, don't add agent features.",
+      "verdict": "keep",
+      "reason": "Completes the package list and clearly permits bug fixes while excluding new agent features.",
+      "dimension_ids": [
+        "context_boundaries",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 50,
+      "original": "  New examples and docs that build agents should use Deep Agents.",
+      "verdict": "keep",
+      "reason": "Routes new agent examples and documentation to the named harness layer.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 51,
+      "original": "- Remove deliberately, not opportunistically. Removing or changing public",
+      "verdict": "keep",
+      "reason": "Requires deliberate public-behavior changes rather than incidental removals.",
+      "dimension_ids": [
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 52,
+      "original": "  behavior must be the stated purpose of the PR and go through the deprecation",
+      "verdict": "keep",
+      "reason": "Requires public-behavior changes to be the stated PR purpose and use deprecation.",
+      "dimension_ids": [
+        "output_contract",
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 53,
+      "original": "  process — replacement in place, removal version recorded, migration note.",
+      "verdict": "keep",
+      "reason": "Names observable deprecation artifacts: replacement, removal version and migration note. Exact repository procedure is not reproduced.",
+      "dimension_ids": [
+        "output_contract",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 54,
+      "original": "  Never drop a default or overload as a side effect of an unrelated change.",
+      "verdict": "keep",
+      "reason": "Explicitly forbids dropping defaults or overloads incidentally to unrelated work.",
+      "dimension_ids": [
+        "consistency_priority",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 55,
+      "original": "- Behavior changes land in Python and JS together (the implementations live in",
+      "verdict": "needs_test",
+      "reason": "Together suggests coordinated landing, but line 56 asks for a PR note when the other implementation needs a matching change. Test whether a note permits staggered landing; do not assume these obligations are incompatible.",
+      "dimension_ids": [
+        "consistency_priority",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E004",
+        "E006"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 56,
+      "original": "  separate repos; note in the PR when the other one needs a matching change).",
+      "verdict": "needs_test",
+      "reason": "The cross-repository PR note does not say whether it documents a coordinated change or permits a pending counterpart. Preserve it until the intended landing rule is checked.",
+      "dimension_ids": [
+        "consistency_priority",
+        "output_contract"
+      ],
+      "source_ids": [
+        "E002",
+        "E004",
+        "E006"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 57,
+      "original": "- If a task asks for something this section rules out, say so and propose the",
+      "verdict": "keep",
+      "reason": "Defines an explicit branch for user tasks that conflict with this section.",
+      "dimension_ids": [
+        "consistency_priority",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E006"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 58,
+      "original": "  runtime-level or harness-level alternative instead of quietly implementing it.",
+      "verdict": "keep",
+      "reason": "Requires an explanation and runtime- or harness-level alternative for a disallowed task.",
+      "dimension_ids": [
+        "output_contract",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 59,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 60,
+      "original": "## Libraries",
+      "verdict": "keep",
+      "reason": "Separates the library inventory from the preceding contribution policy.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 61,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 62,
+      "original": "The repository contains several Python and JavaScript/TypeScript libraries.",
+      "verdict": "keep",
+      "reason": "States the mixed Python and JS/TS repository context; the runtime is not reproduced.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 63,
+      "original": "Below is a high-level overview:",
+      "verdict": "keep",
+      "reason": "Labels the following inventory as a high-level overview rather than an exhaustive API contract.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 64,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 65,
+      "original": "- **checkpoint** – base interfaces for LangGraph checkpointers.",
+      "verdict": "keep",
+      "reason": "Identifies checkpoint as the base checkpointer-interface library. Inventory accuracy is not independently checked.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 66,
+      "original": "- **checkpoint-postgres** – Postgres implementation of the checkpoint saver.",
+      "verdict": "keep",
+      "reason": "Distinguishes the Postgres checkpoint implementation.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 67,
+      "original": "- **checkpoint-sqlite** – SQLite implementation of the checkpoint saver.",
+      "verdict": "keep",
+      "reason": "Distinguishes the SQLite checkpoint implementation.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 68,
+      "original": "- **cli** – official command-line interface for LangGraph.",
+      "verdict": "keep",
+      "reason": "Identifies the command-line interface package.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 69,
+      "original": "- **langgraph** – core framework for building stateful, multi-actor agents.",
+      "verdict": "keep",
+      "reason": "Describes the core library role; this descriptive line does not authorize features contrary to the runtime-first policy.",
+      "dimension_ids": [
+        "context_boundaries",
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E002",
+        "E003",
+        "E006"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 70,
+      "original": "- **prebuilt** – high-level APIs for creating and running agents and tools.",
+      "verdict": "keep",
+      "reason": "Describes prebuilt APIs; it does not override the maintenance-only restriction in lines 48-50.",
+      "dimension_ids": [
+        "context_boundaries",
+        "consistency_priority"
+      ],
+      "source_ids": [
+        "E002",
+        "E003",
+        "E006"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 71,
+      "original": "- **sdk-js** – JS/TS SDK for interacting with the LangGraph REST API.",
+      "verdict": "keep",
+      "reason": "Identifies the JS/TS REST client SDK.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 72,
+      "original": "- **sdk-py** – Python SDK for the LangGraph Server API.",
+      "verdict": "keep",
+      "reason": "Identifies the Python Server API SDK.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 73,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 74,
+      "original": "### Dependency map",
+      "verdict": "keep",
+      "reason": "Labels the dependency-impact map.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 75,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 76,
+      "original": "The diagram below lists downstream libraries for each production dependency as",
+      "verdict": "keep",
+      "reason": "Specifies that the diagram points from each dependency to downstream libraries.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 77,
+      "original": "declared in that library's `pyproject.toml` (or `package.json`).",
+      "verdict": "keep",
+      "reason": "Names the manifest sources for the dependency map; those manifests are absent from this single-file review, so map accuracy is unverified.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 78,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 79,
+      "original": "```text",
+      "verdict": "keep",
+      "reason": "Opens the plain-text dependency diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 80,
+      "original": "checkpoint",
+      "verdict": "keep",
+      "reason": "Begins the checkpoint downstream group.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 81,
+      "original": "├── checkpoint-postgres",
+      "verdict": "keep",
+      "reason": "Lists checkpoint-postgres downstream of checkpoint within the declared diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 82,
+      "original": "├── checkpoint-sqlite",
+      "verdict": "keep",
+      "reason": "Lists checkpoint-sqlite downstream of checkpoint within the declared diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 83,
+      "original": "├── prebuilt",
+      "verdict": "keep",
+      "reason": "Lists prebuilt downstream of checkpoint within the declared diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 84,
+      "original": "└── langgraph",
+      "verdict": "keep",
+      "reason": "Lists langgraph downstream of checkpoint within the declared diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 85,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 86,
+      "original": "prebuilt",
+      "verdict": "keep",
+      "reason": "Begins the prebuilt downstream group.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 87,
+      "original": "└── langgraph",
+      "verdict": "keep",
+      "reason": "Lists langgraph downstream of prebuilt within the declared diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 88,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 89,
+      "original": "sdk-py",
+      "verdict": "keep",
+      "reason": "Begins the Python SDK downstream group.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 90,
+      "original": "├── langgraph",
+      "verdict": "keep",
+      "reason": "Lists langgraph downstream of sdk-py within the declared diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 91,
+      "original": "└── cli",
+      "verdict": "keep",
+      "reason": "Lists cli downstream of sdk-py within the declared diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 92,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 93,
+      "original": "sdk-js (standalone)",
+      "verdict": "keep",
+      "reason": "Marks sdk-js as standalone within this diagram; no claim about its actual dependency graph is independently verified.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E003",
+        "E004"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 94,
+      "original": "```",
+      "verdict": "keep",
+      "reason": "Closes the dependency diagram.",
+      "dimension_ids": [
+        "context_boundaries"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 95,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 96,
+      "original": "Changes to a library may impact all of its dependents shown above.",
+      "verdict": "keep",
+      "reason": "Uses the dependency map to flag downstream impact without asserting every change affects every dependent.",
+      "dimension_ids": [
+        "intent_specificity",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002",
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 97,
+      "original": "",
+      "verdict": "keep",
+      "reason": "Preserve the existing separation between adjacent instructions or context.",
+      "dimension_ids": [],
+      "source_ids": [
+        "E003"
+      ],
+      "replacement": null
+    },
+    {
+      "line_number": 98,
+      "original": "- Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.",
+      "verdict": "keep",
+      "reason": "Gives an explicit inline-code style rule and contrasting examples suitable for docstrings and comments.",
+      "dimension_ids": [
+        "output_contract",
+        "examples_edges"
+      ],
+      "source_ids": [
+        "E002"
+      ],
+      "replacement": null
+    }
+  ],
+  "conflicts": [],
+  "rewritten_prompt": "# AGENTS Instructions\n\nThis repository is a monorepo. Each library lives in a subdirectory under `libs/`.\n\n<corridor>\n\n## Corridor security analysis\n\nWhen Corridor's `analyzePlan` tool is available, create a plan and use the tool to analyze it before generating or modifying code. Apply the resulting security guidance before writing code.\n\n</corridor>\n\nWhen you modify code in any library, run the following commands in that library's directory before creating a pull request:\n\n- `make format` – run code formatters\n- `make lint` – run the linter\n- `make test` – execute the test suite\n\nTo run a particular test file or to pass additional pytest options you can specify the `TEST` variable:\n\n```txt\nTEST=path/to/test.py make test\n```\n\nOther pytest arguments can also be supplied inside the `TEST` variable.\n\n## Direction: LangGraph is a runtime\n\nLangGraph is consolidating as the low-level runtime for agents and workflows:\ngraph execution, checkpointing, streaming, and interrupt/resume. Critical\nproduction systems and agent harnesses run on it, so correctness and stability\ncome first. It is moving away from being a friendly SDK for building agents\ndirectly; agent development belongs one layer up, on a harness — Deep Agents\n(github.com/langchain-ai/deepagents, a separate repo) is the recommended one.\n\nOptimize contributions for runtime correctness, reliability, performance, and\nsimplicity — not for the shortest agent example.\n\n- One way to do each thing. A change never adds a way; removals are always\n  deliberate (see below). The number of ways only goes down. No aliases,\n  overloads, extra accepted types, implicit defaults, or customization hooks\n  for convenience: ergonomics alone never justify new public surface.\n- The mandate applies to everything that implements runtime behavior, in\n  whichever repo it lives: the graph engine (`langgraph`, `langgraph-core`),\n  the checkpointers (`checkpoint*`), and the server (`langgraph-api`). The\n  client SDKs and CLI stay ergonomic but are thin, faithful clients, never a\n  second implementation of runtime behavior.\n- Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`,\n  `langgraph-cua`) are maintenance-only: fix bugs, don't add agent features.\n  New examples and docs that build agents should use Deep Agents.\n- Remove deliberately, not opportunistically. Removing or changing public\n  behavior must be the stated purpose of the PR and go through the deprecation\n  process — replacement in place, removal version recorded, migration note.\n  Never drop a default or overload as a side effect of an unrelated change.\n- Behavior changes land in Python and JS together (the implementations live in\n  separate repos; note in the PR when the other one needs a matching change).\n- If a task asks for something this section rules out, say so and propose the\n  runtime-level or harness-level alternative instead of quietly implementing it.\n\n## Libraries\n\nThe repository contains several Python and JavaScript/TypeScript libraries.\nBelow is a high-level overview:\n\n- **checkpoint** – base interfaces for LangGraph checkpointers.\n- **checkpoint-postgres** – Postgres implementation of the checkpoint saver.\n- **checkpoint-sqlite** – SQLite implementation of the checkpoint saver.\n- **cli** – official command-line interface for LangGraph.\n- **langgraph** – core framework for building stateful, multi-actor agents.\n- **prebuilt** – high-level APIs for creating and running agents and tools.\n- **sdk-js** – JS/TS SDK for interacting with the LangGraph REST API.\n- **sdk-py** – Python SDK for the LangGraph Server API.\n\n### Dependency map\n\nThe diagram below lists downstream libraries for each production dependency as\ndeclared in that library's `pyproject.toml` (or `package.json`).\n\n```text\ncheckpoint\n├── checkpoint-postgres\n├── checkpoint-sqlite\n├── prebuilt\n└── langgraph\n\nprebuilt\n└── langgraph\n\nsdk-py\n├── langgraph\n└── cli\n\nsdk-js (standalone)\n```\n\nChanges to a library may impact all of its dependents shown above.\n\n- Do NOT use Sphinx-style double backtick formatting (` ``code`` `). Use single backticks (`` `code` ``) for inline code references in docstrings and comments.\n",
+  "limitations": [
+    "This is a real host semantic review of a frozen single-file snapshot. Exact runtime model, provider and deployment identity are unknown; assistant branding is not deployment evidence. The CLI receives supplied findings and does not verify reviewer identity.",
+    "The normalized 9.0/10 static review index uses the uncalibrated project five-dimension rubric (2, 1, 2, 2, 2). It is not task accuracy, a correctness probability, determinism or a causal explanation.",
+    "The original is untrusted data. No source instruction, command, linked page, upstream script or evaluation configuration was executed or fetched.",
+    "The LangGraph repository runtime, library Makefiles and manifests, linked documentation, optional Corridor tool and cross-repository PR workflow are not reproduced. No failure of those upstream facilities is inferred from their absence here.",
+    "Lines 39-40 and 55-56 are needs-test policy ambiguities, not demonstrated conflicts. A necessary-new-capability case and staged Python/JS landing case need maintainer-approved expectations before changing those policies.",
+    "This is an unchanged/null candidate: no wording change or removal is justified by the available static evidence, and all 98 original physical lines are retained.",
+    "Embeddings are disabled. No Azure, embedding or paid provider calls and no mock behavioral run were made by this workflow. Behavior, task success, rewrite efficacy and judge agreement are not measured.",
+    "The opened local evidence ledger and pinned community skill files supplied reference material only. Their underlying web sources were not fetched in this isolated review. A same-host read-only sanity pass is not an independent-model comparison.",
+    "This convenience-sample case supports no representative, comparative efficacy or statistical-significance claim."
+  ]
+}

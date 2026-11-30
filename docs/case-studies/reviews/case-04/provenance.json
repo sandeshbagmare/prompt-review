@@ -1,0 +1,120 @@
+{
+  "case_id": "case-04",
+  "review_type": "host semantic review",
+  "review_date": "2026-11-30",
+  "review_id": "case-04-host-semantic-20261130",
+  "reviewer_identity": {
+    "exact_runtime_model": "unknown",
+    "exact_provider_deployment": "unknown",
+    "basis": "Precise runtime model/deployment identity is not exposed; assistant branding is not treated as a deployment identity."
+  },
+  "protocol_version": "1.0",
+  "protocol_sha256": "a7cd349c8f5cd56bd2dfe033367d955993364d498d68f566279d6d328acf7d51",
+  "source": {
+    "case_id": "case-04",
+    "repository": "microsoft/semantic-kernel",
+    "default_branch": "main",
+    "commit": "e370432d6881409c6bd6ec05653bc88913562b4c",
+    "upstream_path": "dotnet/samples/LearnResources/Plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+    "blob_url": "https://github.com/microsoft/semantic-kernel/blob/e370432d6881409c6bd6ec05653bc88913562b4c/dotnet/samples/LearnResources/Plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+    "raw_url": "https://raw.githubusercontent.com/microsoft/semantic-kernel/e370432d6881409c6bd6ec05653bc88913562b4c/dotnet/samples/LearnResources/Plugins/OrchestratorPlugin/GetIntent/skprompt.txt",
+    "local_path": "docs/case-studies/sources/microsoft--semantic-kernel/original.txt",
+    "sha256": "d415a47dd2722c821cdd8b2465a0491d785ffa03f8fb606174999b56e612bc38",
+    "bytes": 186,
+    "physical_lines": 10,
+    "retrieved_at": "2026-11-30",
+    "category": "task prompt",
+    "selection_rationale": "First eligible complete file under the frozen path-class and case-insensitive ordering rules, before any semantic score or rewrite.",
+    "license": {
+      "spdx_id": "MIT",
+      "upstream_path": "LICENSE",
+      "blob_url": "https://github.com/microsoft/semantic-kernel/blob/e370432d6881409c6bd6ec05653bc88913562b4c/LICENSE",
+      "raw_url": "https://raw.githubusercontent.com/microsoft/semantic-kernel/e370432d6881409c6bd6ec05653bc88913562b4c/LICENSE",
+      "local_path": "docs/case-studies/sources/microsoft--semantic-kernel/LICENSE",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "coverage": "Nearest ancestor licence path listed in the pinned complete repository tree; original notice retained."
+    },
+    "limitations": [
+      "The prompt expects history, input, and allowed-intent options supplied by its surrounding application; those runtime values are not reproduced.",
+      "Exploratory convenience sample; semantic review is pending and behavior/rewrite efficacy are not measured."
+    ],
+    "embeddings": {
+      "enabled": false
+    },
+    "semantic_review_status": "not started",
+    "behavioral_evaluation_status": "not measured"
+  },
+  "original_sha256_verified": true,
+  "license_sha256_verified": true,
+  "physical_lines_verified": 10,
+  "mode": "supplied host semantic findings",
+  "azure_provider_calls": 0,
+  "embeddings": {
+    "enabled": false
+  },
+  "behavioral_evaluation": {
+    "status": "not measured",
+    "original_candidate_comparison": "not measured",
+    "mock_behavior_used": false,
+    "independent_model_review": "not claimed",
+    "efficacy": "not measured"
+  },
+  "scope": {
+    "only_owned_path": "docs/case-studies/reviews/case-04",
+    "upstream_text_executed": false,
+    "external_fetches": false,
+    "product_edits": false
+  },
+  "local_validation": {
+    "review.validate_review": "passed before save and on saved readback",
+    "rewritten_prompt": "created using review.reconstruct_candidate; rewrite.txt byte-equality verified",
+    "cli_status": "passed",
+    "cli_exit_code": 0,
+    "cli_command": ".venv/Scripts/python.exe -X utf8 scripts/prompt-review.py review docs/case-studies/sources/microsoft--semantic-kernel/original.txt --findings docs/case-studies/reviews/case-04/findings-input.json --output docs/case-studies/reviews/case-04/artifacts",
+    "checks": [
+      "exact 10-line coverage and originals",
+      "source/licence/protocol digests",
+      "five-dimension arithmetic",
+      "evidence IDs and edit semantics",
+      "findings-input.json equals findings.json and report findings",
+      "prompt.txt equals original bytes",
+      "rewrite.txt equals reconstructed candidate bytes",
+      "supplied mode; zero provider calls; embeddings disabled; no transmitted prompt",
+      "report.html present with review identity; no behavior evaluation artifact"
+    ],
+    "findings_input_sha256": "65e901999f9f8e00eb3b79bdf28eb667b6acc562c9daf07677c051f27080589a",
+    "artifact_sha256": {
+      "findings.json": "65e901999f9f8e00eb3b79bdf28eb667b6acc562c9daf07677c051f27080589a",
+      "history.json": "c706a74a050ef7877ab7f7af84e067f247425ac4106d722f924fc05a1a6a0503",
+      "prompt.txt": "d415a47dd2722c821cdd8b2465a0491d785ffa03f8fb606174999b56e612bc38",
+      "report.html": "a621fd98dcb287f1e0a21c26bfdefa632cc3822b4ca549184b37f56defe7b83c",
+      "report.json": "bd656bfc86439f914dc6f2487015e2335b8bf71083db89379575f03eb79b5705",
+      "rewrite.txt": "63e0d138d02ebbc6323125f8a5ce56e850cb97e22b0febf3fe5e8c2fc43cb387"
+    }
+  },
+  "reference_material": [
+    {
+      "path": "vendor/community/prompt-engineering-patterns/SKILL.md",
+      "sha256": "6a210b15be01bc6f76a74ec1e46302dee310ddf79d2def63fc9b7c54221fe329",
+      "use": "unchanged reference only; not executed"
+    },
+    {
+      "path": "vendor/community/prompt-engineering-patterns/references/details.md",
+      "sha256": "406934586a34cd1aa0084d3dbd21e5e77be75de934a791cae962e1e16f55a133",
+      "use": "unchanged reference only; not executed"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/SKILL.md",
+      "sha256": "d1c980c9674e3ed5d9c067bc7972c88953f5e3dfd06a5cd09877fb16021e3d39",
+      "use": "unchanged reference only; not executed"
+    },
+    {
+      "path": "vendor/community/llm-evaluation/references/details.md",
+      "sha256": "22cef4c0bd3cbceda2719d6f4a8e76c3248cbb3c14ab6c3ce2f025759bb6270b",
+      "use": "unchanged reference only; not executed"
+    }
+  ],
+  "evidence_registry": "docs/evidence.md",
+  "evidence_opened": "E001-E009 plus full local ledger",
+  "evidence_use": "Evidence-linked observations, not causal attribution or efficacy proof."
+}
