@@ -16,6 +16,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_workflow_files_are_valid_yaml():
+    import yaml
+
+    for path in (ROOT / ".github/workflows").glob("*.yml"):
+        workflow = yaml.safe_load(path.read_text(encoding="utf-8"))
+        assert isinstance(workflow.get("jobs"), dict), path.name
+
+
 def _build(output: Path, content: Path | None = None) -> subprocess.CompletedProcess[str]:
     command = [sys.executable, str(ROOT / "scripts/build_site.py"), "--output", str(output)]
     if content is not None:
